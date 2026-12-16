@@ -1,4 +1,4 @@
-$bog_demo_nozoom $mol_example_large
+$bog_demo_nozoom $mol_example_small
 	title \Поля без зума в Safari
 	sub /
 		<= Size $mol_switch

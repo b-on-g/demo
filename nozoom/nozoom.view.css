@@ -1,4 +1,5 @@
 [bog_demo_nozoom_set] {
+	flex: 1 1 18rem;
 	padding: var(--mol_gap_block);
 	gap: var(--mol_gap_block);
 }
