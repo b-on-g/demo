@@ -30406,7 +30406,7 @@ var $;
 })($ || ($ = {}));
 
 ;
-	($.$bog_demo_nozoom) = class $bog_demo_nozoom extends ($.$mol_example_large) {
+	($.$bog_demo_nozoom) = class $bog_demo_nozoom extends ($.$mol_example_small) {
 		size(next){
 			if(next !== undefined) return next;
 			return "14";
@@ -30623,7 +30623,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/demo/nozoom/nozoom.view.css", "[bog_demo_nozoom_set] {\n\tpadding: var(--mol_gap_block);\n\tgap: var(--mol_gap_block);\n}\n\n[bog_demo_nozoom_set_title] {\n\tfont-weight: bold;\n}\n\n[bog_demo_nozoom_fixed=\"true\"] :is( [mol_string], [mol_textarea] ) {\n\tfont-size: max( 16px, 1em );\n}\n\n[bog_demo_nozoom_fixed=\"true\"] {\n\ttouch-action: manipulation;\n}\n");
+    $mol_style_attach("bog/demo/nozoom/nozoom.view.css", "[bog_demo_nozoom_set] {\n\tflex: 1 1 18rem;\n\tpadding: var(--mol_gap_block);\n\tgap: var(--mol_gap_block);\n}\n\n[bog_demo_nozoom_set_title] {\n\tfont-weight: bold;\n}\n\n[bog_demo_nozoom_fixed=\"true\"] :is( [mol_string], [mol_textarea] ) {\n\tfont-size: max( 16px, 1em );\n}\n\n[bog_demo_nozoom_fixed=\"true\"] {\n\ttouch-action: manipulation;\n}\n");
 })($ || ($ = {}));
 
 ;

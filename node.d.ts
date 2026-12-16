@@ -44732,7 +44732,7 @@ declare namespace $ {
 		,
 		ReturnType< $bog_demo_nozoom_set['size'] >
 	>
-	export class $bog_demo_nozoom extends $mol_example_large {
+	export class $bog_demo_nozoom extends $mol_example_small {
 		size( next?: string ): string
 		Size( ): $mol_switch
 		Plain( ): $bog_demo_nozoom_set
