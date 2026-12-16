@@ -96,6 +96,7 @@ $mol_pop $mol_view
 				0
 			Anchor <= Anchor
 			Sub <= Bubble $mol_pop_bubble
+				visible <= anchor_visible false
 				content <= bubble_content /$mol_view_content
 				height_max <= height_max 9999
 
@@ -106,6 +107,7 @@ $mol_pop_bubble $mol_view
 		maxHeight <= height_max 9999
 	attr *
 		^
+		mol_pop_bubble_visible <= visible false
 		tabindex 0
 		popover \manual
 
@@ -1664,9 +1666,6 @@ $mol_textarea $mol_stack
 			submit? <=> submit? null
 			submit_with_ctrl <= submit_with_ctrl true
 		<= View $mol_text_code
-			attr *
-				^
-				inert \
 			text <= value
 			render_visible_only false
 			row_numb* <= row_numb* 0
@@ -2024,544 +2023,63 @@ $bog_demo_select_flat $mol_select
 		<= Filter
 		<= Menu
 
-$mol_svg_line $mol_svg
-	dom_name \line
-	pos /
-		<= from /
-		<= to /
-	attr *
-		^
-		x1 <= from_x \
-		y1 <= from_y \
-		x2 <= to_x \
-		y2 <= to_y \
-
-$mol_svg_text $mol_svg
-	dom_name \text
-	pos /
-	attr *
-		^
-		x <= pos_x \
-		y <= pos_y \
-		text-anchor <= align_hor <= align \middle
-		alignment-baseline <= align_vert \baseline
+$bog_demo_nozoom $mol_example_large
+	title \Поля без зума в Safari
 	sub /
-		<= text \
-
-$mol_svg_circle $mol_svg
-	dom_name \circle
-	pos /
-	attr *
-		^
-		r <= radius \.5%
-		cx <= pos_x \
-		cy <= pos_y \
-
-$mol_svg_rect $mol_svg
-	dom_name \rect
-	pos /
-	attr *
-		^
-		width <= width \0
-		height <= height \0
-		x <= pos_x \
-		y <= pos_y \
-
-$raggu_web_front_explorer_forcegraph $mol_svg_root
-	view_box <= computed_view_box \-300 -300 600 600
-	aspect \xMidYMid meet
-	select?val null
-	selected_id? \
-	hovered_id? \
-	selected_edge_id? \
-	hovered_edge_id? \
-	drag_id? \
-	search \
-	filter_type \
-	filter_relation \
-	filter_comms /
-	comm_colors *
-	graph_key \
-	nodes /
-	edges /
-	pan_x? +0
-	pan_y? +0
-	zoom? +1
-	positions? *
-	gravity +0.03
-	force_scale +0.06
-	spring +0.2
-	damping +0.82
-	min_move +0.15
-	max_speed +12
-	node_size_base +4
-	node_size_growth +1.5
-	attr *
-		^
-		data-forcegraph-dim <= dim_active false
-	event *
-		^
-		wheel?event <=> wheel?event null
-		pointerdown?event <=> pan_start?event null
-		pointermove?event <=> pan_move?event null
-		pointerup?event <=> pan_end?event null
-		pointercancel?event <=> pan_end?event null
-		click?event <=> bg_click?event null
-	sub /
-		<= G_edges $mol_svg_group
-			attr *
-				^
-				data-forcegraph-base \
-			sub <= edge_views /
-				<= Edge* $mol_svg_line
-					from_x <= edge_x1* \
-					from_y <= edge_y1* \
-					to_x <= edge_x2* \
-					to_y <= edge_y2* \
-					attr *
-						^
-						data-edge-id <= edge_id* \
-						stroke <= edge_color* \#7a7672
-						stroke-width <= edge_width* \1
-						stroke-opacity <= edge_opacity* \0.55
-						cursor \pointer
-					event *
-						^
-						click? <=> edge_click*? null
-						pointerenter? <=> edge_hover_enter*? null
-						pointerleave? <=> edge_hover_leave*? null
-		<= G_edge_labels $mol_svg_group
-			attr *
-				^
-				data-forcegraph-base \
-			sub <= edge_label_views /
-				<= Edge_label* $mol_svg_text
-					pos_x <= edge_label_x* \
-					pos_y <= edge_label_y* \
-					align \middle
-					align_vert \middle
-					text <= edge_label_text* \
-					attr *
-						^
-						data-edge-id <= edge_id* \
-						data-forcegraph-edge-label \
-						font-size <= edge_label_font_size \8
-						fill-opacity <= edge_label_opacity* \0.75
-						cursor \pointer
-					event *
-						^
-						click? <=> edge_click*? null
-						pointerenter? <=> edge_hover_enter*? null
-						pointerleave? <=> edge_hover_leave*? null
-		<= G_nodes $mol_svg_group
-			attr *
-				^
-				data-forcegraph-base \
-			sub <= node_views /
-				<= Node* $mol_svg_circle
-					pos_x <= node_x* \
-					pos_y <= node_y* \
-					radius <= node_radius* \6
-					attr *
-						^
-						data-node-id <= node_id* \
-						fill <= node_color* \#7c6ce0
-						fill-opacity <= node_opacity* \1
-						cursor \pointer
-					event *
-						^
-						click? <=> click*? null
-						pointerenter? <=> hover_enter*? null
-						pointerleave? <=> hover_leave*? null
-		<= G_node_labels $mol_svg_group
-			attr *
-				^
-				pointer-events \none
-				data-forcegraph-base \
-			sub <= node_label_views /
-				<= Node_label* $mol_svg_text
-					pos_x <= node_label_x* \
-					pos_y <= node_label_y* \
-					align \middle
-					text <= node_label_text* \
-					attr *
-						^
-						data-forcegraph-node-label \
-						font-size <= node_label_font_size \10
-						fill-opacity <= node_label_opacity* \1
-		<= G_overlay $mol_svg_group
-			attr *
-				^
-				pointer-events \none
-			sub <= overlay_views /
-				<= Overlay_edge* $mol_svg_line
-					from_x <= edge_x1* \
-					from_y <= edge_y1* \
-					to_x <= edge_x2* \
-					to_y <= edge_y2* \
-					attr *
-						^
-						stroke-width <= overlay_edge_width* \2
-						stroke-opacity \0.95
-				<= Overlay_node* $mol_svg_circle
-					pos_x <= node_x* \
-					pos_y <= node_y* \
-					radius <= node_radius* \6
-					attr *
-						^
-						fill <= node_color* \#7c6ce0
-						stroke-width <= overlay_node_stroke_width* \1.5
-				<= Overlay_label* $mol_svg_text
-					pos_x <= node_label_x* \
-					pos_y <= node_label_y* \
-					align \middle
-					text <= overlay_label_text* \
-					attr *
-						^
-						data-forcegraph-node-label \
-						font-size <= node_label_font_size \10
-				<= Overlay_edge_label* $mol_svg_text
-					pos_x <= edge_label_x* \
-					pos_y <= edge_label_y* \
-					align \middle
-					align_vert \middle
-					text <= overlay_edge_label_text* \
-					attr *
-						^
-						data-forcegraph-edge-label \
-						font-size <= edge_label_font_size \8
-		<= Tooltip $mol_svg_group
-			attr *
-				^
-				pointer-events \none
-			sub <= tooltip_sub /
-				<= Tooltip_bg $mol_svg_rect
-					pos_x <= tooltip_bg_x \0
-					pos_y <= tooltip_bg_y \0
-					width <= tooltip_bg_w \0
-					height <= tooltip_bg_h \0
-					attr *
-						^
-						rx \3
-						ry \3
-						stroke-width \1
-						data-forcegraph-tooltip-bg \
-				<= Tooltip_text $mol_svg_text
-					pos_x <= tooltip_x \0
-					pos_y <= tooltip_y \0
-					align \middle
-					align_vert \middle
-					text <= tooltip_text \
-					attr *
-						^
-						font-size <= tooltip_font_size \11
-						font-weight \600
-						data-forcegraph-tooltip-text \
-
-$raggu_web_front_explorer_forcegraph_demo $mol_example_small
-	title \Forcegraph physics playground
-	plugins /
-		<= Theme $mol_theme_auto
-	graph_n?val +80
-	gravity?val +0.09
-	force_scale?val +0.06
-	damping?val +0.82
-	min_move?val +0.15
-	max_speed?val +12
-	node_size_base?val +4
-	node_size_growth?val +0.7
-	sub /
-		<= Canvas $mol_view
-			sub /
-				<= Graph $raggu_web_front_explorer_forcegraph
-					nodes <= graph_nodes /
-					edges <= graph_edges /
-					gravity <= gravity
-					force_scale <= force_scale
-					damping <= damping
-					min_move <= min_move
-					max_speed <= max_speed
-					node_size_base <= node_size_base
-					node_size_growth <= node_size_growth
-		<= Panel $mol_view
-			sub /
-				<= Panel_title $mol_view
-					sub / \Physics playground
-				<= Row_n $raggu_web_front_explorer_forcegraph_demo_row
-					label \nodes
-					info \graph size (rebuild on change)
-					step +10
-					value_min +10
-					value_max +2000
-					value?val <=> graph_n?val
-				<= Row_gravity $raggu_web_front_explorer_forcegraph_demo_row
-					label \gravity
-					info \radial pull toward center
-					step +0.005
-					value_min +0
-					value_max +0.3
-					value?val <=> gravity?val
-				<= Row_force $raggu_web_front_explorer_forcegraph_demo_row
-					label \force_scale
-					info \how sharply force becomes velocity
-					step +0.005
-					value_min +0
-					value_max +0.3
-					value?val <=> force_scale?val
-				<= Row_damping $raggu_web_front_explorer_forcegraph_demo_row
-					label \damping
-					info \momentum bleed (higher = springier)
-					step +0.01
-					value_min +0.4
-					value_max +0.98
-					value?val <=> damping?val
-				<= Row_min_move $raggu_web_front_explorer_forcegraph_demo_row
-					label \min_move
-					info \soft freeze gate midpoint
-					step +0.01
-					value_min +0
-					value_max +1
-					value?val <=> min_move?val
-				<= Row_max_speed $raggu_web_front_explorer_forcegraph_demo_row
-					label \max_speed
-					info \tanh-saturated velocity ceiling
-					step +1
-					value_min +1
-					value_max +60
-					value?val <=> max_speed?val
-				<= Row_size_base $raggu_web_front_explorer_forcegraph_demo_row
-					label \node_size_base
-					info \base radius (px), 0 degree
-					step +0.5
-					value_min +1
-					value_max +20
-					value?val <=> node_size_base?val
-				<= Row_size_growth $raggu_web_front_explorer_forcegraph_demo_row
-					label \node_size_growth
-					info \radius added per connection
-					step +0.1
-					value_min +0
-					value_max +5
-					value?val <=> node_size_growth?val
-				<= Reset $mol_button_minor
-					sub /
-						\reset defaults
-					click?event <=> reset?event null
+		<= Size $mol_switch
+			value? <=> size? \14
+			options *
+				12 \12px
+				14 \14px
+				16 \16px
+				20 \20px
+		<= Plain $bog_demo_nozoom_set
+			title \Как в $mol
+			size <= size
+		<= Fixed $bog_demo_nozoom_set
+			title \С фиксом
+			fixed true
+			size <= size
 	tags /
-		\graph
-		\force-layout
-		\physics
+		\input
+		\zoom
+		\safari
+		\ios
 	aspects /
-		\Widget/Graph
+		\Widget/Control
 
-$raggu_web_front_explorer_forcegraph_demo_row $mol_view
-	label \
-	info \
-	step +1
-	value_min +0
-	value_max +100
-	value?val +0
-	sub /
-		<= Row_top $mol_view
-			sub /
-				<= Label $mol_view
-					sub / <= label
-				<= Slider $mol_number
-					value?val <=> value?val
-					hint <= label
-					precision <= step
-					value_min <= value_min
-					value_max <= value_max
-		<= Info $mol_view
-			sub / <= info
-
-$raggu_web_front_explorer $bog_builderui_div
-	dataset_id \
-	selected_id? \
-	selected_edge_id? \
-	search? \
-	type_filter? \
-	rel_filter? \
-	legend_collapsed? false
-	rels_collapsed? false
-	aside_collapsed? false
-	ask_click? null
-	selected null
-	selected_edge null
-	node_label* \
-	filter_search_text @ \🔍 Find node…
-	aside_title_text @ \Entity card
-	aside_relation_title_text @ \Relation card
-	aside_empty_text @ \Click a node or an edge
-	relations_title_template @ \Relations (%s)
-	ask_btn_text @ \💬 Ask about this entity
-	legend_title_text @ \Entity Types
-	legend_label* \
-	legend_count* \
-	legend_active* false
-	legend_click*? null
-	rels_title_text @ \Relation Types
-	rel_legend_label* \
-	rel_legend_count* \
-	rel_legend_active* false
-	rel_legend_click*? null
-	comms_open? false
-	comms_btn_text @ \Communities
-	comms_clear_text @ \Clear selection
-	comms_clear? null
-	limit_template @ \Showing %1 of %2 nodes — the graph is capped for performance
-	limit_more_text @ \Show more
-	limit_more? null
-	comm_label* \
-	comm_count* \
-	comm_active* false
-	comm_mark* \
-	comm_click*? null
-	mock_badge_text @ \⚠ Mock data — backend is not connected
-	event *
-		^
-		click?event <=> outside_click?event null
-	sub /
-		<= Canvas $bog_builderui_div sub /
-			<= Canvas_bg $bog_builderui_div sub /
-				<= Graph $raggu_web_front_explorer_forcegraph
-					graph_key <= graph_key \
-					nodes <= graph_nodes /
-					edges <= graph_edges /
-					selected_id? <=> selected_id?
-					selected_edge_id? <=> selected_edge_id?
-					search <= search?
-					filter_type <= type_filter?
-					filter_relation <= rel_filter?
-					filter_comms <= comms_checked /
-					comm_colors <= comm_color_map *
-			<= Filters $bog_builderui_div sub /
-				<= Filter_search $mol_string
-					hint <= filter_search_text
-					value? <=> search?
-				<= Comms $bog_builderui_div
-					attr *
-						^
-						raggu_web_front_explorer_panel_collapsed <= comms_closed true
-					sub /
-						<= Comms_btn $bog_builderui_div
-							event *
-								^
-								click? <=> comms_toggle? null
-							sub / <= comms_btn_label \
-						<= Comms_list $bog_builderui_div sub /
-							<= Comms_clear $bog_builderui_div
-								attr *
-									^
-									raggu_web_front_explorer_clear_showed <= has_comms_selection false
-								event *
-									^
-									click? <=> comms_clear? null
-								sub / <= comms_clear_text
-							<= Comms_rows $bog_builderui_div sub <= comm_rows /
-								<= Comm_row* $bog_builderui_div
-									attr *
-										^
-										raggu_web_front_explorer_legend_on <= comm_active* false
-									event *
-										^
-										click? <=> comm_click*? null
-									sub /
-										<= Comm_mark* $bog_builderui_div sub / <= comm_mark* \
-										<= Comm_dot* $bog_builderui_div
-										<= Comm_label* $bog_builderui_div sub / <= comm_label* \
-										<= Comm_count* $bog_builderui_div sub / <= comm_count* \
-			<= Legends $bog_builderui_div sub /
-				<= Legend $bog_builderui_div
-					attr *
-						^
-						raggu_web_front_explorer_panel_collapsed <= legend_collapsed?
-					sub /
-						<= Legend_head $bog_builderui_div
-							event *
-								^
-								click? <=> legend_toggle? null
-							sub /
-								<= Legend_title $bog_builderui_div sub / <= legend_title_text
-								<= Legend_caret $bog_builderui_div sub / <= legend_caret \▾
-						<= Legend_list $bog_builderui_div sub <= legend_rows /
-							<= Legend_row* $bog_builderui_div
-								attr *
-									^
-									raggu_web_front_explorer_legend_on <= legend_active* false
-								event *
-									^
-									click? <=> legend_click*? null
-								sub /
-									<= Legend_dot* $bog_builderui_div
-									<= Legend_label* $bog_builderui_div sub / <= legend_label* \
-									<= Legend_count* $bog_builderui_div sub / <= legend_count* \
-				<= Rels $bog_builderui_div
-					attr *
-						^
-						raggu_web_front_explorer_panel_collapsed <= rels_collapsed?
-					sub /
-						<= Rels_head $bog_builderui_div
-							event *
-								^
-								click? <=> rels_toggle? null
-							sub /
-								<= Rels_title $bog_builderui_div sub / <= rels_title_text
-								<= Rels_caret $bog_builderui_div sub / <= rels_caret \▾
-						<= Rels_list $bog_builderui_div sub <= rel_legend_rows /
-							<= Rel_row* $bog_builderui_div
-								attr *
-									^
-									raggu_web_front_explorer_legend_on <= rel_legend_active* false
-								event *
-									^
-									click? <=> rel_legend_click*? null
-								sub /
-									<= Rel_row_label* $bog_builderui_div sub / <= rel_legend_label* \
-									<= Rel_row_count* $bog_builderui_div sub / <= rel_legend_count* \
-			<= Mock_badge $bog_builderui_div
-				attr *
-					^
-					raggu_web_front_explorer_mock_badge_showed <= is_mock false
-				sub / <= mock_badge_text
-			<= Limit_badge $bog_builderui_div
-				attr *
-					^
-					raggu_web_front_explorer_limit_badge_showed <= is_limited false
-				sub /
-					<= Limit_text $bog_builderui_div sub / <= limit_text \
-					<= Limit_more $bog_builderui_div
-						attr *
-							^
-							raggu_web_front_explorer_limit_more_showed <= can_show_more false
-						event *
-							^
-							click? <=> limit_more? null
-						sub / <= limit_more_text
-		<= Aside $bog_builderui_div
-			attr *
-				^
-				raggu_web_front_explorer_aside_collapsed <= aside_collapsed?
-			sub /
-				<= Aside_head $bog_builderui_div sub /
-					<= Aside_toggle $bog_builderui_div
-						event * click? <=> aside_toggle? null
-						sub / <= aside_caret \⟩
-					<= Aside_title $bog_builderui_div sub / <= aside_title \
-				<= Aside_body $bog_builderui_div sub /
-					<= Entity_head $bog_builderui_div sub /
-						<= Entity_dot $bog_builderui_div
-						<= Entity_name $bog_builderui_div sub / <= entity_name \
-					<= Entity_type $bog_builderui_div sub / <= entity_type \
-					<= Entity_desc $bog_builderui_div sub / <= entity_desc \
-					<= Relations_title $bog_builderui_div sub / <= relations_title \
-					<= Relations_list $bog_builderui_div sub <= rel_rows /
-						<= Rel* $bog_builderui_div sub /
-							<= Rel_type* $bog_builderui_div sub / <= rel_type* \
-							<= Rel_target* $bog_builderui_div sub / <= rel_target* \
-					<= Ask_btn $bog_builderui_div
-						sub / <= ask_btn_text
-						event * click? <=> ask_click? null
+$bog_demo_nozoom_set $mol_list
+	title \
+	size \14
+	fixed false
+	attr *
+		bog_demo_nozoom_fixed <= fixed
+	style *
+		fontSize <= font_size \14px
+	rows /
+		<= Title $mol_view
+			sub / <= title
+		<= String_field $mol_form_field
+			name \$mol_string
+			Content <= String $mol_string
+				hint \Строка
+				value? <=> string? \
+		<= Number_field $mol_form_field
+			name \$mol_number
+			Content <= Number $mol_number
+				value? <=> number? +NaN
+		<= Search_field $mol_form_field
+			name \$mol_search
+			Content <= Search $mol_search
+				query? <=> search? \
+		<= Textarea_field $mol_form_field
+			name \$mol_textarea
+			Content <= Textarea $mol_textarea
+				hint \Текст в несколько строк
+				value? <=> text? \
+		<= Tap $mol_button_minor
+			title <= tap_title \Тапни дважды
+			click? <=> tap? null
 
 $bog_demo $mol_app_demo
 	menu_title \BOG Components

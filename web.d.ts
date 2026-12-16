@@ -150,7 +150,7 @@ declare namespace $ {
     type Var = `var(--${string})`;
     type Calc = `calc(${string})`;
     type Angle = number | `${number}${'deg' | 'turn'}` | Var | Calc | 'none';
-    export type $mol_style_properties_color = 'aliceblue' | 'antiquewhite' | 'aqua' | 'aquamarine' | 'azure' | 'beige' | 'bisque' | 'black' | 'blanchedalmond' | 'blue' | 'blueviolet' | 'brown' | 'burlywood' | 'cadetblue' | 'chartreuse' | 'chocolate' | 'coral' | 'cornflowerblue' | 'cornsilk' | 'crimson' | 'cyan' | 'darkblue' | 'darkcyan' | 'darkgoldenrod' | 'darkgray' | 'darkgreen' | 'darkgrey' | 'darkkhaki' | 'darkmagenta' | 'darkolivegreen' | 'darkorange' | 'darkorchid' | 'darkred' | 'darksalmon' | 'darkseagreen' | 'darkslateblue' | 'darkslategrey' | 'darkturquoise' | 'darkviolet' | 'deeppink' | 'deepskyblue' | 'dimgray' | 'dimgrey' | 'dodgerblue' | 'firebrick' | 'floralwhite' | 'forestgreen' | 'fuchsia' | 'gainsboro' | 'ghostwhite' | 'gold' | 'goldenrod' | 'gray' | 'green' | 'greenyellow' | 'grey' | 'honeydew' | 'hotpink' | 'indianred' | 'indigo' | 'ivory' | 'khaki' | 'lavender' | 'lavenderblush' | 'lawngreen' | 'lemonchiffon' | 'lightblue' | 'lightcoral' | 'lightcyan' | 'lightgoldenrodyellow' | 'lightgray' | 'lightgreen' | 'lightgrey' | 'lightpink' | 'lightsalmon' | 'lightseagreen' | 'lightskyblue' | 'lightslategray' | 'lightslategrey' | 'lightsteelblue' | 'lightyellow' | 'lime' | 'limegreen' | 'linen' | 'magenta' | 'maroon' | 'mediumaquamarine' | 'mediumblue' | 'mediumorchid' | 'mediumpurple' | 'mediumseagreen' | 'mediumslateblue' | 'mediumspringgreen' | 'mediumturquoise' | 'mediumvioletred' | 'midnightblue' | 'mintcream' | 'mistyrose' | 'moccasin' | 'navajowhite' | 'navy' | 'oldlace' | 'olive' | 'olivedrab' | 'orange' | 'orangered' | 'orchid' | 'palegoldenrod' | 'palegreen' | 'paleturquoise' | 'palevioletred' | 'papayawhip' | 'peachpuff' | 'peru' | 'pink' | 'plum' | 'powderblue' | 'purple' | 'rebeccapurple' | 'red' | 'rosybrown' | 'royalblue' | 'saddlebrown' | 'salmon' | 'sandybrown' | 'seagreen' | 'seashell' | 'sienna' | 'silver' | 'skyblue' | 'slateblue' | 'slategray' | 'slategrey' | 'snow' | 'springgreen' | 'steelblue' | 'tan' | 'teal' | 'thistle' | 'tomato' | 'turquoise' | 'violet' | 'wheat' | 'white' | 'whitesmoke' | 'yellow' | 'yellowgreen' | 'transparent' | 'currentcolor' | $mol_style_func<'hsla' | 'rgba' | 'var'> | `#${string}` | `hsl(${Space}${Angle} ${Portion} ${Portion}${'' | `${Space}/${Space}${Portion}`}${Space})`;
+    export type $mol_style_properties_color = 'aliceblue' | 'antiquewhite' | 'aqua' | 'aquamarine' | 'azure' | 'beige' | 'bisque' | 'black' | 'blanchedalmond' | 'blue' | 'blueviolet' | 'brown' | 'burlywood' | 'cadetblue' | 'chartreuse' | 'chocolate' | 'coral' | 'cornflowerblue' | 'cornsilk' | 'crimson' | 'cyan' | 'darkblue' | 'darkcyan' | 'darkgoldenrod' | 'darkgray' | 'darkgreen' | 'darkgrey' | 'darkkhaki' | 'darkmagenta' | 'darkolivegreen' | 'darkorange' | 'darkorchid' | 'darkred' | 'darksalmon' | 'darkseagreen' | 'darkslateblue' | 'darkslategrey' | 'darkturquoise' | 'darkviolet' | 'deeppink' | 'deepskyblue' | 'dimgray' | 'dimgrey' | 'dodgerblue' | 'firebrick' | 'floralwhite' | 'forestgreen' | 'fuchsia' | 'gainsboro' | 'ghostwhite' | 'gold' | 'goldenrod' | 'gray' | 'green' | 'greenyellow' | 'grey' | 'honeydew' | 'hotpink' | 'indianred' | 'indigo' | 'ivory' | 'khaki' | 'lavender' | 'lavenderblush' | 'lawngreen' | 'lemonchiffon' | 'lightblue' | 'lightcoral' | 'lightcyan' | 'lightgoldenrodyellow' | 'lightgray' | 'lightgreen' | 'lightgrey' | 'lightpink' | 'lightsalmon' | 'lightseagreen' | 'lightskyblue' | 'lightslategray' | 'lightslategrey' | 'lightsteelblue' | 'lightyellow' | 'lime' | 'limegreen' | 'linen' | 'magenta' | 'maroon' | 'mediumaquamarine' | 'mediumblue' | 'mediumorchid' | 'mediumpurple' | 'mediumseagreen' | 'mediumslateblue' | 'mediumspringgreen' | 'mediumturquoise' | 'mediumvioletred' | 'midnightblue' | 'mintcream' | 'mistyrose' | 'moccasin' | 'navajowhite' | 'navy' | 'oldlace' | 'olive' | 'olivedrab' | 'orange' | 'orangered' | 'orchid' | 'palegoldenrod' | 'palegreen' | 'paleturquoise' | 'palevioletred' | 'papayawhip' | 'peachpuff' | 'peru' | 'pink' | 'plum' | 'powderblue' | 'purple' | 'rebeccapurple' | 'red' | 'rosybrown' | 'royalblue' | 'saddlebrown' | 'salmon' | 'sandybrown' | 'seagreen' | 'seashell' | 'sienna' | 'silver' | 'skyblue' | 'slateblue' | 'slategray' | 'slategrey' | 'snow' | 'springgreen' | 'steelblue' | 'tan' | 'teal' | 'thistle' | 'tomato' | 'turquoise' | 'violet' | 'wheat' | 'white' | 'whitesmoke' | 'yellow' | 'yellowgreen' | 'transparent' | 'currentColor' | $mol_style_func<'hsla' | 'rgba' | 'var'> | `#${string}` | `hsl(${Space}${Angle} ${Portion} ${Portion}${'' | `${Space}/${Space}${Portion}`}${Space})`;
     type Length = 0 | `${number}${$mol_style_unit_length}` | $mol_style_func<'calc' | 'var' | 'clamp'>;
     type Size = 'auto' | 'max-content' | 'min-content' | 'fit-content' | Length | Common;
     type Sides<Value> = {
@@ -472,6 +472,10 @@ declare namespace $ {
         };
         /** @see https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
         scroll?: {
+            /** @see https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group */
+            marker?: {
+                group?: 'before' | 'after' | Common;
+            };
             /** @see https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-align */
             snap?: {
                 /**
@@ -1423,13 +1427,6 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    /**
-     * Disable reaping of current subscriber
-     */
-    function $mol_wire_solid(): void;
-}
-
-declare namespace $ {
     function $mol_dom_render_attributes(el: Element, attrs: {
         [key: string]: string | number | boolean | null;
     }): void;
@@ -1606,11 +1603,11 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    type $mol_style_pseudo_class = ':active' | ':any' | ':any-link' | ':checked' | ':default' | ':defined' | ':dir(rtl)' | ':dir(ltr)' | ':disabled' | ':empty' | ':enabled' | ':first' | ':first-child' | ':first-of-type' | ':fullscreen' | ':focus' | ':focus-visible' | ':focus-within' | ':hover' | ':indeterminate' | ':in-range' | ':invalid' | ':last-child' | ':last-of-type' | ':left' | ':link' | `:not(${string})` | `:nth-child(${string})` | `:nth-last-child(${string})` | `:nth-of-type(${string})` | `:nth-last-of-type(${string})` | ':only-child' | ':only-of-type' | ':optional' | ':out-of-range' | ':placeholder-shown' | ':read-only' | ':read-write' | ':required' | ':right' | ':root' | ':scope' | ':target' | ':valid' | ':visited';
+    type $mol_style_pseudo_class = ':active' | ':any' | ':any-link' | ':checked' | ':default' | ':defined' | ':dir(rtl)' | ':dir(ltr)' | ':disabled' | ':empty' | ':enabled' | ':first' | ':first-child' | ':first-of-type' | ':fullscreen' | ':focus' | ':focus-visible' | ':focus-within' | ':hover' | ':indeterminate' | ':in-range' | ':invalid' | ':last-child' | ':last-of-type' | ':left' | ':link' | `:not(${string})` | `:nth-child(${string})` | `:nth-last-child(${string})` | `:nth-of-type(${string})` | `:nth-last-of-type(${string})` | ':only-child' | ':only-of-type' | ':optional' | ':out-of-range' | ':placeholder-shown' | ':read-only' | ':read-write' | ':required' | ':right' | ':root' | ':scope' | ':target' | ':target-current' | ':valid' | ':visited';
 }
 
 declare namespace $ {
-    type $mol_style_pseudo_element = '::after' | '::before' | '::cue' | '::first-letter' | '::first-line' | '::selection' | '::slotted' | '::backdrop' | '::placeholder' | '::marker' | '::spelling-error' | '::grammar-error' | '::-webkit-calendar-picker-indicator' | '::-webkit-color-swatch' | '::-webkit-color-swatch-wrapper' | '::-webkit-details-marker' | '::-webkit-file-upload-button' | '::-webkit-image-inner-element' | '::-webkit-inner-spin-button' | '::-webkit-input-placeholder' | '::-webkit-input-speech-button' | '::-webkit-keygen-select' | '::-webkit-media-controls-panel' | '::-webkit-media-controls-timeline-container' | '::-webkit-media-slider-container' | '::-webkit-meter-bar' | '::-webkit-meter-even-less-good-value' | '::-webkit-meter-optimum-value' | '::-webkit-meter-suboptimal-value' | '::-webkit-progress-bar' | '::-webkit-progress-value' | '::-webkit-resizer' | '::-webkit-resizer:window-inactive' | '::-webkit-scrollbar' | '::-webkit-scrollbar-button' | '::-webkit-scrollbar-button:disabled' | '::-webkit-scrollbar-button:double-button:horizontal:end:decrement' | '::-webkit-scrollbar-button:double-button:horizontal:end:increment' | '::-webkit-scrollbar-button:double-button:horizontal:end:increment:corner-present' | '::-webkit-scrollbar-button:double-button:horizontal:start:decrement' | '::-webkit-scrollbar-button:double-button:horizontal:start:increment' | '::-webkit-scrollbar-button:double-button:vertical:end:decrement' | '::-webkit-scrollbar-button:double-button:vertical:end:increment' | '::-webkit-scrollbar-button:double-button:vertical:end:increment:corner-present' | '::-webkit-scrollbar-button:double-button:vertical:start:decrement' | '::-webkit-scrollbar-button:double-button:vertical:start:increment' | '::-webkit-scrollbar-button:end' | '::-webkit-scrollbar-button:end:decrement' | '::-webkit-scrollbar-button:end:increment' | '::-webkit-scrollbar-button:horizontal' | '::-webkit-scrollbar-button:horizontal:decrement' | '::-webkit-scrollbar-button:horizontal:decrement:active' | '::-webkit-scrollbar-button:horizontal:decrement:hover' | '::-webkit-scrollbar-button:horizontal:decrement:window-inactive' | '::-webkit-scrollbar-button:horizontal:end' | '::-webkit-scrollbar-button:horizontal:end:decrement' | '::-webkit-scrollbar-button:horizontal:end:increment' | '::-webkit-scrollbar-button:horizontal:end:increment:corner-present' | '::-webkit-scrollbar-button:horizontal:increment' | '::-webkit-scrollbar-button:horizontal:increment:active' | '::-webkit-scrollbar-button:horizontal:increment:hover' | '::-webkit-scrollbar-button:horizontal:increment:window-inactive' | '::-webkit-scrollbar-button:horizontal:start' | '::-webkit-scrollbar-button:horizontal:start:decrement' | '::-webkit-scrollbar-button:horizontal:start:increment' | '::-webkit-scrollbar-button:start' | '::-webkit-scrollbar-button:start:decrement' | '::-webkit-scrollbar-button:start:increment' | '::-webkit-scrollbar-button:vertical' | '::-webkit-scrollbar-button:vertical:decrement' | '::-webkit-scrollbar-button:vertical:decrement:active' | '::-webkit-scrollbar-button:vertical:decrement:hover' | '::-webkit-scrollbar-button:vertical:decrement:window-inactive' | '::-webkit-scrollbar-button:vertical:end' | '::-webkit-scrollbar-button:vertical:end:decrement' | '::-webkit-scrollbar-button:vertical:end:increment' | '::-webkit-scrollbar-button:vertical:end:increment:corner-present' | '::-webkit-scrollbar-button:vertical:increment' | '::-webkit-scrollbar-button:vertical:increment:active' | '::-webkit-scrollbar-button:vertical:increment:hover' | '::-webkit-scrollbar-button:vertical:increment:window-inactive' | '::-webkit-scrollbar-button:vertical:start' | '::-webkit-scrollbar-button:vertical:start:decrement' | '::-webkit-scrollbar-button:vertical:start:increment' | '::-webkit-scrollbar-corner' | '::-webkit-scrollbar-corner:window-inactive' | '::-webkit-scrollbar-thumb' | '::-webkit-scrollbar-thumb:horizontal' | '::-webkit-scrollbar-thumb:horizontal:active' | '::-webkit-scrollbar-thumb:horizontal:hover' | '::-webkit-scrollbar-thumb:horizontal:window-inactive' | '::-webkit-scrollbar-thumb:vertical' | '::-webkit-scrollbar-thumb:vertical:active' | '::-webkit-scrollbar-thumb:vertical:hover' | '::-webkit-scrollbar-thumb:vertical:window-inactive' | '::-webkit-scrollbar-track' | '::-webkit-scrollbar-track-piece' | '::-webkit-scrollbar-track-piece:disabled' | '::-webkit-scrollbar-track-piece:end' | '::-webkit-scrollbar-track-piece:horizontal:decrement' | '::-webkit-scrollbar-track-piece:horizontal:decrement:active' | '::-webkit-scrollbar-track-piece:horizontal:decrement:hover' | '::-webkit-scrollbar-track-piece:horizontal:end' | '::-webkit-scrollbar-track-piece:horizontal:end:corner-present' | '::-webkit-scrollbar-track-piece:horizontal:end:double-button' | '::-webkit-scrollbar-track-piece:horizontal:end:no-button' | '::-webkit-scrollbar-track-piece:horizontal:end:no-button:corner-present' | '::-webkit-scrollbar-track-piece:horizontal:end:single-button' | '::-webkit-scrollbar-track-piece:horizontal:increment' | '::-webkit-scrollbar-track-piece:horizontal:increment:active' | '::-webkit-scrollbar-track-piece:horizontal:increment:hover' | '::-webkit-scrollbar-track-piece:horizontal:start' | '::-webkit-scrollbar-track-piece:horizontal:start:double-button' | '::-webkit-scrollbar-track-piece:horizontal:start:no-button' | '::-webkit-scrollbar-track-piece:horizontal:start:single-button' | '::-webkit-scrollbar-track-piece:start' | '::-webkit-scrollbar-track-piece:vertical:decrement' | '::-webkit-scrollbar-track-piece:vertical:decrement:active' | '::-webkit-scrollbar-track-piece:vertical:decrement:hover' | '::-webkit-scrollbar-track-piece:vertical:end' | '::-webkit-scrollbar-track-piece:vertical:end:corner-present' | '::-webkit-scrollbar-track-piece:vertical:end:double-button' | '::-webkit-scrollbar-track-piece:vertical:end:no-button' | '::-webkit-scrollbar-track-piece:vertical:end:no-button:corner-present' | '::-webkit-scrollbar-track-piece:vertical:end:single-button' | '::-webkit-scrollbar-track-piece:vertical:increment' | '::-webkit-scrollbar-track-piece:vertical:increment:active' | '::-webkit-scrollbar-track-piece:vertical:increment:hover' | '::-webkit-scrollbar-track-piece:vertical:start' | '::-webkit-scrollbar-track-piece:vertical:start:double-button' | '::-webkit-scrollbar-track-piece:vertical:start:no-button' | '::-webkit-scrollbar-track-piece:vertical:start:single-button' | '::-webkit-scrollbar-track:disabled' | '::-webkit-scrollbar-track:horizontal' | '::-webkit-scrollbar-track:horizontal:disabled' | '::-webkit-scrollbar-track:horizontal:disabled:corner-present' | '::-webkit-scrollbar-track:vertical:disabled' | '::-webkit-scrollbar-track:vertical:disabled:corner-present' | '::-webkit-scrollbar:horizontal' | '::-webkit-scrollbar:horizontal:corner-present' | '::-webkit-scrollbar:horizontal:window-inactive' | '::-webkit-scrollbar:vertical' | '::-webkit-scrollbar:vertical:corner-present' | '::-webkit-scrollbar:vertical:window-inactive' | '::-webkit-search-cancel-button' | '::-webkit-search-decoration' | '::-webkit-search-results-button' | '::-webkit-search-results-decoration' | '::-webkit-slider-container' | '::-webkit-slider-runnable-track' | '::-webkit-slider-thumb' | '::-webkit-slider-thumb:disabled' | '::-webkit-slider-thumb:hover' | '::-webkit-textfield-decoration-container' | '::-webkit-validation-bubble' | '::-webkit-validation-bubble-arrow' | '::-webkit-validation-bubble-arrow-clipper' | '::-webkit-validation-bubble-heading' | '::-webkit-validation-bubble-message' | '::-webkit-validation-bubble-text-block';
+    type $mol_style_pseudo_element = '::after' | '::before' | '::cue' | '::first-letter' | '::first-line' | '::selection' | '::slotted' | '::backdrop' | '::placeholder' | '::marker' | '::spelling-error' | '::grammar-error' | '::scroll-marker' | '::scroll-marker-group' | '::-webkit-calendar-picker-indicator' | '::-webkit-color-swatch' | '::-webkit-color-swatch-wrapper' | '::-webkit-details-marker' | '::-webkit-file-upload-button' | '::-webkit-image-inner-element' | '::-webkit-inner-spin-button' | '::-webkit-input-placeholder' | '::-webkit-input-speech-button' | '::-webkit-keygen-select' | '::-webkit-media-controls-panel' | '::-webkit-media-controls-timeline-container' | '::-webkit-media-slider-container' | '::-webkit-meter-bar' | '::-webkit-meter-even-less-good-value' | '::-webkit-meter-optimum-value' | '::-webkit-meter-suboptimal-value' | '::-webkit-progress-bar' | '::-webkit-progress-value' | '::-webkit-resizer' | '::-webkit-resizer:window-inactive' | '::-webkit-scrollbar' | '::-webkit-scrollbar-button' | '::-webkit-scrollbar-button:disabled' | '::-webkit-scrollbar-button:double-button:horizontal:end:decrement' | '::-webkit-scrollbar-button:double-button:horizontal:end:increment' | '::-webkit-scrollbar-button:double-button:horizontal:end:increment:corner-present' | '::-webkit-scrollbar-button:double-button:horizontal:start:decrement' | '::-webkit-scrollbar-button:double-button:horizontal:start:increment' | '::-webkit-scrollbar-button:double-button:vertical:end:decrement' | '::-webkit-scrollbar-button:double-button:vertical:end:increment' | '::-webkit-scrollbar-button:double-button:vertical:end:increment:corner-present' | '::-webkit-scrollbar-button:double-button:vertical:start:decrement' | '::-webkit-scrollbar-button:double-button:vertical:start:increment' | '::-webkit-scrollbar-button:end' | '::-webkit-scrollbar-button:end:decrement' | '::-webkit-scrollbar-button:end:increment' | '::-webkit-scrollbar-button:horizontal' | '::-webkit-scrollbar-button:horizontal:decrement' | '::-webkit-scrollbar-button:horizontal:decrement:active' | '::-webkit-scrollbar-button:horizontal:decrement:hover' | '::-webkit-scrollbar-button:horizontal:decrement:window-inactive' | '::-webkit-scrollbar-button:horizontal:end' | '::-webkit-scrollbar-button:horizontal:end:decrement' | '::-webkit-scrollbar-button:horizontal:end:increment' | '::-webkit-scrollbar-button:horizontal:end:increment:corner-present' | '::-webkit-scrollbar-button:horizontal:increment' | '::-webkit-scrollbar-button:horizontal:increment:active' | '::-webkit-scrollbar-button:horizontal:increment:hover' | '::-webkit-scrollbar-button:horizontal:increment:window-inactive' | '::-webkit-scrollbar-button:horizontal:start' | '::-webkit-scrollbar-button:horizontal:start:decrement' | '::-webkit-scrollbar-button:horizontal:start:increment' | '::-webkit-scrollbar-button:start' | '::-webkit-scrollbar-button:start:decrement' | '::-webkit-scrollbar-button:start:increment' | '::-webkit-scrollbar-button:vertical' | '::-webkit-scrollbar-button:vertical:decrement' | '::-webkit-scrollbar-button:vertical:decrement:active' | '::-webkit-scrollbar-button:vertical:decrement:hover' | '::-webkit-scrollbar-button:vertical:decrement:window-inactive' | '::-webkit-scrollbar-button:vertical:end' | '::-webkit-scrollbar-button:vertical:end:decrement' | '::-webkit-scrollbar-button:vertical:end:increment' | '::-webkit-scrollbar-button:vertical:end:increment:corner-present' | '::-webkit-scrollbar-button:vertical:increment' | '::-webkit-scrollbar-button:vertical:increment:active' | '::-webkit-scrollbar-button:vertical:increment:hover' | '::-webkit-scrollbar-button:vertical:increment:window-inactive' | '::-webkit-scrollbar-button:vertical:start' | '::-webkit-scrollbar-button:vertical:start:decrement' | '::-webkit-scrollbar-button:vertical:start:increment' | '::-webkit-scrollbar-corner' | '::-webkit-scrollbar-corner:window-inactive' | '::-webkit-scrollbar-thumb' | '::-webkit-scrollbar-thumb:horizontal' | '::-webkit-scrollbar-thumb:horizontal:active' | '::-webkit-scrollbar-thumb:horizontal:hover' | '::-webkit-scrollbar-thumb:horizontal:window-inactive' | '::-webkit-scrollbar-thumb:vertical' | '::-webkit-scrollbar-thumb:vertical:active' | '::-webkit-scrollbar-thumb:vertical:hover' | '::-webkit-scrollbar-thumb:vertical:window-inactive' | '::-webkit-scrollbar-track' | '::-webkit-scrollbar-track-piece' | '::-webkit-scrollbar-track-piece:disabled' | '::-webkit-scrollbar-track-piece:end' | '::-webkit-scrollbar-track-piece:horizontal:decrement' | '::-webkit-scrollbar-track-piece:horizontal:decrement:active' | '::-webkit-scrollbar-track-piece:horizontal:decrement:hover' | '::-webkit-scrollbar-track-piece:horizontal:end' | '::-webkit-scrollbar-track-piece:horizontal:end:corner-present' | '::-webkit-scrollbar-track-piece:horizontal:end:double-button' | '::-webkit-scrollbar-track-piece:horizontal:end:no-button' | '::-webkit-scrollbar-track-piece:horizontal:end:no-button:corner-present' | '::-webkit-scrollbar-track-piece:horizontal:end:single-button' | '::-webkit-scrollbar-track-piece:horizontal:increment' | '::-webkit-scrollbar-track-piece:horizontal:increment:active' | '::-webkit-scrollbar-track-piece:horizontal:increment:hover' | '::-webkit-scrollbar-track-piece:horizontal:start' | '::-webkit-scrollbar-track-piece:horizontal:start:double-button' | '::-webkit-scrollbar-track-piece:horizontal:start:no-button' | '::-webkit-scrollbar-track-piece:horizontal:start:single-button' | '::-webkit-scrollbar-track-piece:start' | '::-webkit-scrollbar-track-piece:vertical:decrement' | '::-webkit-scrollbar-track-piece:vertical:decrement:active' | '::-webkit-scrollbar-track-piece:vertical:decrement:hover' | '::-webkit-scrollbar-track-piece:vertical:end' | '::-webkit-scrollbar-track-piece:vertical:end:corner-present' | '::-webkit-scrollbar-track-piece:vertical:end:double-button' | '::-webkit-scrollbar-track-piece:vertical:end:no-button' | '::-webkit-scrollbar-track-piece:vertical:end:no-button:corner-present' | '::-webkit-scrollbar-track-piece:vertical:end:single-button' | '::-webkit-scrollbar-track-piece:vertical:increment' | '::-webkit-scrollbar-track-piece:vertical:increment:active' | '::-webkit-scrollbar-track-piece:vertical:increment:hover' | '::-webkit-scrollbar-track-piece:vertical:start' | '::-webkit-scrollbar-track-piece:vertical:start:double-button' | '::-webkit-scrollbar-track-piece:vertical:start:no-button' | '::-webkit-scrollbar-track-piece:vertical:start:single-button' | '::-webkit-scrollbar-track:disabled' | '::-webkit-scrollbar-track:horizontal' | '::-webkit-scrollbar-track:horizontal:disabled' | '::-webkit-scrollbar-track:horizontal:disabled:corner-present' | '::-webkit-scrollbar-track:vertical:disabled' | '::-webkit-scrollbar-track:vertical:disabled:corner-present' | '::-webkit-scrollbar:horizontal' | '::-webkit-scrollbar:horizontal:corner-present' | '::-webkit-scrollbar:horizontal:window-inactive' | '::-webkit-scrollbar:vertical' | '::-webkit-scrollbar:vertical:corner-present' | '::-webkit-scrollbar:vertical:window-inactive' | '::-webkit-search-cancel-button' | '::-webkit-search-decoration' | '::-webkit-search-results-button' | '::-webkit-search-results-decoration' | '::-webkit-slider-container' | '::-webkit-slider-runnable-track' | '::-webkit-slider-thumb' | '::-webkit-slider-thumb:disabled' | '::-webkit-slider-thumb:hover' | '::-webkit-textfield-decoration-container' | '::-webkit-validation-bubble' | '::-webkit-validation-bubble-arrow' | '::-webkit-validation-bubble-arrow-clipper' | '::-webkit-validation-bubble-heading' | '::-webkit-validation-bubble-message' | '::-webkit-validation-bubble-text-block';
 }
 
 declare namespace $ {
@@ -1633,7 +1630,7 @@ declare namespace $ {
     export type $mol_style_guard<View extends $mol_view, Config> = {
         [key in Keys<View>]?: unknown;
     } & $mol_style_properties & {
-        [key in keyof Config]: key extends keyof $mol_style_properties ? $mol_style_properties[key] : key extends '>' | $mol_style_pseudo_class | $mol_style_pseudo_element ? $mol_style_guard<View, Config[key]> : key extends '@' ? Attrs<View, Config[key]> : key extends ('@media' | '@container') ? Medias<View, Config[key]> : key extends '@starting-style' ? $mol_style_guard<View, Config[key]> : key extends `[${string}]` ? {
+        [key in keyof Config]: key extends keyof $mol_style_properties ? $mol_style_properties[key] : key extends '>' | $mol_style_pseudo_class | $mol_style_pseudo_element ? $mol_style_guard<View, Config[key]> : key extends '@' ? Attrs<View, Config[key]> : key extends ('@media' | '@container' | '@supports') ? Medias<View, Config[key]> : key extends '@starting-style' ? $mol_style_guard<View, Config[key]> : key extends `[${string}]` ? {
             [val in keyof Config[key]]: $mol_style_guard<View, Config[key][val]>;
         } : key extends `--${string}` ? any : key extends keyof $ ? $mol_style_guard<InstanceType<Extract<$[key], typeof $mol_view>>, Config[key]> : key extends keyof View ? View[key] extends (id?: any) => infer Sub ? Sub extends $mol_view ? $mol_style_guard<Sub, Config[key]> : $mol_type_error<'Property returns non $mol_view', {
             Returns: Sub;
@@ -1761,6 +1758,12 @@ declare namespace $ {
 }
 
 declare namespace $ {
+    class $mol_media extends $mol_object2 {
+        static match(query: string, next?: boolean): boolean;
+    }
+}
+
+declare namespace $ {
     /**
      * Decorates method to fiber to ensure it is executed only once inside other fiber from [mol_wire](../wire/README.md)
      * @see https://mol.hyoo.ru/#!section=docs/=1fcpsq_1wh0h2
@@ -1803,12 +1806,6 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    class $mol_media extends $mol_object2 {
-        static match(query: string, next?: boolean): boolean;
-    }
-}
-
-declare namespace $ {
     class $mol_storage extends $mol_object2 {
         /** Is storage a long term. */
         static persisted(next?: boolean): boolean;
@@ -1829,6 +1826,13 @@ declare namespace $ {
          */
         static level(): number;
     }
+}
+
+declare namespace $ {
+    /**
+     * Disable reaping of current subscriber
+     */
+    function $mol_wire_solid(): void;
 }
 
 declare namespace $ {
@@ -1856,18 +1860,10 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    /** State of time moment */
-    class $mol_state_time extends $mol_object {
-        static task(precision: number, reset?: null): $mol_after_timeout | $mol_after_frame;
-        static now(precision: number): number;
-    }
-}
-
-declare namespace $ {
     class $mol_storage_web extends $mol_storage {
         static native(): StorageManager;
         static persisted(next?: boolean, cache?: 'cache'): boolean;
-        static estimate(): StorageEstimate;
+        static estimate(next?: null): StorageEstimate;
         static total(): number;
         static used(): number;
         static free(): number;
@@ -2026,7 +2022,8 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    class $mol_file_base extends $mol_object {
+    type Change_type = 'change' | 'rename' | 'unknown';
+    export class $mol_file_base extends $mol_object {
         static absolute<This extends typeof $mol_file_base>(this: This, path: string): InstanceType<This>;
         static relative<This extends typeof $mol_file_base>(this: This, path: string): InstanceType<This>;
         static base: string;
@@ -2035,22 +2032,24 @@ declare namespace $ {
         exists_cut(): boolean;
         protected root(): boolean;
         protected stat(next?: $mol_file_stat | null, virt?: 'virt'): $mol_file_stat | null;
-        protected static changed: Set<$mol_file_base>;
-        protected static frame: null | $mol_after_timeout;
-        protected static changed_add(type: 'change' | 'rename', path: string): void;
+        protected static changed: Map<$mol_file_base, Change_type>;
+        protected static frame: null | undefined | $mol_after_timeout;
+        protected static watching: boolean;
+        protected static changed_add(type: Change_type, path: string): void;
         /**
          * Должно быть больше, чем время между событиями от вотчера при записи внешним процессом.
          * Иначе запуск ресетов паралельно с изменением может привести к неконсистентности.
          */
         static watch_debounce(): number;
         static flush(): void;
-        protected static watching: boolean;
         protected static lock: $mol_lock;
         protected static watch_off(path: string): void;
         static unwatched<Result>(side_effect: () => Result, affected_dir: string): Result;
-        reset(): void;
+        created(): Date | null;
         modified(): Date | null;
-        version(): string;
+        version(reset?: null): string;
+        protected version_make(time?: number | bigint): string;
+        reset(): void;
         protected info(path: string): null | $mol_file_stat;
         protected ensure(): void;
         protected drop(): void;
@@ -2066,15 +2065,10 @@ declare namespace $ {
             start?: number;
         }): WritableStream<Uint8Array<ArrayBuffer>>;
         buffer(next?: Uint8Array<ArrayBuffer>): Uint8Array<ArrayBuffer>;
-        stat_make(size: number): {
-            readonly type: "file";
-            readonly size: number;
-            readonly atime: Date;
-            readonly mtime: Date;
-            readonly ctime: Date;
-        };
+        stat_make(size: number, now?: number): $mol_file_stat;
         clone(to: string): this | null;
-        watcher(): {
+        watcher(reset?: null): null | {
+            created: number | bigint;
             destructor(): void;
         };
         exists(next?: boolean): boolean;
@@ -2083,24 +2077,24 @@ declare namespace $ {
         ext(): string;
         text(next?: string, virt?: 'virt'): string;
         text_int(next?: string, virt?: 'virt'): string;
-        sub(reset?: null): this[];
+        sub(): this[];
         resolve(path: string): this;
         relate(base?: $mol_file_base): string;
         find(include?: RegExp, exclude?: RegExp): this[];
-        size(): number;
+        size(): number | bigint;
         toJSON(): string;
         open(...modes: readonly $mol_file_transaction_mode[]): $mol_file_transaction;
     }
+    export {};
 }
 
 declare namespace $ {
     type $mol_file_type = 'file' | 'dir' | 'link';
     interface $mol_file_stat {
         type: $mol_file_type;
-        size: number;
-        atime: Date;
-        mtime: Date;
-        ctime: Date;
+        size: number | bigint;
+        modified: number | bigint;
+        created: number | bigint;
     }
     class $mol_file extends $mol_file_base {
     }
@@ -2248,6 +2242,7 @@ declare namespace $ {
         protected drop(): void;
         protected copy(to: string): void;
         protected kids(): this[];
+        protected webdav_stat_make(prop_stat: ChildNode): $mol_file_stat;
         readable(opts: {
             start?: number;
             end?: number;
@@ -2417,6 +2412,7 @@ declare namespace $.$$ {
             left: number;
             top: number;
         } | null;
+        locale(): typeof $mol_locale;
         transform(): string;
     }
 }
@@ -2426,32 +2422,37 @@ declare namespace $ {
 
 declare namespace $ {
 
-	type $mol_pop_bubble__content_mol_pop_1 = $mol_type_enforce<
+	type $mol_pop_bubble__visible_mol_pop_1 = $mol_type_enforce<
+		ReturnType< $mol_pop['anchor_visible'] >
+		,
+		ReturnType< $mol_pop_bubble['visible'] >
+	>
+	type $mol_pop_bubble__content_mol_pop_2 = $mol_type_enforce<
 		ReturnType< $mol_pop['bubble_content'] >
 		,
 		ReturnType< $mol_pop_bubble['content'] >
 	>
-	type $mol_pop_bubble__height_max_mol_pop_2 = $mol_type_enforce<
+	type $mol_pop_bubble__height_max_mol_pop_3 = $mol_type_enforce<
 		ReturnType< $mol_pop['height_max'] >
 		,
 		ReturnType< $mol_pop_bubble['height_max'] >
 	>
-	type $mol_follower__offset_mol_pop_3 = $mol_type_enforce<
+	type $mol_follower__offset_mol_pop_4 = $mol_type_enforce<
 		ReturnType< $mol_pop['bubble_offset'] >
 		,
 		ReturnType< $mol_follower['offset'] >
 	>
-	type $mol_follower__align_mol_pop_4 = $mol_type_enforce<
+	type $mol_follower__align_mol_pop_5 = $mol_type_enforce<
 		ReturnType< $mol_pop['bubble_align'] >
 		,
 		ReturnType< $mol_follower['align'] >
 	>
-	type $mol_follower__Anchor_mol_pop_5 = $mol_type_enforce<
+	type $mol_follower__Anchor_mol_pop_6 = $mol_type_enforce<
 		ReturnType< $mol_pop['Anchor'] >
 		,
 		ReturnType< $mol_follower['Anchor'] >
 	>
-	type $mol_follower__Sub_mol_pop_6 = $mol_type_enforce<
+	type $mol_follower__Sub_mol_pop_7 = $mol_type_enforce<
 		ReturnType< $mol_pop['Bubble'] >
 		,
 		ReturnType< $mol_follower['Sub'] >
@@ -2462,6 +2463,7 @@ declare namespace $ {
 		Anchor( ): any
 		bubble_offset( ): readonly(number)[]
 		bubble_align( ): readonly(number)[]
+		anchor_visible( ): boolean
 		bubble_content( ): readonly($mol_view_content)[]
 		height_max( ): number
 		Bubble( ): $mol_pop_bubble
@@ -2480,11 +2482,13 @@ declare namespace $ {
 	export class $mol_pop_bubble extends $mol_view {
 		content( ): readonly($mol_view_content)[]
 		height_max( ): number
+		visible( ): boolean
 		sub( ): ReturnType< $mol_pop_bubble['content'] >
 		style( ): ({ 
 			'maxHeight': ReturnType< $mol_pop_bubble['height_max'] >,
 		})  & ReturnType< $mol_view['style'] >
 		attr( ): ({ 
+			'mol_pop_bubble_visible': ReturnType< $mol_pop_bubble['visible'] >,
 			'tabindex': number,
 			'popover': string,
 		})  & ReturnType< $mol_view['attr'] >
@@ -2500,6 +2504,7 @@ declare namespace $.$$ {
      */
     class $mol_pop extends $.$mol_pop {
         showed(next?: boolean): boolean;
+        anchor_visible(): boolean;
         sub_visible(): any[];
         height_max(): number;
         align(): string;
@@ -2640,6 +2645,14 @@ declare namespace $.$$ {
 }
 
 declare namespace $ {
+}
+
+declare namespace $ {
+    /** State of time moment */
+    class $mol_state_time extends $mol_object {
+        static task(precision: number, reset?: null): $mol_after_timeout | $mol_after_frame;
+        static now(precision: number): number;
+    }
 }
 
 declare namespace $ {
@@ -3267,11 +3280,27 @@ declare namespace $ {
 }
 
 declare namespace $ {
+    class $mol_dom_transfer extends $mol_object {
+        readonly native: DataTransfer;
+        static wrap(native: DataTransfer): $mol_dom_transfer;
+        constructor(native: DataTransfer);
+        get(type: string): string;
+        files(): {
+            [x: number]: File;
+            readonly length: number;
+            item: (index: number) => File | null;
+            [Symbol.iterator]: () => ArrayIterator<File>;
+        };
+    }
+}
+
+declare namespace $ {
     class $mol_dom_event<EventType extends Event> extends $mol_object {
         readonly native: EventType;
+        static wrap<EventType extends Event>(event: EventType): $mol_dom_event<EventType>;
         constructor(native: EventType);
         prevented(next?: boolean): boolean;
-        static wrap<EventType extends Event>(event: EventType): $mol_dom_event<EventType>;
+        transfer(): $mol_dom_transfer | null;
     }
 }
 
@@ -6310,6 +6339,7 @@ declare namespace $.$$ {
      */
     class $mol_form_field extends $.$mol_form_field {
         state(): string | null;
+        label(): readonly any[];
         bid(): string;
     }
 }
@@ -8731,38 +8761,27 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    /** @deprecated Use $mol_crypto2_nonce */
-    let $mol_crypto_salt: typeof $mol_crypto2_nonce;
-}
-
-declare namespace $ {
     type BufferSource = ArrayBufferView<ArrayBuffer> | ArrayBuffer;
-    /** Symmetric cipher with shortest payload. */
-    export class $mol_crypto_sacred extends $mol_buffer {
-        /** Key size in bytes. */
+    /** Symmetric AES-CTR secret. */
+    export class $mol_crypto2_secret extends $mol_buffer {
         static size: 16;
         /** Makes new random secret. */
-        static make(): $mol_crypto_sacred;
-        /** Makes from string of buffer view. */
+        static make(): $mol_crypto2_secret;
+        /** Makes from string or buffer view. */
         static from<This extends typeof $mol_buffer>(this: This, serial: string | ArrayBufferView<ArrayBuffer>): InstanceType<This>;
-        static from_native(native: CryptoKey): Promise<$mol_crypto_sacred>;
-        constructor(buffer: ArrayBuffer, byteOffset?: number, byteLength?: number);
+        static from_native(native: CryptoKey): Promise<$mol_crypto2_secret>;
         toString(): string;
         _native: undefined | CryptoKey & {
             type: 'secret';
         };
-        /** Native crypto secret */
+        /** Native crypto secret. */
         native(): Promise<CryptoKey & {
             type: "secret";
         }>;
-        /** Encrypt any binary message. 16n bytes */
-        encrypt(open: BufferSource, salt: BufferSource): Promise<Uint8Array<ArrayBuffer>>;
-        /** Decrypt any binary message. */
-        decrypt(closed: BufferSource, salt: BufferSource): Promise<Uint8Array<ArrayBuffer>>;
-        /** Encrypts 0xFF prefixed buffer. 16 bytes */
-        close(opened: DataView<ArrayBuffer>, salt: BufferSource): Promise<Uint8Array<ArrayBuffer>>;
-        /** Decrypts 0xFF prefixed buffer. 16 bytes */
-        open(closed: Uint8Array<ArrayBuffer>, salt: BufferSource): Promise<Uint8Array<ArrayBuffer>>;
+        /** Encrypts data without changing its length. */
+        encrypt(open: BufferSource, nonce: BufferSource): Promise<Uint8Array<ArrayBuffer>>;
+        /** Decrypts data without changing its length. */
+        decrypt(closed: BufferSource, nonce: BufferSource): Promise<Uint8Array<ArrayBuffer>>;
     }
     export {};
 }
@@ -8781,8 +8800,8 @@ declare namespace $ {
         toStringPrivate(): string;
         /** Returns Socket from this Chipher. */
         socket(): $mol_crypto2_socket;
-        /** Makes shared secret for combination of Chiper and Soacket. */
-        secret(pub: $mol_crypto2_socket): Promise<$mol_crypto_sacred>;
+        /** Makes shared secret for combination of Chiper and Socket. */
+        secret(pub: $mol_crypto2_socket): Promise<$mol_crypto2_secret>;
     }
 }
 
@@ -8825,7 +8844,7 @@ declare namespace $ {
         static grab(): $giper_baza_auth;
         static _generate(): Promise<$giper_baza_auth>;
         pass(): $giper_baza_auth_pass;
-        secret_mutual(pass: $giper_baza_auth_pass): $mol_crypto_sacred;
+        secret_mutual(pass: $giper_baza_auth_pass): $mol_crypto2_secret;
         [$mol_dev_format_head](): any[];
     }
 }
@@ -9595,7 +9614,7 @@ declare namespace $ {
         sand_open(sand: $giper_baza_unit_sand): Promise<Uint8Array<ArrayBuffer>>;
         encryptable(): boolean;
         encrypted(next?: boolean): boolean;
-        secret(): $mol_crypto_sacred | null;
+        secret(): $mol_crypto2_secret | null;
         dump(): {
             land: $giper_baza_link;
             units: $giper_baza_unit_base[];
@@ -9611,6 +9630,7 @@ declare namespace $ {
         send_code(code: $mol_rest_code): void;
         send_type(mime: $mol_rest_port_mime): void;
         send_name(name: string): void;
+        send_prop(name: string, value: string): void;
         origin(): string;
         address(): string;
         send_data(data: null | string | Uint8Array<ArrayBuffer> | Element | object): void;
@@ -9741,7 +9761,8 @@ declare namespace $ {
         lord(next?: $giper_baza_link): $giper_baza_link;
         /** Unique number for encryption */
         salt(): Uint8Array<ArrayBuffer>;
-        hash(): $giper_baza_link;
+        _hash: null | $giper_baza_link;
+        hash(refresh?: null): $giper_baza_link;
         tier_min(): $giper_baza_rank_tier;
         encoded(): boolean;
         _land: null | $giper_baza_land;
@@ -39926,6 +39947,18 @@ declare namespace $ {
 }
 
 declare namespace $ {
+    function $mol_offline(): void;
+}
+
+declare namespace $ {
+    /** Installs service worker proxy, which caches all requests and respond from cache on http errors. */
+    function $mol_offline_web(): void;
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
 
 	type $mol_search__query_mol_book2_catalog_1 = $mol_type_enforce<
 		ReturnType< $mol_book2_catalog['menu_filter'] >
@@ -40238,6 +40271,35 @@ declare namespace $.$$ {
 
 declare namespace $ {
 
+	export class $mol_icon_link extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=link.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_link_variant extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=variant.view.tree.d.ts.map
+declare namespace $ {
+}
+
+declare namespace $ {
+
+	export class $mol_bar extends $mol_view {
+	}
+	
+}
+
+//# sourceMappingURL=bar.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_drop extends $mol_ghost {
 		enter( next?: any ): any
 		move( next?: any ): any
@@ -40250,10 +40312,10 @@ declare namespace $ {
 			dragover( next?: ReturnType< $mol_drop['move'] > ): ReturnType< $mol_drop['move'] >,
 			dragleave( next?: ReturnType< $mol_drop['leave'] > ): ReturnType< $mol_drop['leave'] >,
 			drop( next?: ReturnType< $mol_drop['drop'] > ): ReturnType< $mol_drop['drop'] >,
-		}) 
+		})  & ReturnType< $mol_ghost['event'] >
 		attr( ): ({ 
 			'mol_drop_status': ReturnType< $mol_drop['status'] >,
-		}) 
+		})  & ReturnType< $mol_ghost['attr'] >
 		adopt( next?: Record<string, any> ): Record<string, any>
 		receive( next?: any ): any
 		allow( ): readonly(any)[]
@@ -40296,17 +40358,6 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=box.view.tree.d.ts.map
-declare namespace $ {
-}
-
-declare namespace $ {
-
-	export class $mol_bar extends $mol_view {
-	}
-	
-}
-
-//# sourceMappingURL=bar.view.tree.d.ts.map
 declare namespace $ {
 
 	type $mol_hotkey__key_mol_bigint_field_1 = $mol_type_enforce<
@@ -40850,7 +40901,13 @@ declare namespace $ {
 		,
 		ReturnType< $mol_date_calendar['head'] >
 	>
+	type $mol_speck__value_mol_date_32 = $mol_type_enforce<
+		ReturnType< $mol_date['error'] >
+		,
+		ReturnType< $mol_speck['value'] >
+	>
 	export class $mol_date extends $mol_pick {
+		error( ): string
 		enabled( ): boolean
 		today_click( next?: any ): any
 		Today_icon( ): $mol_icon_calendar_today
@@ -40895,6 +40952,7 @@ declare namespace $ {
 		Calendar_tools( ): $mol_view
 		Calendar( ): $mol_date_calendar
 		Icon( ): $mol_icon_calendar
+		Error( ): $mol_speck
 		bubble_content( ): readonly(any)[]
 		value_number( next?: number ): number
 		value_moment( next?: $mol_time_moment ): $mol_time_moment
@@ -40936,15 +40994,17 @@ declare namespace $.$$ {
      * @see https://mol.hyoo.ru/#!section=demos/demo=mol_date_demo
      */
     class $mol_date extends $.$mol_date {
-        trigger_content(): (string | $mol_icon_calendar)[];
+        trigger_content(): ($mol_speck | $mol_icon_calendar)[] | (string | $mol_icon_calendar)[];
         input_mask(val: string): "____-__-__ __:__" | "____-__-__ ";
         input_content(): ($mol_button_minor | $.$mol_format)[];
+        error(): string;
         value(val?: string): string;
         value_moment(next?: $mol_time_moment): $mol_time_moment;
         value_number(next?: number): number;
         value_moment_today(): $mol_time_moment;
         clear(): void;
         month_moment(next?: $mol_time_moment): $mol_time_moment;
+        protected value_moment_safe(): $mol_time_moment | null;
         day_selected(day: string): boolean;
         day_click(day: string): void;
         month_prev(): void;
@@ -41000,39 +41060,32 @@ declare namespace $ {
 		,
 		ReturnType< $mol_textarea_edit['submit_with_ctrl'] >
 	>
-	type $mol_text_code__attr_mol_textarea_9 = $mol_type_enforce<
-		({ 
-			'inert': string,
-		})  & ReturnType< $mol_text_code['attr'] >
-		,
-		ReturnType< $mol_text_code['attr'] >
-	>
-	type $mol_text_code__text_mol_textarea_10 = $mol_type_enforce<
+	type $mol_text_code__text_mol_textarea_9 = $mol_type_enforce<
 		ReturnType< $mol_textarea['value'] >
 		,
 		ReturnType< $mol_text_code['text'] >
 	>
-	type $mol_text_code__render_visible_only_mol_textarea_11 = $mol_type_enforce<
+	type $mol_text_code__render_visible_only_mol_textarea_10 = $mol_type_enforce<
 		boolean
 		,
 		ReturnType< $mol_text_code['render_visible_only'] >
 	>
-	type $mol_text_code__row_numb_mol_textarea_12 = $mol_type_enforce<
+	type $mol_text_code__row_numb_mol_textarea_11 = $mol_type_enforce<
 		ReturnType< $mol_textarea['row_numb'] >
 		,
 		ReturnType< $mol_text_code['row_numb'] >
 	>
-	type $mol_text_code__sidebar_showed_mol_textarea_13 = $mol_type_enforce<
+	type $mol_text_code__sidebar_showed_mol_textarea_12 = $mol_type_enforce<
 		ReturnType< $mol_textarea['sidebar_showed'] >
 		,
 		ReturnType< $mol_text_code['sidebar_showed'] >
 	>
-	type $mol_text_code__highlight_mol_textarea_14 = $mol_type_enforce<
+	type $mol_text_code__highlight_mol_textarea_13 = $mol_type_enforce<
 		ReturnType< $mol_textarea['highlight'] >
 		,
 		ReturnType< $mol_text_code['highlight'] >
 	>
-	type $mol_text_code__syntax_mol_textarea_15 = $mol_type_enforce<
+	type $mol_text_code__syntax_mol_textarea_14 = $mol_type_enforce<
 		ReturnType< $mol_textarea['syntax'] >
 		,
 		ReturnType< $mol_text_code['syntax'] >
@@ -41136,21 +41189,21 @@ declare namespace $ {
 		drag_move( next?: ReturnType< $mol_drag['move'] > ): ReturnType< $mol_drag['move'] >
 		end( next?: any ): any
 		drag_end( next?: ReturnType< $mol_drag['end'] > ): ReturnType< $mol_drag['end'] >
+		draggable( ): boolean
 		status( next?: string ): string
+		plain( ): ReturnType< $mol_drag['title'] >
+		html( ): string
+		uris( ): string
 		event( ): ({ 
 			dragstart( next?: ReturnType< $mol_drag['drag_start'] > ): ReturnType< $mol_drag['drag_start'] >,
 			drag( next?: ReturnType< $mol_drag['drag_move'] > ): ReturnType< $mol_drag['drag_move'] >,
 			dragend( next?: ReturnType< $mol_drag['drag_end'] > ): ReturnType< $mol_drag['drag_end'] >,
-		}) 
+		})  & ReturnType< $mol_ghost['event'] >
 		attr( ): ({ 
-			'draggable': boolean,
+			'draggable': ReturnType< $mol_drag['draggable'] >,
 			'mol_drag_status': ReturnType< $mol_drag['status'] >,
-		}) 
-		transfer( ): ({ 
-			'text/plain': string,
-			'text/html': string,
-			'text/uri-list': string,
-		}) 
+		})  & ReturnType< $mol_ghost['attr'] >
+		transfer( ): Record<string, string>
 		allow_copy( ): boolean
 		allow_link( ): boolean
 		allow_move( ): boolean
@@ -41624,15 +41677,6 @@ declare namespace $.$$ {
 
 declare namespace $ {
 
-	export class $mol_icon_link extends $mol_icon {
-		path( ): string
-	}
-	
-}
-
-//# sourceMappingURL=link.view.tree.d.ts.map
-declare namespace $ {
-
 	type $giper_baza_link_chip__link_giper_baza_vary_edit_1 = $mol_type_enforce<
 		ReturnType< $giper_baza_vary_edit['link'] >
 		,
@@ -41736,13 +41780,22 @@ declare namespace $ {
 //# sourceMappingURL=paste.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_marker extends $mol_icon {
+	export class $mol_icon_arrow_collapse extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=marker.view.tree.d.ts.map
+//# sourceMappingURL=collapse.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_arrow_collapse_left extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=left.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_format_size extends $mol_icon {
@@ -41808,22 +41861,85 @@ declare namespace $ {
 //# sourceMappingURL=xml.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_arrow_collapse extends $mol_icon {
+	export class $mol_icon_marker extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=collapse.view.tree.d.ts.map
+//# sourceMappingURL=marker.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_arrow_collapse_left extends $mol_icon {
+	export class $mol_icon_upload extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=left.view.tree.d.ts.map
+//# sourceMappingURL=upload.view.tree.d.ts.map
+declare namespace $ {
+
+	type $mol_button_open_native__files_mol_button_open_1 = $mol_type_enforce<
+		ReturnType< $mol_button_open['files_handled'] >
+		,
+		ReturnType< $mol_button_open_native['files'] >
+	>
+	type $mol_button_open_native__accept_mol_button_open_2 = $mol_type_enforce<
+		ReturnType< $mol_button_open['accept'] >
+		,
+		ReturnType< $mol_button_open_native['accept'] >
+	>
+	type $mol_button_open_native__multiple_mol_button_open_3 = $mol_type_enforce<
+		ReturnType< $mol_button_open['multiple'] >
+		,
+		ReturnType< $mol_button_open_native['multiple'] >
+	>
+	export class $mol_button_open extends $mol_button_minor {
+		Icon( ): $mol_icon_upload
+		files( next?: readonly(File)[] ): readonly(File)[]
+		files_handled( next?: ReturnType< $mol_button_open['files'] > ): ReturnType< $mol_button_open['files'] >
+		accept( ): string
+		multiple( ): boolean
+		Native( ): $mol_button_open_native
+		sub( ): readonly(any)[]
+	}
+	
+	export class $mol_button_open_native extends $mol_view {
+		accept( ): string
+		multiple( ): boolean
+		picked( next?: any ): any
+		dom_name( ): string
+		files( next?: readonly(File)[] ): readonly(File)[]
+		attr( ): ({ 
+			'type': string,
+			'accept': ReturnType< $mol_button_open_native['accept'] >,
+			'multiple': ReturnType< $mol_button_open_native['multiple'] >,
+		}) 
+		event( ): ({ 
+			change( next?: ReturnType< $mol_button_open_native['picked'] > ): ReturnType< $mol_button_open_native['picked'] >,
+		}) 
+	}
+	
+}
+
+//# sourceMappingURL=open.view.tree.d.ts.map
+declare namespace $.$$ {
+    class $mol_button_open extends $.$mol_button_open {
+        files_handled(next?: readonly File[]): readonly File[];
+    }
+    /**
+     * File open button
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_button_demo
+     */
+    class $mol_button_open_native extends $.$mol_button_open_native {
+        dom_node(): HTMLInputElement;
+        picked(): void;
+    }
+}
+
+declare namespace $ {
+}
+
 declare namespace $ {
     function $mol_jsx_attach<Result>(next: typeof $mol_jsx_document, action: () => Result): Result;
 }
@@ -41835,11 +41951,13 @@ declare namespace $ {
         constructor(node: Node, pos: number);
         /** Iterator for deep comparison. */
         [Symbol.iterator](): ArrayIterator<number | Node>;
+        /** Point before the node. */
+        static nose(node: Node): $mol_dom_point;
         /** Point after start of the node. */
         static head(node: Node): $mol_dom_point;
         /** Point before end of the node. */
         static foot(node: Node): $mol_dom_point;
-        /** Point after end of the node. */
+        /** Point after the node. */
         static tail(node: Node): $mol_dom_point;
         /** Is point after start of the node. */
         is_head(): boolean;
@@ -41854,6 +41972,8 @@ declare namespace $ {
         /** Point after end of the node. */
         tail(): $mol_dom_point;
         native(): readonly [Node, number];
+        /** Finds child of container which contains this point. */
+        lifted_to(container: Node): Node;
         /** Point near the node. -1: before, +1: after. */
         static near(node: Node, axis: -1 | 1): $mol_dom_point | null;
         /** Point near the node. -1: before, +1: after. */
@@ -41868,7 +41988,7 @@ declare namespace $ {
     class $mol_dom_range extends Object {
         readonly anchor: $mol_dom_point;
         readonly extend: $mol_dom_point;
-        constructor(anchor: $mol_dom_point, extend: $mol_dom_point);
+        constructor(anchor: $mol_dom_point, extend?: $mol_dom_point);
         /** Iterator for deep comparison. */
         [Symbol.iterator](): ArrayIterator<$mol_dom_point>;
         /** Makes range from selection with direction storing. */
@@ -41881,6 +42001,10 @@ declare namespace $ {
         static around(node: Node): $mol_dom_range;
         /** Deeper Element which contain whole selection. */
         container(): Node;
+        /** Returns range with points ordered in document order. */
+        ordered(): $mol_dom_range;
+        /** Raises range boundaries to a common parent. */
+        lifted(): $mol_dom_range;
         /** Has now content. */
         is_empty(): boolean;
         /** Swap start and end points. */
@@ -41922,6 +42046,3211 @@ declare namespace $ {
 }
 
 declare namespace $ {
+    /**
+     * Checks for some of given runtype or throws error.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_variant_demo
+     */
+    function $mol_data_variant<Sub extends $mol_data_value[]>(...sub: Sub): ((val: Parameters<Sub[number]>[0]) => ReturnType<Sub[number]>) & {
+        config: Sub;
+        Value: ReturnType<Sub[number]>;
+    };
+}
+
+declare namespace $ {
+    /**
+     * Checks for string and returns string type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_string_demo
+     */
+    let $mol_data_string: (val: string) => string;
+}
+
+declare namespace $ {
+    /**
+     * Checks for undefined or passing given runtype.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_optional_demo
+     */
+    function $mol_data_optional<Sub extends $mol_data_value, Fallback extends undefined | (() => ReturnType<Sub>)>(sub: Sub, fallback?: Fallback): ((val: Parameters<Sub>[0] | undefined) => ReturnType<Sub> | (Fallback extends undefined ? undefined : ReturnType<Extract<Fallback, () => any>>)) & {
+        config: {
+            sub: Sub;
+            fallback: Fallback | undefined;
+        };
+        Value: ReturnType<Sub> | (Fallback extends undefined ? undefined : ReturnType<Extract<Fallback, () => any>>);
+    };
+}
+
+declare namespace $ {
+    /**
+     * Fields that can be set to undefined makes optional
+     *
+     * 	type User = $mol_type_partial_undefined<{ name : string , age : number | undefined }> // { name : string , age? : number | undefined }
+     */
+    type $mol_type_partial_undefined<Val> = $mol_type_merge<$mol_type_override<Partial<Val>, Pick<Val, {
+        [Field in keyof Val]: undefined extends Val[Field] ? never : Field;
+    }[keyof Val]>>>;
+}
+
+declare namespace $ {
+    /**
+     * Checks for record of given fields with by its runtypes and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_record_demo
+     */
+    function $mol_data_record<Sub extends Record<string, $mol_data_value>>(sub: Sub): ((val: $mol_type_merge<$mol_type_override<Partial<{ [key in keyof Sub]: Parameters<Sub[key]>[0]; }>, Pick<{ [key in keyof Sub]: Parameters<Sub[key]>[0]; }, { [Field in keyof { [key in keyof Sub]: Parameters<Sub[key]>[0]; }]: undefined extends { [key in keyof Sub]: Parameters<Sub[key]>[0]; }[Field] ? never : Field; }[keyof Sub]>>>) => Readonly<$mol_type_merge<$mol_type_override<Partial<{ [key_1 in keyof Sub]: ReturnType<Sub[key_1]>; }>, Pick<{ [key_1 in keyof Sub]: ReturnType<Sub[key_1]>; }, { [Field_1 in keyof { [key_1 in keyof Sub]: ReturnType<Sub[key_1]>; }]: undefined extends { [key_1 in keyof Sub]: ReturnType<Sub[key_1]>; }[Field_1] ? never : Field_1; }[keyof Sub]>>>>) & {
+        config: Sub;
+        Value: Readonly<$mol_type_merge<$mol_type_override<Partial<{ [key in keyof Sub]: ReturnType<Sub[key]>; }>, Pick<{ [key in keyof Sub]: ReturnType<Sub[key]>; }, { [Field in keyof { [key in keyof Sub]: ReturnType<Sub[key]>; }]: undefined extends { [key in keyof Sub]: ReturnType<Sub[key]>; }[Field] ? never : Field; }[keyof Sub]>>>>;
+    };
+}
+
+declare namespace $ {
+    /**
+     * Checks for array of given runtype and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_array_demo
+     */
+    function $mol_data_array<Sub extends $mol_data_value>(sub: Sub): ((val: readonly Parameters<Sub>[0][]) => readonly ReturnType<Sub>[]) & {
+        config: Sub;
+        Value: readonly ReturnType<Sub>[];
+    };
+}
+
+declare namespace $ {
+    /**
+     * Checks for boolean and returns boolean type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_boolean_demo
+     */
+    let $mol_data_boolean: (val: boolean) => boolean;
+}
+
+declare namespace $ {
+    type $hyoo_harp_query<Field extends string = string> = {
+        [field in Field]: $hyoo_harp_query<never>;
+    } & {
+        '+'?: boolean;
+        '='?: any[][];
+        '!='?: any[][];
+    };
+}
+
+declare namespace $ {
+    function $hyoo_harp_from_string(uri: string): $hyoo_harp_query;
+}
+
+declare namespace $ {
+    function $hyoo_harp_to_string<Query extends $hyoo_harp_query>(query: Query): string;
+}
+
+declare namespace $ {
+    function $hyoo_harp_scheme<Sub extends Record<string, $mol_data_value<any, any>>, Value extends $mol_data_value<any, any> = typeof $mol_data_integer>(sub: Sub, value?: Value): ((val: $mol_type_merge<$mol_type_override<Partial<Sub & {
+        '+': ((val: boolean | undefined) => boolean | undefined) & {
+            config: {
+                sub: (val: boolean) => boolean;
+                fallback: (() => boolean) | undefined;
+            };
+            Value: boolean | undefined;
+        };
+        '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        _num: ((val: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined) => Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined) & {
+            config: {
+                sub: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                }) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) & {
+                    config: {
+                        '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                            config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                config: ((this: any, input: string | number) => number) & {
+                                    config: {
+                                        funcs: [((val: string | number) => string | number) & {
+                                            config: [(val: string) => string, typeof $mol_data_integer];
+                                            Value: string | number;
+                                        }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                    };
+                                    Value: number;
+                                };
+                                Value: readonly number[];
+                            };
+                            Value: readonly (readonly number[])[];
+                        };
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>;
+                };
+                fallback: (() => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) | undefined;
+            };
+            Value: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+        };
+        _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+    } extends infer T ? { [key in keyof T]: Parameters<T[key]>[0]; } : never>, Pick<Sub & {
+        '+': ((val: boolean | undefined) => boolean | undefined) & {
+            config: {
+                sub: (val: boolean) => boolean;
+                fallback: (() => boolean) | undefined;
+            };
+            Value: boolean | undefined;
+        };
+        '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        _num: ((val: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined) => Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined) & {
+            config: {
+                sub: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                }) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) & {
+                    config: {
+                        '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                            config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                config: ((this: any, input: string | number) => number) & {
+                                    config: {
+                                        funcs: [((val: string | number) => string | number) & {
+                                            config: [(val: string) => string, typeof $mol_data_integer];
+                                            Value: string | number;
+                                        }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                    };
+                                    Value: number;
+                                };
+                                Value: readonly number[];
+                            };
+                            Value: readonly (readonly number[])[];
+                        };
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>;
+                };
+                fallback: (() => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) | undefined;
+            };
+            Value: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+        };
+        _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+    } extends infer T_1 ? { [key in keyof T_1]: Parameters<T_1[key]>[0]; } : never, ((Sub & {
+        '+': ((val: boolean | undefined) => boolean | undefined) & {
+            config: {
+                sub: (val: boolean) => boolean;
+                fallback: (() => boolean) | undefined;
+            };
+            Value: boolean | undefined;
+        };
+        '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        _num: ((val: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined) => Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined) & {
+            config: {
+                sub: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                }) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) & {
+                    config: {
+                        '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                            config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                config: ((this: any, input: string | number) => number) & {
+                                    config: {
+                                        funcs: [((val: string | number) => string | number) & {
+                                            config: [(val: string) => string, typeof $mol_data_integer];
+                                            Value: string | number;
+                                        }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                    };
+                                    Value: number;
+                                };
+                                Value: readonly number[];
+                            };
+                            Value: readonly (readonly number[])[];
+                        };
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>;
+                };
+                fallback: (() => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) | undefined;
+            };
+            Value: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+        };
+        _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+    } extends infer T_3 ? { [key in keyof T_3]: Parameters<T_3[key]>[0]; } : never) extends infer T_2 ? { [Field in keyof T_2]: undefined extends T_2[Field] ? never : Field; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>) => Readonly<$mol_type_merge<$mol_type_override<Partial<Sub & {
+        '+': ((val: boolean | undefined) => boolean | undefined) & {
+            config: {
+                sub: (val: boolean) => boolean;
+                fallback: (() => boolean) | undefined;
+            };
+            Value: boolean | undefined;
+        };
+        '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        _num: ((val: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined) => Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined) & {
+            config: {
+                sub: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                }) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) & {
+                    config: {
+                        '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                            config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                config: ((this: any, input: string | number) => number) & {
+                                    config: {
+                                        funcs: [((val: string | number) => string | number) & {
+                                            config: [(val: string) => string, typeof $mol_data_integer];
+                                            Value: string | number;
+                                        }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                    };
+                                    Value: number;
+                                };
+                                Value: readonly number[];
+                            };
+                            Value: readonly (readonly number[])[];
+                        };
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>;
+                };
+                fallback: (() => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) | undefined;
+            };
+            Value: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+        };
+        _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+    } extends infer T_4 ? { [key_1 in keyof T_4]: ReturnType<T_4[key_1]>; } : never>, Pick<Sub & {
+        '+': ((val: boolean | undefined) => boolean | undefined) & {
+            config: {
+                sub: (val: boolean) => boolean;
+                fallback: (() => boolean) | undefined;
+            };
+            Value: boolean | undefined;
+        };
+        '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        _num: ((val: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined) => Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined) & {
+            config: {
+                sub: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                }) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) & {
+                    config: {
+                        '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                            config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                config: ((this: any, input: string | number) => number) & {
+                                    config: {
+                                        funcs: [((val: string | number) => string | number) & {
+                                            config: [(val: string) => string, typeof $mol_data_integer];
+                                            Value: string | number;
+                                        }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                    };
+                                    Value: number;
+                                };
+                                Value: readonly number[];
+                            };
+                            Value: readonly (readonly number[])[];
+                        };
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>;
+                };
+                fallback: (() => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) | undefined;
+            };
+            Value: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+        };
+        _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+    } extends infer T_5 ? { [key_1 in keyof T_5]: ReturnType<T_5[key_1]>; } : never, ((Sub & {
+        '+': ((val: boolean | undefined) => boolean | undefined) & {
+            config: {
+                sub: (val: boolean) => boolean;
+                fallback: (() => boolean) | undefined;
+            };
+            Value: boolean | undefined;
+        };
+        '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+            config: {
+                sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                    config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                        config: Value;
+                        Value: readonly ReturnType<Value>[];
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[];
+                };
+                fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+            };
+            Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+        };
+        _num: ((val: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined) => Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined) & {
+            config: {
+                sub: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                }) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) & {
+                    config: {
+                        '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                            config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                config: ((this: any, input: string | number) => number) & {
+                                    config: {
+                                        funcs: [((val: string | number) => string | number) & {
+                                            config: [(val: string) => string, typeof $mol_data_integer];
+                                            Value: string | number;
+                                        }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                    };
+                                    Value: number;
+                                };
+                                Value: readonly number[];
+                            };
+                            Value: readonly (readonly number[])[];
+                        };
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>;
+                };
+                fallback: (() => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }>) | undefined;
+            };
+            Value: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+        };
+        _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+    } extends infer T_7 ? { [key_1 in keyof T_7]: ReturnType<T_7[key_1]>; } : never) extends infer T_6 ? { [Field_1 in keyof T_6]: undefined extends T_6[Field_1] ? never : Field_1; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>>) & {
+        config: Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        };
+        Value: Readonly<$mol_type_merge<$mol_type_override<Partial<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T]: ReturnType<T[key]>; } : never>, Pick<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_1 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_1]: ReturnType<T_1[key]>; } : never, ((Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_3 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_3]: ReturnType<T_3[key]>; } : never) extends infer T_2 ? { [Field in keyof T_2]: undefined extends T_2[Field] ? never : Field; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>>;
+    } & {
+        parse(str: string): Readonly<$mol_type_merge<$mol_type_override<Partial<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_4 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_4]: ReturnType<T_4[key]>; } : never>, Pick<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_5 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_5]: ReturnType<T_5[key]>; } : never, ((Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_7 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_7]: ReturnType<T_7[key]>; } : never) extends infer T_6 ? { [Field in keyof T_6]: undefined extends T_6[Field] ? never : Field; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>>;
+        build(query: Parameters<((val: $mol_type_merge<$mol_type_override<Partial<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_4 ? { [key_1 in keyof T_4]: Parameters<T_4[key_1]>[0]; } : never>, Pick<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_5 ? { [key_1 in keyof T_5]: Parameters<T_5[key_1]>[0]; } : never, ((Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_7 ? { [key_1 in keyof T_7]: Parameters<T_7[key_1]>[0]; } : never) extends infer T_6 ? { [Field_1 in keyof T_6]: undefined extends T_6[Field_1] ? never : Field_1; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>) => Readonly<$mol_type_merge<$mol_type_override<Partial<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_8 ? { [key in keyof T_8]: ReturnType<T_8[key]>; } : never>, Pick<Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_9 ? { [key in keyof T_9]: ReturnType<T_9[key]>; } : never, ((Sub & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                        config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                            config: Value;
+                            Value: readonly ReturnType<Value>[];
+                        };
+                        Value: readonly (readonly ReturnType<Value>[])[];
+                    };
+                    fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                };
+                Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+        } extends infer T_11 ? { [key in keyof T_11]: ReturnType<T_11[key]>; } : never) extends infer T_10 ? { [Field in keyof T_10]: undefined extends T_10[Field] ? never : Field; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>>) & {
+            config: Sub & {
+                '+': ((val: boolean | undefined) => boolean | undefined) & {
+                    config: {
+                        sub: (val: boolean) => boolean;
+                        fallback: (() => boolean) | undefined;
+                    };
+                    Value: boolean | undefined;
+                };
+                '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                _num: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined) & {
+                    config: {
+                        sub: ((val: {
+                            '=': readonly (readonly (string | number)[])[];
+                        }) => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) & {
+                            config: {
+                                '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                    config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                        config: ((this: any, input: string | number) => number) & {
+                                            config: {
+                                                funcs: [((val: string | number) => string | number) & {
+                                                    config: [(val: string) => string, typeof $mol_data_integer];
+                                                    Value: string | number;
+                                                }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                            };
+                                            Value: number;
+                                        };
+                                        Value: readonly number[];
+                                    };
+                                    Value: readonly (readonly number[])[];
+                                };
+                            };
+                            Value: Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>;
+                        };
+                        fallback: (() => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) | undefined;
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                };
+                _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            };
+            Value: Readonly<$mol_type_merge<$mol_type_override<Partial<Sub & {
+                '+': ((val: boolean | undefined) => boolean | undefined) & {
+                    config: {
+                        sub: (val: boolean) => boolean;
+                        fallback: (() => boolean) | undefined;
+                    };
+                    Value: boolean | undefined;
+                };
+                '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                _num: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined) & {
+                    config: {
+                        sub: ((val: {
+                            '=': readonly (readonly (string | number)[])[];
+                        }) => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) & {
+                            config: {
+                                '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                    config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                        config: ((this: any, input: string | number) => number) & {
+                                            config: {
+                                                funcs: [((val: string | number) => string | number) & {
+                                                    config: [(val: string) => string, typeof $mol_data_integer];
+                                                    Value: string | number;
+                                                }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                            };
+                                            Value: number;
+                                        };
+                                        Value: readonly number[];
+                                    };
+                                    Value: readonly (readonly number[])[];
+                                };
+                            };
+                            Value: Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>;
+                        };
+                        fallback: (() => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) | undefined;
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                };
+                _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            } extends infer T_4 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_4]: ReturnType<T_4[key]>; } : never>, Pick<Sub & {
+                '+': ((val: boolean | undefined) => boolean | undefined) & {
+                    config: {
+                        sub: (val: boolean) => boolean;
+                        fallback: (() => boolean) | undefined;
+                    };
+                    Value: boolean | undefined;
+                };
+                '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                _num: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined) & {
+                    config: {
+                        sub: ((val: {
+                            '=': readonly (readonly (string | number)[])[];
+                        }) => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) & {
+                            config: {
+                                '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                    config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                        config: ((this: any, input: string | number) => number) & {
+                                            config: {
+                                                funcs: [((val: string | number) => string | number) & {
+                                                    config: [(val: string) => string, typeof $mol_data_integer];
+                                                    Value: string | number;
+                                                }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                            };
+                                            Value: number;
+                                        };
+                                        Value: readonly number[];
+                                    };
+                                    Value: readonly (readonly number[])[];
+                                };
+                            };
+                            Value: Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>;
+                        };
+                        fallback: (() => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) | undefined;
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                };
+                _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            } extends infer T_5 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_5]: ReturnType<T_5[key]>; } : never, ((Sub & {
+                '+': ((val: boolean | undefined) => boolean | undefined) & {
+                    config: {
+                        sub: (val: boolean) => boolean;
+                        fallback: (() => boolean) | undefined;
+                    };
+                    Value: boolean | undefined;
+                };
+                '=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                '!=': ((val: readonly (readonly Parameters<Value>[0][])[] | undefined) => readonly (readonly ReturnType<Value>[])[] | undefined) & {
+                    config: {
+                        sub: ((val: readonly (readonly Parameters<Value>[0][])[]) => readonly (readonly ReturnType<Value>[])[]) & {
+                            config: ((val: readonly Parameters<Value>[0][]) => readonly ReturnType<Value>[]) & {
+                                config: Value;
+                                Value: readonly ReturnType<Value>[];
+                            };
+                            Value: readonly (readonly ReturnType<Value>[])[];
+                        };
+                        fallback: (() => readonly (readonly ReturnType<Value>[])[]) | undefined;
+                    };
+                    Value: readonly (readonly ReturnType<Value>[])[] | undefined;
+                };
+                _num: ((val: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined) => Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined) & {
+                    config: {
+                        sub: ((val: {
+                            '=': readonly (readonly (string | number)[])[];
+                        }) => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) & {
+                            config: {
+                                '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                    config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                        config: ((this: any, input: string | number) => number) & {
+                                            config: {
+                                                funcs: [((val: string | number) => string | number) & {
+                                                    config: [(val: string) => string, typeof $mol_data_integer];
+                                                    Value: string | number;
+                                                }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                            };
+                                            Value: number;
+                                        };
+                                        Value: readonly number[];
+                                    };
+                                    Value: readonly (readonly number[])[];
+                                };
+                            };
+                            Value: Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>;
+                        };
+                        fallback: (() => Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>) | undefined;
+                    };
+                    Value: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                };
+                _len: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _max: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _min: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+                _sum: $mol_data_value<Readonly<{ [Key in keyof Sub]: Parameters<Sub[Key]>[0]; }> | undefined, Readonly<{ [Key_1 in keyof Sub]: ReturnType<Sub[Key_1]>; }> | undefined>;
+            } extends infer T_7 extends Record<string, $mol_data_value<any, any>> ? { [key in keyof T_7]: ReturnType<T_7[key]>; } : never) extends infer T_6 ? { [Field in keyof T_6]: undefined extends T_6[Field] ? never : Field; } : never)["+" | "=" | "!=" | "_num" | keyof Sub | "_len" | "_max" | "_min" | "_sum"]>>>>;
+        }>[0]): string;
+    };
+}
+
+declare namespace $ {
+    let $mol_file_extensions: Record<string, $mol_rest_port_mime>;
+    let $mol_file_extensions_mime: {
+        [k: string]: string;
+    };
+}
+
+declare namespace $ {
+    export const $giper_baza_file_csp: readonly ["Content-Security-Policy", "sandbox; default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; form-action 'none'"];
+    export const $giper_baza_file_query: ((val: {
+        '+'?: boolean | undefined;
+        '='?: readonly (readonly number[])[] | undefined;
+        '!='?: readonly (readonly number[])[] | undefined;
+        _num?: {
+            '=': readonly (readonly (string | number)[])[];
+        } | undefined;
+        _len?: Readonly<{
+            BAZA: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+            file: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+        }> | undefined;
+        _max?: Readonly<{
+            BAZA: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+            file: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+        }> | undefined;
+        _min?: Readonly<{
+            BAZA: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+            file: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+        }> | undefined;
+        _sum?: Readonly<{
+            BAZA: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+            file: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+        }> | undefined;
+        BAZA: {
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly number[])[] | undefined;
+            '!='?: readonly (readonly number[])[] | undefined;
+            _num?: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined;
+            _len?: Readonly<{}> | undefined;
+            _max?: Readonly<{}> | undefined;
+            _min?: Readonly<{}> | undefined;
+            _sum?: Readonly<{}> | undefined;
+        };
+        file: {
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly string[])[] | undefined;
+            '!='?: readonly (readonly string[])[] | undefined;
+            _num?: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined;
+            _len?: Readonly<{}> | undefined;
+            _max?: Readonly<{}> | undefined;
+            _min?: Readonly<{}> | undefined;
+            _sum?: Readonly<{}> | undefined;
+        };
+    }) => Readonly<{
+        '+'?: boolean | undefined;
+        '='?: readonly (readonly number[])[] | undefined;
+        '!='?: readonly (readonly number[])[] | undefined;
+        _num?: Readonly<{
+            '=': readonly (readonly number[])[];
+        }> | undefined;
+        _len?: Readonly<{
+            BAZA: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+            file: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+        }> | undefined;
+        _max?: Readonly<{
+            BAZA: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+            file: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+        }> | undefined;
+        _min?: Readonly<{
+            BAZA: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+            file: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+        }> | undefined;
+        _sum?: Readonly<{
+            BAZA: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+            file: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+        }> | undefined;
+        BAZA: Readonly<{
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly number[])[] | undefined;
+            '!='?: readonly (readonly number[])[] | undefined;
+            _num?: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+            _len?: Readonly<{}> | undefined;
+            _max?: Readonly<{}> | undefined;
+            _min?: Readonly<{}> | undefined;
+            _sum?: Readonly<{}> | undefined;
+        }>;
+        file: Readonly<{
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly string[])[] | undefined;
+            '!='?: readonly (readonly string[])[] | undefined;
+            _num?: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+            _len?: Readonly<{}> | undefined;
+            _max?: Readonly<{}> | undefined;
+            _min?: Readonly<{}> | undefined;
+            _sum?: Readonly<{}> | undefined;
+        }>;
+    }>) & {
+        config: {
+            BAZA: ((val: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }) => Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>) & {
+                config: {
+                    '+': ((val: boolean | undefined) => boolean | undefined) & {
+                        config: {
+                            sub: (val: boolean) => boolean;
+                            fallback: (() => boolean) | undefined;
+                        };
+                        Value: boolean | undefined;
+                    };
+                    '=': ((val: readonly (readonly number[])[] | undefined) => readonly (readonly number[])[] | undefined) & {
+                        config: {
+                            sub: ((val: readonly (readonly number[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly number[]) => readonly number[]) & {
+                                    config: typeof $mol_data_integer;
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                            fallback: (() => readonly (readonly number[])[]) | undefined;
+                        };
+                        Value: readonly (readonly number[])[] | undefined;
+                    };
+                    '!=': ((val: readonly (readonly number[])[] | undefined) => readonly (readonly number[])[] | undefined) & {
+                        config: {
+                            sub: ((val: readonly (readonly number[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly number[]) => readonly number[]) & {
+                                    config: typeof $mol_data_integer;
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                            fallback: (() => readonly (readonly number[])[]) | undefined;
+                        };
+                        Value: readonly (readonly number[])[] | undefined;
+                    };
+                    _num: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined) & {
+                        config: {
+                            sub: ((val: {
+                                '=': readonly (readonly (string | number)[])[];
+                            }) => Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>) & {
+                                config: {
+                                    '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                        config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                            config: ((this: any, input: string | number) => number) & {
+                                                config: {
+                                                    funcs: [((val: string | number) => string | number) & {
+                                                        config: [(val: string) => string, typeof $mol_data_integer];
+                                                        Value: string | number;
+                                                    }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                                };
+                                                Value: number;
+                                            };
+                                            Value: readonly number[];
+                                        };
+                                        Value: readonly (readonly number[])[];
+                                    };
+                                };
+                                Value: Readonly<{
+                                    '=': readonly (readonly number[])[];
+                                }>;
+                            };
+                            fallback: (() => Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>) | undefined;
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }> | undefined;
+                    };
+                    _len: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                    _max: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                    _min: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                    _sum: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                };
+                Value: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            } & {
+                parse(str: string): Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                build(query: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }): string;
+            };
+            file: ((val: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }) => Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>) & {
+                config: {
+                    '+': ((val: boolean | undefined) => boolean | undefined) & {
+                        config: {
+                            sub: (val: boolean) => boolean;
+                            fallback: (() => boolean) | undefined;
+                        };
+                        Value: boolean | undefined;
+                    };
+                    '=': ((val: readonly (readonly string[])[] | undefined) => readonly (readonly string[])[] | undefined) & {
+                        config: {
+                            sub: ((val: readonly (readonly string[])[]) => readonly (readonly string[])[]) & {
+                                config: ((val: readonly string[]) => readonly string[]) & {
+                                    config: (val: string) => string;
+                                    Value: readonly string[];
+                                };
+                                Value: readonly (readonly string[])[];
+                            };
+                            fallback: (() => readonly (readonly string[])[]) | undefined;
+                        };
+                        Value: readonly (readonly string[])[] | undefined;
+                    };
+                    '!=': ((val: readonly (readonly string[])[] | undefined) => readonly (readonly string[])[] | undefined) & {
+                        config: {
+                            sub: ((val: readonly (readonly string[])[]) => readonly (readonly string[])[]) & {
+                                config: ((val: readonly string[]) => readonly string[]) & {
+                                    config: (val: string) => string;
+                                    Value: readonly string[];
+                                };
+                                Value: readonly (readonly string[])[];
+                            };
+                            fallback: (() => readonly (readonly string[])[]) | undefined;
+                        };
+                        Value: readonly (readonly string[])[] | undefined;
+                    };
+                    _num: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined) & {
+                        config: {
+                            sub: ((val: {
+                                '=': readonly (readonly (string | number)[])[];
+                            }) => Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>) & {
+                                config: {
+                                    '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                        config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                            config: ((this: any, input: string | number) => number) & {
+                                                config: {
+                                                    funcs: [((val: string | number) => string | number) & {
+                                                        config: [(val: string) => string, typeof $mol_data_integer];
+                                                        Value: string | number;
+                                                    }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                                };
+                                                Value: number;
+                                            };
+                                            Value: readonly number[];
+                                        };
+                                        Value: readonly (readonly number[])[];
+                                    };
+                                };
+                                Value: Readonly<{
+                                    '=': readonly (readonly number[])[];
+                                }>;
+                            };
+                            fallback: (() => Readonly<{
+                                '=': readonly (readonly number[])[];
+                            }>) | undefined;
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }> | undefined;
+                    };
+                    _len: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                    _max: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                    _min: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                    _sum: $mol_data_value<Readonly<{}> | undefined, Readonly<{}> | undefined>;
+                };
+                Value: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            } & {
+                parse(str: string): Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                build(query: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }): string;
+            };
+        } & {
+            '+': ((val: boolean | undefined) => boolean | undefined) & {
+                config: {
+                    sub: (val: boolean) => boolean;
+                    fallback: (() => boolean) | undefined;
+                };
+                Value: boolean | undefined;
+            };
+            '=': ((val: readonly (readonly number[])[] | undefined) => readonly (readonly number[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly number[])[]) => readonly (readonly number[])[]) & {
+                        config: ((val: readonly number[]) => readonly number[]) & {
+                            config: typeof $mol_data_integer;
+                            Value: readonly number[];
+                        };
+                        Value: readonly (readonly number[])[];
+                    };
+                    fallback: (() => readonly (readonly number[])[]) | undefined;
+                };
+                Value: readonly (readonly number[])[] | undefined;
+            };
+            '!=': ((val: readonly (readonly number[])[] | undefined) => readonly (readonly number[])[] | undefined) & {
+                config: {
+                    sub: ((val: readonly (readonly number[])[]) => readonly (readonly number[])[]) & {
+                        config: ((val: readonly number[]) => readonly number[]) & {
+                            config: typeof $mol_data_integer;
+                            Value: readonly number[];
+                        };
+                        Value: readonly (readonly number[])[];
+                    };
+                    fallback: (() => readonly (readonly number[])[]) | undefined;
+                };
+                Value: readonly (readonly number[])[] | undefined;
+            };
+            _num: ((val: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined) => Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined) & {
+                config: {
+                    sub: ((val: {
+                        '=': readonly (readonly (string | number)[])[];
+                    }) => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) & {
+                        config: {
+                            '=': ((val: readonly (readonly (string | number)[])[]) => readonly (readonly number[])[]) & {
+                                config: ((val: readonly (string | number)[]) => readonly number[]) & {
+                                    config: ((this: any, input: string | number) => number) & {
+                                        config: {
+                                            funcs: [((val: string | number) => string | number) & {
+                                                config: [(val: string) => string, typeof $mol_data_integer];
+                                                Value: string | number;
+                                            }, NumberConstructor] & [(input: string | number) => any, (input: any) => unknown];
+                                        };
+                                        Value: number;
+                                    };
+                                    Value: readonly number[];
+                                };
+                                Value: readonly (readonly number[])[];
+                            };
+                        };
+                        Value: Readonly<{
+                            '=': readonly (readonly number[])[];
+                        }>;
+                    };
+                    fallback: (() => Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }>) | undefined;
+                };
+                Value: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+            };
+            _len: $mol_data_value<Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined, Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined>;
+            _max: $mol_data_value<Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined, Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined>;
+            _min: $mol_data_value<Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined, Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined>;
+            _sum: $mol_data_value<Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined, Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined>;
+        };
+        Value: Readonly<{
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly number[])[] | undefined;
+            '!='?: readonly (readonly number[])[] | undefined;
+            _num?: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+            _len?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            _max?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            _min?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            _sum?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            BAZA: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+            file: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+        }>;
+    } & {
+        parse(str: string): Readonly<{
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly number[])[] | undefined;
+            '!='?: readonly (readonly number[])[] | undefined;
+            _num?: Readonly<{
+                '=': readonly (readonly number[])[];
+            }> | undefined;
+            _len?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            _max?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            _min?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            _sum?: Readonly<{
+                BAZA: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+                file: Readonly<{
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: Readonly<{
+                        '=': readonly (readonly number[])[];
+                    }> | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                }>;
+            }> | undefined;
+            BAZA: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+            file: Readonly<{
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: Readonly<{
+                    '=': readonly (readonly number[])[];
+                }> | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            }>;
+        }>;
+        build(query: {
+            '+'?: boolean | undefined;
+            '='?: readonly (readonly number[])[] | undefined;
+            '!='?: readonly (readonly number[])[] | undefined;
+            _num?: {
+                '=': readonly (readonly (string | number)[])[];
+            } | undefined;
+            _len?: Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined;
+            _max?: Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined;
+            _min?: Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined;
+            _sum?: Readonly<{
+                BAZA: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly number[])[] | undefined;
+                    '!='?: readonly (readonly number[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+                file: {
+                    '+'?: boolean | undefined;
+                    '='?: readonly (readonly string[])[] | undefined;
+                    '!='?: readonly (readonly string[])[] | undefined;
+                    _num?: {
+                        '=': readonly (readonly (string | number)[])[];
+                    } | undefined;
+                    _len?: Readonly<{}> | undefined;
+                    _max?: Readonly<{}> | undefined;
+                    _min?: Readonly<{}> | undefined;
+                    _sum?: Readonly<{}> | undefined;
+                };
+            }> | undefined;
+            BAZA: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly number[])[] | undefined;
+                '!='?: readonly (readonly number[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+            file: {
+                '+'?: boolean | undefined;
+                '='?: readonly (readonly string[])[] | undefined;
+                '!='?: readonly (readonly string[])[] | undefined;
+                _num?: {
+                    '=': readonly (readonly (string | number)[])[];
+                } | undefined;
+                _len?: Readonly<{}> | undefined;
+                _max?: Readonly<{}> | undefined;
+                _min?: Readonly<{}> | undefined;
+                _sum?: Readonly<{}> | undefined;
+            };
+        }): string;
+    };
+    const $giper_baza_file_base: Omit<typeof $giper_baza_dict, "prototype"> & {
+        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
+            readonly Name: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Type: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Chunks: (auto?: any) => $giper_baza_list_bin | null;
+        }>;
+        path: string;
+    } & {
+        schema: {
+            [x: string]: typeof $giper_baza_pawn;
+        } & {
+            /** File name */
+            readonly Name: typeof $giper_baza_atom_text;
+            /** File Content-Type */
+            readonly Type: typeof $giper_baza_atom_text;
+            /** File content in chunks - list of binaries */
+            readonly Chunks: typeof $giper_baza_list_bin;
+        };
+    };
+    export class $giper_baza_file extends $giper_baza_file_base {
+        /** Persistent URI to file content */
+        uri(): string;
+        /** File name */
+        name(next?: string | null): string;
+        /** Mime type */
+        type(next?: string | null): string;
+        /** Blob, File etc. */
+        blob(next?: $mol_blob): $mol_blob;
+        /** Solid byte buffer. */
+        buffer(next?: Uint8Array<ArrayBuffer>): Uint8Array<ArrayBuffer>;
+        chunks(next?: readonly Uint8Array<ArrayBuffer>[]): Uint8Array<ArrayBuffer>[];
+        str(next?: string, type?: string): string;
+        json(next?: any, type?: string): any;
+    }
+    export {};
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
+    /** Image processing. */
+    class $mol_picture extends $mol_object2 {
+        readonly canvas: HTMLCanvasElement;
+        constructor(canvas: HTMLCanvasElement);
+        get context(): CanvasRenderingContext2D | null;
+        get bitmap(): ImageData;
+        static fit(image: Exclude<CanvasImageSource, VideoFrame> | Blob | string, width?: number, height?: number): $mol_picture;
+        static make(image: Exclude<CanvasImageSource, VideoFrame>, width: number, height?: number): $mol_picture;
+        static sizes(image: Exclude<CanvasImageSource, VideoFrame>): number[];
+        static load(uri: string): Promise<HTMLImageElement>;
+        format(type: 'image/png' | 'image/jpeg' | 'image/webp', quality?: number): Blob | null;
+        url(type?: "image/png" | "image/jpeg" | "image/webp", quality?: number): string;
+    }
+}
+
+declare namespace $ {
 }
 
 declare namespace $ {
@@ -41940,258 +45269,300 @@ declare namespace $ {
 			alt_P( next?: ReturnType< $giper_baza_rich_edit['block_wrap'] > ): ReturnType< $giper_baza_rich_edit['block_wrap'] >,
 			tab( next?: ReturnType< $giper_baza_rich_edit['block_rewrap'] > ): ReturnType< $giper_baza_rich_edit['block_rewrap'] >,
 			shift_tab( next?: ReturnType< $giper_baza_rich_edit['block_unwrap'] > ): ReturnType< $giper_baza_rich_edit['block_unwrap'] >,
+			ctrl_Z( next?: ReturnType< $giper_baza_rich_edit['undo'] > ): ReturnType< $giper_baza_rich_edit['undo'] >,
+			ctrl_shift_Z( next?: ReturnType< $giper_baza_rich_edit['redo'] > ): ReturnType< $giper_baza_rich_edit['redo'] >,
 		}) 
 		,
 		ReturnType< $mol_hotkey2['action'] >
 	>
-	type $mol_button_minor__title_giper_baza_rich_edit_2 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_3 = $mol_type_enforce<
+	type $mol_button_minor__hint_giper_baza_rich_edit_2 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_4 = $mol_type_enforce<
+	type $mol_button_minor__enabled_giper_baza_rich_edit_3 = $mol_type_enforce<
 		ReturnType< $giper_baza_rich_edit['selected'] >
 		,
 		ReturnType< $mol_button_minor['enabled'] >
 	>
-	type $mol_button_minor__click_giper_baza_rich_edit_5 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__title_giper_baza_rich_edit_6 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_7 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_8 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_9 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__title_giper_baza_rich_edit_10 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_11 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_12 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_13 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__title_giper_baza_rich_edit_14 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_15 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_16 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_17 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__title_giper_baza_rich_edit_18 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_19 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_20 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_21 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_pick__hint_giper_baza_rich_edit_22 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_pick['hint'] >
-	>
-	type $mol_pick__trigger_content_giper_baza_rich_edit_23 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_pick['trigger_content'] >
-	>
-	type $mol_pick__bubble_content_giper_baza_rich_edit_24 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_pick['bubble_content'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_25 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_26 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_27 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['block_wrap'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_giper_baza_rich_edit_28 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_29 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_30 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_31 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['block_wrap'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_giper_baza_rich_edit_32 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_33 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_34 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_35 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['block_wrap'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_giper_baza_rich_edit_36 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_37 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_38 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_39 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['block_wrap'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_giper_baza_rich_edit_40 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_41 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_42 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_43 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['block_wrap'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_giper_baza_rich_edit_44 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__hint_giper_baza_rich_edit_45 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__enabled_giper_baza_rich_edit_46 = $mol_type_enforce<
-		ReturnType< $giper_baza_rich_edit['selected'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__click_giper_baza_rich_edit_47 = $mol_type_enforce<
+	type $mol_button_minor__click_giper_baza_rich_edit_4 = $mol_type_enforce<
 		ReturnType< $giper_baza_rich_edit['block_unwrap'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_giper_baza_rich_edit_48 = $mol_type_enforce<
+	type $mol_button_minor__sub_giper_baza_rich_edit_5 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_float__sub_giper_baza_rich_edit_49 = $mol_type_enforce<
+	type $mol_button_minor__hint_giper_baza_rich_edit_6 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_7 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_8 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['block_wrap'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_giper_baza_rich_edit_9 = $mol_type_enforce<
 		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_10 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_11 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_12 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['block_wrap'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_giper_baza_rich_edit_13 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_14 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_15 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_16 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['block_wrap'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_giper_baza_rich_edit_17 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_18 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_19 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_20 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['block_wrap'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_giper_baza_rich_edit_21 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_22 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_23 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_24 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['block_wrap'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_giper_baza_rich_edit_25 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_button_minor__title_giper_baza_rich_edit_26 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_27 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_28 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_29 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__title_giper_baza_rich_edit_30 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_31 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_32 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_33 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__title_giper_baza_rich_edit_34 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_35 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_36 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_37 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__title_giper_baza_rich_edit_38 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_39 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_40 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_41 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__title_giper_baza_rich_edit_42 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__hint_giper_baza_rich_edit_43 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__enabled_giper_baza_rich_edit_44 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_giper_baza_rich_edit_45 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['inline_toggle'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_pick__hint_giper_baza_rich_edit_46 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_pick['hint'] >
+	>
+	type $mol_pick__trigger_enabled_giper_baza_rich_edit_47 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_pick['trigger_enabled'] >
+	>
+	type $mol_pick__trigger_content_giper_baza_rich_edit_48 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_pick['trigger_content'] >
+	>
+	type $mol_pick__bubble_content_giper_baza_rich_edit_49 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_pick['bubble_content'] >
+	>
+	type $mol_button_open__hint_giper_baza_rich_edit_50 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_open['hint'] >
+	>
+	type $mol_button_open__enabled_giper_baza_rich_edit_51 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['selected'] >
+		,
+		ReturnType< $mol_button_open['enabled'] >
+	>
+	type $mol_button_open__files_giper_baza_rich_edit_52 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['attach_files'] >
+		,
+		ReturnType< $mol_button_open['files'] >
+	>
+	type $mol_bar__sub_giper_baza_rich_edit_53 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_bar['sub'] >
+	>
+	type $mol_string__hint_giper_baza_rich_edit_54 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_string__hint_giper_baza_rich_edit_55 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_bar__sub_giper_baza_rich_edit_56 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_bar['sub'] >
+	>
+	type $mol_float__sub_giper_baza_rich_edit_57 = $mol_type_enforce<
+		ReturnType< $giper_baza_rich_edit['tools'] >
 		,
 		ReturnType< $mol_float['sub'] >
 	>
-	type $mol_view__attr_giper_baza_rich_edit_50 = $mol_type_enforce<
+	type $mol_view__attr_giper_baza_rich_edit_58 = $mol_type_enforce<
 		({ 
 			'contenteditable': ReturnType< $giper_baza_rich_edit['editable'] >,
 		}) 
 		,
 		ReturnType< $mol_view['attr'] >
 	>
-	type $mol_view__event_giper_baza_rich_edit_51 = $mol_type_enforce<
+	type $mol_view__event_giper_baza_rich_edit_59 = $mol_type_enforce<
 		({ 
 			input( next?: ReturnType< $giper_baza_rich_edit['save'] > ): ReturnType< $giper_baza_rich_edit['save'] >,
 			paste( next?: ReturnType< $giper_baza_rich_edit['paste'] > ): ReturnType< $giper_baza_rich_edit['paste'] >,
@@ -42200,7 +45571,7 @@ declare namespace $ {
 		,
 		ReturnType< $mol_view['event'] >
 	>
-	type $mol_view__sub_giper_baza_rich_edit_52 = $mol_type_enforce<
+	type $mol_view__sub_giper_baza_rich_edit_60 = $mol_type_enforce<
 		ReturnType< $giper_baza_rich_edit['content'] >
 		,
 		ReturnType< $mol_view['sub'] >
@@ -42213,15 +45584,12 @@ declare namespace $ {
 		block_wrap( id: any, next?: any ): any
 		block_rewrap( next?: any ): any
 		block_unwrap( next?: any ): any
+		undo( next?: any ): any
+		redo( next?: any ): any
 		Hotkey( ): $mol_hotkey2
-		Inline_format_menu_icon( ): $mol_icon_marker
 		selected( next?: boolean ): boolean
-		Strong_button( ): $mol_button_minor
-		Em_button( ): $mol_button_minor
-		Ins_button( ): $mol_button_minor
-		Del_button( ): $mol_button_minor
-		Code_button( ): $mol_button_minor
-		Inline_format_menu( ): $mol_pick
+		Unwrap_icon( ): $mol_icon_arrow_collapse_left
+		Unwrap_button( ): $mol_button_minor
 		Section_icon( ): $mol_icon_format_size
 		Section_button( ): $mol_button_minor
 		List_bullet_icon( ): $mol_icon_order_bool_ascending
@@ -42232,8 +45600,20 @@ declare namespace $ {
 		Quote_button( ): $mol_button_minor
 		Preformat_icon( ): $mol_icon_xml
 		Preformat_button( ): $mol_button_minor
-		Decrease_icon( ): $mol_icon_arrow_collapse_left
-		Unwrap_button( ): $mol_button_minor
+		Inline_format_menu_icon( ): $mol_icon_marker
+		Strong_button( ): $mol_button_minor
+		Em_button( ): $mol_button_minor
+		Ins_button( ): $mol_button_minor
+		Del_button( ): $mol_button_minor
+		Code_button( ): $mol_button_minor
+		Inline_format_menu( ): $mol_pick
+		attach_files( next?: readonly(any)[] ): readonly(any)[]
+		Attach( ): $mol_button_open
+		Main( ): $mol_bar
+		Search_query( ): $mol_string
+		Search_replace( ): $mol_string
+		Search_panel( ): $mol_bar
+		tools( ): readonly(any)[]
 		Tools( ): $mol_float
 		editable( next?: string ): string
 		save( next?: any ): any
@@ -42260,6 +45640,7 @@ declare namespace $.$$ {
     class $giper_baza_rich_edit extends $.$giper_baza_rich_edit {
         editable(next?: string | null): string;
         sub(): $mol_view[];
+        tools(): $mol_bar[];
         content(): ChildNode[];
         selection(next?: readonly [from: readonly [self: string, x: number, y: number], to: readonly [self: string, x: number, y: number]]): readonly [from: readonly [self: string, x: number, y: number], to: readonly [self: string, x: number, y: number]];
         save(event?: Event): void;
@@ -42267,11 +45648,14 @@ declare namespace $.$$ {
         selected(): boolean;
         selection_save(): void;
         selection_load(): void;
+        blocks_selected(): $mol_dom_range;
         block_wrap(Type: string, event: KeyboardEvent): void;
+        block_rewrap(event: KeyboardEvent): void;
         block_unwrap(event: KeyboardEvent): void;
         /** Wraps selecion to given element type. */
         inline_toggle(Type: string, event: KeyboardEvent): void;
-        paste(event?: ClipboardEvent): void;
+        attach_files(files: readonly File[]): never[];
+        paste(event: ClipboardEvent): void;
         hover(event: PointerEvent): void;
     }
 }
@@ -42731,37 +46115,57 @@ declare namespace $.$$ {
 
 declare namespace $ {
 
-	type $giper_baza_flex_field__pawn_giper_baza_flex_form_1 = $mol_type_enforce<
+	type $mol_link__uri_giper_baza_flex_form_1 = $mol_type_enforce<
+		ReturnType< $giper_baza_flex_form['field_uri'] >
+		,
+		ReturnType< $mol_link['uri'] >
+	>
+	type $mol_link__sub_giper_baza_flex_form_2 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_link['sub'] >
+	>
+	type $mol_bar__sub_giper_baza_flex_form_3 = $mol_type_enforce<
+		ReturnType< $giper_baza_flex_form['field_tools'] >
+		,
+		ReturnType< $mol_bar['sub'] >
+	>
+	type $giper_baza_flex_field__pawn_giper_baza_flex_form_4 = $mol_type_enforce<
 		ReturnType< $giper_baza_flex_form['field_pawn'] >
 		,
 		ReturnType< $giper_baza_flex_field['pawn'] >
 	>
-	type $giper_baza_flex_field__prop_giper_baza_flex_form_2 = $mol_type_enforce<
+	type $giper_baza_flex_field__prop_giper_baza_flex_form_5 = $mol_type_enforce<
 		ReturnType< $giper_baza_flex_form['field_prop'] >
 		,
 		ReturnType< $giper_baza_flex_field['prop'] >
 	>
-	type $giper_baza_flex_field__enabled_giper_baza_flex_form_3 = $mol_type_enforce<
+	type $giper_baza_flex_field__enabled_giper_baza_flex_form_6 = $mol_type_enforce<
 		ReturnType< $giper_baza_flex_form['enabled'] >
 		,
 		ReturnType< $giper_baza_flex_field['enabled'] >
 	>
-	type $mol_view__sub_giper_baza_flex_form_4 = $mol_type_enforce<
+	type $mol_view__sub_giper_baza_flex_form_7 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_expander__title_giper_baza_flex_form_5 = $mol_type_enforce<
+	type $mol_expander__title_giper_baza_flex_form_8 = $mol_type_enforce<
 		ReturnType< $giper_baza_flex_form['field_name'] >
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__expanded_giper_baza_flex_form_6 = $mol_type_enforce<
+	type $mol_expander__expanded_giper_baza_flex_form_9 = $mol_type_enforce<
 		ReturnType< $giper_baza_flex_form['field_expanded'] >
 		,
 		ReturnType< $mol_expander['expanded'] >
 	>
-	type $mol_expander__content_giper_baza_flex_form_7 = $mol_type_enforce<
+	type $mol_expander__Tools_giper_baza_flex_form_10 = $mol_type_enforce<
+		ReturnType< $giper_baza_flex_form['Field_tools'] >
+		,
+		ReturnType< $mol_expander['Tools'] >
+	>
+	type $mol_expander__content_giper_baza_flex_form_11 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
@@ -42769,6 +46173,11 @@ declare namespace $ {
 	export class $giper_baza_flex_form extends $mol_list {
 		field_name( id: any): string
 		field_expanded( id: any, next?: boolean ): boolean
+		field_uri( id: any): string
+		Field_link_icon( id: any): $mol_icon_link_variant
+		Field_link( id: any): $mol_link
+		field_tools( id: any): readonly(any)[]
+		Field_tools( id: any): $mol_bar
 		field_pawn( id: any, next?: $giper_baza_pawn ): $giper_baza_pawn
 		field_prop( id: any): $giper_baza_flex_prop
 		enabled( ): boolean
@@ -42789,6 +46198,8 @@ declare namespace $.$$ {
         meta(): $giper_baza_flex_meta;
         fields(): $.$mol_expander[];
         field_name(prop: $giper_baza_flex_prop): string;
+        field_tools(prop: $giper_baza_flex_prop): $.$mol_link[];
+        field_uri(prop: $giper_baza_flex_prop): string;
         field_pawn(prop: $giper_baza_flex_prop, auto?: any): $giper_baza_pawn;
         field_prop(prop: $giper_baza_flex_prop): $giper_baza_flex_prop;
         enabled(): boolean;
@@ -43260,78 +46671,6 @@ declare namespace $.$$ {
     class $giper_baza_land_grab extends $.$giper_baza_land_grab {
         value(rights?: string): string;
     }
-}
-
-declare namespace $ {
-
-	export class $mol_icon_upload extends $mol_icon {
-		path( ): string
-	}
-	
-}
-
-//# sourceMappingURL=upload.view.tree.d.ts.map
-declare namespace $ {
-
-	type $mol_button_open_native__files_mol_button_open_1 = $mol_type_enforce<
-		ReturnType< $mol_button_open['files_handled'] >
-		,
-		ReturnType< $mol_button_open_native['files'] >
-	>
-	type $mol_button_open_native__accept_mol_button_open_2 = $mol_type_enforce<
-		ReturnType< $mol_button_open['accept'] >
-		,
-		ReturnType< $mol_button_open_native['accept'] >
-	>
-	type $mol_button_open_native__multiple_mol_button_open_3 = $mol_type_enforce<
-		ReturnType< $mol_button_open['multiple'] >
-		,
-		ReturnType< $mol_button_open_native['multiple'] >
-	>
-	export class $mol_button_open extends $mol_button_minor {
-		Icon( ): $mol_icon_upload
-		files( next?: readonly(File)[] ): readonly(File)[]
-		files_handled( next?: ReturnType< $mol_button_open['files'] > ): ReturnType< $mol_button_open['files'] >
-		accept( ): string
-		multiple( ): boolean
-		Native( ): $mol_button_open_native
-		sub( ): readonly(any)[]
-	}
-	
-	export class $mol_button_open_native extends $mol_view {
-		accept( ): string
-		multiple( ): boolean
-		picked( next?: any ): any
-		dom_name( ): string
-		files( next?: readonly(File)[] ): readonly(File)[]
-		attr( ): ({ 
-			'type': string,
-			'accept': ReturnType< $mol_button_open_native['accept'] >,
-			'multiple': ReturnType< $mol_button_open_native['multiple'] >,
-		}) 
-		event( ): ({ 
-			change( next?: ReturnType< $mol_button_open_native['picked'] > ): ReturnType< $mol_button_open_native['picked'] >,
-		}) 
-	}
-	
-}
-
-//# sourceMappingURL=open.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $mol_button_open extends $.$mol_button_open {
-        files_handled(next?: readonly File[]): readonly File[];
-    }
-    /**
-     * File open button
-     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_button_demo
-     */
-    class $mol_button_open_native extends $.$mol_button_open_native {
-        dom_node(): HTMLInputElement;
-        picked(): void;
-    }
-}
-
-declare namespace $ {
 }
 
 declare namespace $ {
@@ -44869,7 +48208,7 @@ declare namespace $ {
 		ReturnType< $mol_frame['title'] >
 	>
 	type $mol_frame__uri_giper_baza_app_3 = $mol_type_enforce<
-		string
+		ReturnType< $giper_baza_app['info_page'] >
 		,
 		ReturnType< $mol_frame['uri'] >
 	>
@@ -44891,6 +48230,7 @@ declare namespace $ {
 	export class $giper_baza_app extends $mol_book2_catalog {
 		Source( ): $mol_link_source
 		Status( ): $giper_baza_status
+		info_page( next?: string ): string
 		Info( ): $mol_frame
 		Glob( ): $giper_baza_glob_book
 		Stat( ): $giper_baza_app_stat_list
@@ -44913,6 +48253,7 @@ declare namespace $ {
 declare namespace $.$$ {
     class $giper_baza_app extends $.$giper_baza_app {
         auto(): never[];
+        info_page(next?: string): string;
     }
 }
 
@@ -45951,3409 +49292,181 @@ declare namespace $.$$ {
 
 declare namespace $ {
 
-	export class $mol_svg_line extends $mol_svg {
-		from( ): readonly(any)[]
-		to( ): readonly(any)[]
-		from_x( ): string
-		from_y( ): string
-		to_x( ): string
-		to_y( ): string
-		dom_name( ): string
-		pos( ): readonly(any)[]
-		attr( ): ({ 
-			'x1': ReturnType< $mol_svg_line['from_x'] >,
-			'y1': ReturnType< $mol_svg_line['from_y'] >,
-			'x2': ReturnType< $mol_svg_line['to_x'] >,
-			'y2': ReturnType< $mol_svg_line['to_y'] >,
-		})  & ReturnType< $mol_svg['attr'] >
-	}
-	
-}
-
-//# sourceMappingURL=line.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $mol_svg_line extends $.$mol_svg_line {
-        from(): any;
-        from_x(): any;
-        from_y(): any;
-        to(): any;
-        to_x(): any;
-        to_y(): any;
-    }
-}
-
-declare namespace $ {
-
-	export class $mol_svg_circle extends $mol_svg {
-		radius( ): string
-		pos_x( ): string
-		pos_y( ): string
-		dom_name( ): string
-		pos( ): readonly(any)[]
-		attr( ): ({ 
-			'r': ReturnType< $mol_svg_circle['radius'] >,
-			'cx': ReturnType< $mol_svg_circle['pos_x'] >,
-			'cy': ReturnType< $mol_svg_circle['pos_y'] >,
-		})  & ReturnType< $mol_svg['attr'] >
-	}
-	
-}
-
-//# sourceMappingURL=circle.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $mol_svg_circle extends $.$mol_svg_circle {
-        pos_x(): any;
-        pos_y(): any;
-    }
-}
-
-declare namespace $ {
-    type $raggu_web_front_explorer_forcegraph_node_type = string;
-    type $raggu_web_front_explorer_forcegraph_node = {
-        id: string;
-        label: string;
-        type: $raggu_web_front_explorer_forcegraph_node_type;
-        degree: number;
-        x: number;
-        y: number;
-        /** Community id из бэка (Leiden); пустая строка = не определено. */
-        community?: string;
-        /** Описание сущности с бэка; для мока пусто. */
-        description?: string;
-    };
-    type $raggu_web_front_explorer_forcegraph_edge = {
-        id: string;
-        source: string;
-        target: string;
-        strength: number;
-        relation: string;
-        /** Human description from the backend's GraphEdge; empty for mocks. */
-        description?: string;
-    };
-    /** Цвет по порядковому номеру — для сообществ: каждому свой из палитры. */
-    function $raggu_web_front_explorer_forcegraph_index_color(i: number): string;
-    /** Deterministic color for any entity_type string. */
-    function $raggu_web_front_explorer_forcegraph_type_color(type: string): string;
-    function $raggu_web_front_explorer_forcegraph_build_mock(seed?: number, n_nodes?: number, n_edges?: number): {
-        nodes: $raggu_web_front_explorer_forcegraph_node[];
-        edges: $raggu_web_front_explorer_forcegraph_edge[];
-    };
-    type $raggu_web_front_explorer_forcegraph_layout_params = {
-        gravity: number;
-        force_scale: number;
-        damping: number;
-        min_move: number;
-        max_speed: number;
-        /** Масштаб базовой длины пружин k: на крупных графах < 1, чтобы раскладка не расползалась за вьюпорт. */
-        k_scale?: number;
-        /** Затухание (alpha-cooling как в d3-force): множитель сил 1 → 0. Гасит осцилляции вокруг равновесия — без него плотный граф дребезжит, пока не кончится бюджет кадров. */
-        heat?: number;
-        /** Радиусы узлов (svg-юниты) для расталкивания перекрытий — без них кружки наезжают друг на друга. */
-        radii?: Record<string, number>;
-        /** Множитель силы пружин рёбер (только притяжение). Меньше — воздушнее раскладка, как в Obsidian. */
-        spring?: number;
-        /** Подвижное подмножество узлов (локальная симуляция при drag): остальные заморожены, но продолжают отталкивать. Пусто/не задано = двигаются все. */
-        mobile?: ReadonlySet<string> | null;
-    };
-    /**
-     * Velocity-Verlet sim tick — d3-force / ForceAtlas2 style.
-     *   v[i] = ( v[i] + acceleration[i] ) * damping     ← momentum with friction
-     *   p[i] += v[i] * smoothstep_gate                  ← smooth freeze at low speed
-     * Repulsion via Barnes-Hut quadtree ( O(N log N) instead of naive O(N²) ).
-     */
-    function $raggu_web_front_explorer_forcegraph_tick_layout(nodes: $raggu_web_front_explorer_forcegraph_node[], edges: $raggu_web_front_explorer_forcegraph_edge[], positions: Record<string, {
-        x: number;
-        y: number;
-    }>, velocities: Record<string, {
-        vx: number;
-        vy: number;
-    }>, pinned_id: string, params: $raggu_web_front_explorer_forcegraph_layout_params): {
-        positions: Record<string, {
-            x: number;
-            y: number;
-        }>;
-        velocities: Record<string, {
-            vx: number;
-            vy: number;
-        }>;
-        /** Максимальный сдвиг узла коллизиями за этот тик — 0 когда перекрытий нет. */
-        collide_peak: number;
-    };
-    function $raggu_web_front_explorer_forcegraph_initial_positions(nodes: $raggu_web_front_explorer_forcegraph_node[], radii?: Record<string, number>): Record<string, {
-        x: number;
-        y: number;
-    }>;
-}
-
-declare namespace $ {
-
-	type $mol_svg_line__from_x_raggu_web_front_explorer_forcegraph_1 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_x1'] >
+	type $mol_switch__value_bog_demo_nozoom_1 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom['size'] >
 		,
-		ReturnType< $mol_svg_line['from_x'] >
+		ReturnType< $mol_switch['value'] >
 	>
-	type $mol_svg_line__from_y_raggu_web_front_explorer_forcegraph_2 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_y1'] >
-		,
-		ReturnType< $mol_svg_line['from_y'] >
-	>
-	type $mol_svg_line__to_x_raggu_web_front_explorer_forcegraph_3 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_x2'] >
-		,
-		ReturnType< $mol_svg_line['to_x'] >
-	>
-	type $mol_svg_line__to_y_raggu_web_front_explorer_forcegraph_4 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_y2'] >
-		,
-		ReturnType< $mol_svg_line['to_y'] >
-	>
-	type $mol_svg_line__attr_raggu_web_front_explorer_forcegraph_5 = $mol_type_enforce<
+	type $mol_switch__options_bog_demo_nozoom_2 = $mol_type_enforce<
 		({ 
-			'data-edge-id': ReturnType< $raggu_web_front_explorer_forcegraph['edge_id'] >,
-			'stroke': ReturnType< $raggu_web_front_explorer_forcegraph['edge_color'] >,
-			'stroke-width': ReturnType< $raggu_web_front_explorer_forcegraph['edge_width'] >,
-			'stroke-opacity': ReturnType< $raggu_web_front_explorer_forcegraph['edge_opacity'] >,
-			'cursor': string,
-		})  & ReturnType< $mol_svg_line['attr'] >
-		,
-		ReturnType< $mol_svg_line['attr'] >
-	>
-	type $mol_svg_line__event_raggu_web_front_explorer_forcegraph_6 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer_forcegraph['edge_click'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['edge_click'] >,
-			pointerenter( next?: ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_enter'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_enter'] >,
-			pointerleave( next?: ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_leave'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_leave'] >,
-		})  & ReturnType< $mol_svg_line['event'] >
-		,
-		ReturnType< $mol_svg_line['event'] >
-	>
-	type $mol_svg_group__attr_raggu_web_front_explorer_forcegraph_7 = $mol_type_enforce<
-		({ 
-			'data-forcegraph-base': string,
-		})  & ReturnType< $mol_svg_group['attr'] >
-		,
-		ReturnType< $mol_svg_group['attr'] >
-	>
-	type $mol_svg_group__sub_raggu_web_front_explorer_forcegraph_8 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_views'] >
-		,
-		ReturnType< $mol_svg_group['sub'] >
-	>
-	type $mol_svg_text__pos_x_raggu_web_front_explorer_forcegraph_9 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_x'] >
-		,
-		ReturnType< $mol_svg_text['pos_x'] >
-	>
-	type $mol_svg_text__pos_y_raggu_web_front_explorer_forcegraph_10 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_y'] >
-		,
-		ReturnType< $mol_svg_text['pos_y'] >
-	>
-	type $mol_svg_text__align_raggu_web_front_explorer_forcegraph_11 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align'] >
-	>
-	type $mol_svg_text__align_vert_raggu_web_front_explorer_forcegraph_12 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align_vert'] >
-	>
-	type $mol_svg_text__text_raggu_web_front_explorer_forcegraph_13 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_text'] >
-		,
-		ReturnType< $mol_svg_text['text'] >
-	>
-	type $mol_svg_text__attr_raggu_web_front_explorer_forcegraph_14 = $mol_type_enforce<
-		({ 
-			'data-edge-id': ReturnType< $raggu_web_front_explorer_forcegraph['edge_id'] >,
-			'data-forcegraph-edge-label': string,
-			'font-size': ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_font_size'] >,
-			'fill-opacity': ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_opacity'] >,
-			'cursor': string,
-		})  & ReturnType< $mol_svg_text['attr'] >
-		,
-		ReturnType< $mol_svg_text['attr'] >
-	>
-	type $mol_svg_text__event_raggu_web_front_explorer_forcegraph_15 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer_forcegraph['edge_click'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['edge_click'] >,
-			pointerenter( next?: ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_enter'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_enter'] >,
-			pointerleave( next?: ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_leave'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['edge_hover_leave'] >,
-		})  & ReturnType< $mol_svg_text['event'] >
-		,
-		ReturnType< $mol_svg_text['event'] >
-	>
-	type $mol_svg_group__attr_raggu_web_front_explorer_forcegraph_16 = $mol_type_enforce<
-		({ 
-			'data-forcegraph-base': string,
-		})  & ReturnType< $mol_svg_group['attr'] >
-		,
-		ReturnType< $mol_svg_group['attr'] >
-	>
-	type $mol_svg_group__sub_raggu_web_front_explorer_forcegraph_17 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_views'] >
-		,
-		ReturnType< $mol_svg_group['sub'] >
-	>
-	type $mol_svg_circle__pos_x_raggu_web_front_explorer_forcegraph_18 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_x'] >
-		,
-		ReturnType< $mol_svg_circle['pos_x'] >
-	>
-	type $mol_svg_circle__pos_y_raggu_web_front_explorer_forcegraph_19 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_y'] >
-		,
-		ReturnType< $mol_svg_circle['pos_y'] >
-	>
-	type $mol_svg_circle__radius_raggu_web_front_explorer_forcegraph_20 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_radius'] >
-		,
-		ReturnType< $mol_svg_circle['radius'] >
-	>
-	type $mol_svg_circle__attr_raggu_web_front_explorer_forcegraph_21 = $mol_type_enforce<
-		({ 
-			'data-node-id': ReturnType< $raggu_web_front_explorer_forcegraph['node_id'] >,
-			'fill': ReturnType< $raggu_web_front_explorer_forcegraph['node_color'] >,
-			'fill-opacity': ReturnType< $raggu_web_front_explorer_forcegraph['node_opacity'] >,
-			'cursor': string,
-		})  & ReturnType< $mol_svg_circle['attr'] >
-		,
-		ReturnType< $mol_svg_circle['attr'] >
-	>
-	type $mol_svg_circle__event_raggu_web_front_explorer_forcegraph_22 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer_forcegraph['click'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['click'] >,
-			pointerenter( next?: ReturnType< $raggu_web_front_explorer_forcegraph['hover_enter'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['hover_enter'] >,
-			pointerleave( next?: ReturnType< $raggu_web_front_explorer_forcegraph['hover_leave'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['hover_leave'] >,
-		})  & ReturnType< $mol_svg_circle['event'] >
-		,
-		ReturnType< $mol_svg_circle['event'] >
-	>
-	type $mol_svg_group__attr_raggu_web_front_explorer_forcegraph_23 = $mol_type_enforce<
-		({ 
-			'data-forcegraph-base': string,
-		})  & ReturnType< $mol_svg_group['attr'] >
-		,
-		ReturnType< $mol_svg_group['attr'] >
-	>
-	type $mol_svg_group__sub_raggu_web_front_explorer_forcegraph_24 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_views'] >
-		,
-		ReturnType< $mol_svg_group['sub'] >
-	>
-	type $mol_svg_text__pos_x_raggu_web_front_explorer_forcegraph_25 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_label_x'] >
-		,
-		ReturnType< $mol_svg_text['pos_x'] >
-	>
-	type $mol_svg_text__pos_y_raggu_web_front_explorer_forcegraph_26 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_label_y'] >
-		,
-		ReturnType< $mol_svg_text['pos_y'] >
-	>
-	type $mol_svg_text__align_raggu_web_front_explorer_forcegraph_27 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align'] >
-	>
-	type $mol_svg_text__text_raggu_web_front_explorer_forcegraph_28 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_label_text'] >
-		,
-		ReturnType< $mol_svg_text['text'] >
-	>
-	type $mol_svg_text__attr_raggu_web_front_explorer_forcegraph_29 = $mol_type_enforce<
-		({ 
-			'data-forcegraph-node-label': string,
-			'font-size': ReturnType< $raggu_web_front_explorer_forcegraph['node_label_font_size'] >,
-			'fill-opacity': ReturnType< $raggu_web_front_explorer_forcegraph['node_label_opacity'] >,
-		})  & ReturnType< $mol_svg_text['attr'] >
-		,
-		ReturnType< $mol_svg_text['attr'] >
-	>
-	type $mol_svg_group__attr_raggu_web_front_explorer_forcegraph_30 = $mol_type_enforce<
-		({ 
-			'pointer-events': string,
-			'data-forcegraph-base': string,
-		})  & ReturnType< $mol_svg_group['attr'] >
-		,
-		ReturnType< $mol_svg_group['attr'] >
-	>
-	type $mol_svg_group__sub_raggu_web_front_explorer_forcegraph_31 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_label_views'] >
-		,
-		ReturnType< $mol_svg_group['sub'] >
-	>
-	type $mol_svg_line__from_x_raggu_web_front_explorer_forcegraph_32 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_x1'] >
-		,
-		ReturnType< $mol_svg_line['from_x'] >
-	>
-	type $mol_svg_line__from_y_raggu_web_front_explorer_forcegraph_33 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_y1'] >
-		,
-		ReturnType< $mol_svg_line['from_y'] >
-	>
-	type $mol_svg_line__to_x_raggu_web_front_explorer_forcegraph_34 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_x2'] >
-		,
-		ReturnType< $mol_svg_line['to_x'] >
-	>
-	type $mol_svg_line__to_y_raggu_web_front_explorer_forcegraph_35 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_y2'] >
-		,
-		ReturnType< $mol_svg_line['to_y'] >
-	>
-	type $mol_svg_line__attr_raggu_web_front_explorer_forcegraph_36 = $mol_type_enforce<
-		({ 
-			'stroke-width': ReturnType< $raggu_web_front_explorer_forcegraph['overlay_edge_width'] >,
-			'stroke-opacity': string,
-		})  & ReturnType< $mol_svg_line['attr'] >
-		,
-		ReturnType< $mol_svg_line['attr'] >
-	>
-	type $mol_svg_circle__pos_x_raggu_web_front_explorer_forcegraph_37 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_x'] >
-		,
-		ReturnType< $mol_svg_circle['pos_x'] >
-	>
-	type $mol_svg_circle__pos_y_raggu_web_front_explorer_forcegraph_38 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_y'] >
-		,
-		ReturnType< $mol_svg_circle['pos_y'] >
-	>
-	type $mol_svg_circle__radius_raggu_web_front_explorer_forcegraph_39 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_radius'] >
-		,
-		ReturnType< $mol_svg_circle['radius'] >
-	>
-	type $mol_svg_circle__attr_raggu_web_front_explorer_forcegraph_40 = $mol_type_enforce<
-		({ 
-			'fill': ReturnType< $raggu_web_front_explorer_forcegraph['node_color'] >,
-			'stroke-width': ReturnType< $raggu_web_front_explorer_forcegraph['overlay_node_stroke_width'] >,
-		})  & ReturnType< $mol_svg_circle['attr'] >
-		,
-		ReturnType< $mol_svg_circle['attr'] >
-	>
-	type $mol_svg_text__pos_x_raggu_web_front_explorer_forcegraph_41 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_label_x'] >
-		,
-		ReturnType< $mol_svg_text['pos_x'] >
-	>
-	type $mol_svg_text__pos_y_raggu_web_front_explorer_forcegraph_42 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_label_y'] >
-		,
-		ReturnType< $mol_svg_text['pos_y'] >
-	>
-	type $mol_svg_text__align_raggu_web_front_explorer_forcegraph_43 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align'] >
-	>
-	type $mol_svg_text__text_raggu_web_front_explorer_forcegraph_44 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['overlay_label_text'] >
-		,
-		ReturnType< $mol_svg_text['text'] >
-	>
-	type $mol_svg_text__attr_raggu_web_front_explorer_forcegraph_45 = $mol_type_enforce<
-		({ 
-			'data-forcegraph-node-label': string,
-			'font-size': ReturnType< $raggu_web_front_explorer_forcegraph['node_label_font_size'] >,
-		})  & ReturnType< $mol_svg_text['attr'] >
-		,
-		ReturnType< $mol_svg_text['attr'] >
-	>
-	type $mol_svg_text__pos_x_raggu_web_front_explorer_forcegraph_46 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_x'] >
-		,
-		ReturnType< $mol_svg_text['pos_x'] >
-	>
-	type $mol_svg_text__pos_y_raggu_web_front_explorer_forcegraph_47 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_y'] >
-		,
-		ReturnType< $mol_svg_text['pos_y'] >
-	>
-	type $mol_svg_text__align_raggu_web_front_explorer_forcegraph_48 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align'] >
-	>
-	type $mol_svg_text__align_vert_raggu_web_front_explorer_forcegraph_49 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align_vert'] >
-	>
-	type $mol_svg_text__text_raggu_web_front_explorer_forcegraph_50 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['overlay_edge_label_text'] >
-		,
-		ReturnType< $mol_svg_text['text'] >
-	>
-	type $mol_svg_text__attr_raggu_web_front_explorer_forcegraph_51 = $mol_type_enforce<
-		({ 
-			'data-forcegraph-edge-label': string,
-			'font-size': ReturnType< $raggu_web_front_explorer_forcegraph['edge_label_font_size'] >,
-		})  & ReturnType< $mol_svg_text['attr'] >
-		,
-		ReturnType< $mol_svg_text['attr'] >
-	>
-	type $mol_svg_group__attr_raggu_web_front_explorer_forcegraph_52 = $mol_type_enforce<
-		({ 
-			'pointer-events': string,
-		})  & ReturnType< $mol_svg_group['attr'] >
-		,
-		ReturnType< $mol_svg_group['attr'] >
-	>
-	type $mol_svg_group__sub_raggu_web_front_explorer_forcegraph_53 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['overlay_views'] >
-		,
-		ReturnType< $mol_svg_group['sub'] >
-	>
-	type $mol_svg_rect__pos_x_raggu_web_front_explorer_forcegraph_54 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_bg_x'] >
-		,
-		ReturnType< $mol_svg_rect['pos_x'] >
-	>
-	type $mol_svg_rect__pos_y_raggu_web_front_explorer_forcegraph_55 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_bg_y'] >
-		,
-		ReturnType< $mol_svg_rect['pos_y'] >
-	>
-	type $mol_svg_rect__width_raggu_web_front_explorer_forcegraph_56 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_bg_w'] >
-		,
-		ReturnType< $mol_svg_rect['width'] >
-	>
-	type $mol_svg_rect__height_raggu_web_front_explorer_forcegraph_57 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_bg_h'] >
-		,
-		ReturnType< $mol_svg_rect['height'] >
-	>
-	type $mol_svg_rect__attr_raggu_web_front_explorer_forcegraph_58 = $mol_type_enforce<
-		({ 
-			'rx': string,
-			'ry': string,
-			'stroke-width': string,
-			'data-forcegraph-tooltip-bg': string,
-		})  & ReturnType< $mol_svg_rect['attr'] >
-		,
-		ReturnType< $mol_svg_rect['attr'] >
-	>
-	type $mol_svg_text__pos_x_raggu_web_front_explorer_forcegraph_59 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_x'] >
-		,
-		ReturnType< $mol_svg_text['pos_x'] >
-	>
-	type $mol_svg_text__pos_y_raggu_web_front_explorer_forcegraph_60 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_y'] >
-		,
-		ReturnType< $mol_svg_text['pos_y'] >
-	>
-	type $mol_svg_text__align_raggu_web_front_explorer_forcegraph_61 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align'] >
-	>
-	type $mol_svg_text__align_vert_raggu_web_front_explorer_forcegraph_62 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_svg_text['align_vert'] >
-	>
-	type $mol_svg_text__text_raggu_web_front_explorer_forcegraph_63 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_text'] >
-		,
-		ReturnType< $mol_svg_text['text'] >
-	>
-	type $mol_svg_text__attr_raggu_web_front_explorer_forcegraph_64 = $mol_type_enforce<
-		({ 
-			'font-size': ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_font_size'] >,
-			'font-weight': string,
-			'data-forcegraph-tooltip-text': string,
-		})  & ReturnType< $mol_svg_text['attr'] >
-		,
-		ReturnType< $mol_svg_text['attr'] >
-	>
-	type $mol_svg_group__attr_raggu_web_front_explorer_forcegraph_65 = $mol_type_enforce<
-		({ 
-			'pointer-events': string,
-		})  & ReturnType< $mol_svg_group['attr'] >
-		,
-		ReturnType< $mol_svg_group['attr'] >
-	>
-	type $mol_svg_group__sub_raggu_web_front_explorer_forcegraph_66 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph['tooltip_sub'] >
-		,
-		ReturnType< $mol_svg_group['sub'] >
-	>
-	export class $raggu_web_front_explorer_forcegraph extends $mol_svg_root {
-		computed_view_box( ): string
-		dim_active( ): boolean
-		wheel( next?: any ): any
-		pan_start( next?: any ): any
-		pan_move( next?: any ): any
-		pan_end( next?: any ): any
-		bg_click( next?: any ): any
-		edge_x1( id: any): string
-		edge_y1( id: any): string
-		edge_x2( id: any): string
-		edge_y2( id: any): string
-		edge_id( id: any): string
-		edge_color( id: any): string
-		edge_width( id: any): string
-		edge_opacity( id: any): string
-		edge_click( id: any, next?: any ): any
-		edge_hover_enter( id: any, next?: any ): any
-		edge_hover_leave( id: any, next?: any ): any
-		Edge( id: any): $mol_svg_line
-		edge_views( ): readonly(any)[]
-		G_edges( ): $mol_svg_group
-		edge_label_x( id: any): string
-		edge_label_y( id: any): string
-		edge_label_text( id: any): string
-		edge_label_font_size( ): string
-		edge_label_opacity( id: any): string
-		Edge_label( id: any): $mol_svg_text
-		edge_label_views( ): readonly(any)[]
-		G_edge_labels( ): $mol_svg_group
-		node_x( id: any): string
-		node_y( id: any): string
-		node_radius( id: any): string
-		node_id( id: any): string
-		node_color( id: any): string
-		node_opacity( id: any): string
-		click( id: any, next?: any ): any
-		hover_enter( id: any, next?: any ): any
-		hover_leave( id: any, next?: any ): any
-		Node( id: any): $mol_svg_circle
-		node_views( ): readonly(any)[]
-		G_nodes( ): $mol_svg_group
-		node_label_x( id: any): string
-		node_label_y( id: any): string
-		node_label_text( id: any): string
-		node_label_font_size( ): string
-		node_label_opacity( id: any): string
-		Node_label( id: any): $mol_svg_text
-		node_label_views( ): readonly(any)[]
-		G_node_labels( ): $mol_svg_group
-		overlay_edge_width( id: any): string
-		Overlay_edge( id: any): $mol_svg_line
-		overlay_node_stroke_width( id: any): string
-		Overlay_node( id: any): $mol_svg_circle
-		overlay_label_text( id: any): string
-		Overlay_label( id: any): $mol_svg_text
-		overlay_edge_label_text( id: any): string
-		Overlay_edge_label( id: any): $mol_svg_text
-		overlay_views( ): readonly(any)[]
-		G_overlay( ): $mol_svg_group
-		tooltip_bg_x( ): string
-		tooltip_bg_y( ): string
-		tooltip_bg_w( ): string
-		tooltip_bg_h( ): string
-		Tooltip_bg( ): $mol_svg_rect
-		tooltip_x( ): string
-		tooltip_y( ): string
-		tooltip_text( ): string
-		tooltip_font_size( ): string
-		Tooltip_text( ): $mol_svg_text
-		tooltip_sub( ): readonly(any)[]
-		Tooltip( ): $mol_svg_group
-		view_box( ): ReturnType< $raggu_web_front_explorer_forcegraph['computed_view_box'] >
-		aspect( ): string
-		select( next?: any ): any
-		selected_id( next?: string ): string
-		hovered_id( next?: string ): string
-		selected_edge_id( next?: string ): string
-		hovered_edge_id( next?: string ): string
-		drag_id( next?: string ): string
-		search( ): string
-		filter_type( ): string
-		filter_relation( ): string
-		filter_comms( ): readonly(any)[]
-		comm_colors( ): Record<string, any>
-		graph_key( ): string
-		nodes( ): readonly(any)[]
-		edges( ): readonly(any)[]
-		pan_x( next?: number ): number
-		pan_y( next?: number ): number
-		zoom( next?: number ): number
-		positions( next?: Record<string, any> ): Record<string, any>
-		gravity( ): number
-		force_scale( ): number
-		spring( ): number
-		damping( ): number
-		min_move( ): number
-		max_speed( ): number
-		node_size_base( ): number
-		node_size_growth( ): number
-		attr( ): ({ 
-			'data-forcegraph-dim': ReturnType< $raggu_web_front_explorer_forcegraph['dim_active'] >,
-		})  & ReturnType< $mol_svg_root['attr'] >
-		event( ): ({ 
-			wheel( next?: ReturnType< $raggu_web_front_explorer_forcegraph['wheel'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['wheel'] >,
-			pointerdown( next?: ReturnType< $raggu_web_front_explorer_forcegraph['pan_start'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['pan_start'] >,
-			pointermove( next?: ReturnType< $raggu_web_front_explorer_forcegraph['pan_move'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['pan_move'] >,
-			pointerup( next?: ReturnType< $raggu_web_front_explorer_forcegraph['pan_end'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['pan_end'] >,
-			pointercancel( next?: ReturnType< $raggu_web_front_explorer_forcegraph['pan_end'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['pan_end'] >,
-			click( next?: ReturnType< $raggu_web_front_explorer_forcegraph['bg_click'] > ): ReturnType< $raggu_web_front_explorer_forcegraph['bg_click'] >,
-		})  & ReturnType< $mol_svg_root['event'] >
-		sub( ): readonly(any)[]
-	}
-	
-}
-
-//# sourceMappingURL=forcegraph.view.tree.d.ts.map
-declare namespace $.$$ {
-    type GraphNode = $raggu_web_front_explorer_forcegraph_node;
-    type GraphEdge = $raggu_web_front_explorer_forcegraph_edge;
-    type LayoutParams = $raggu_web_front_explorer_forcegraph_layout_params;
-    export class $raggu_web_front_explorer_forcegraph extends $.$raggu_web_front_explorer_forcegraph {
-        nodes(): readonly GraphNode[];
-        edges(): readonly GraphEdge[];
-        drag_id_raw: string;
-        drag_id(next?: string): string;
-        world_size(): number;
-        screen_scale(): number;
-        computed_view_box(): string;
-        wheel(event?: WheelEvent): void;
-        dragging: boolean;
-        last_x: number;
-        last_y: number;
-        moved_px: number;
-        start_x: number;
-        start_y: number;
-        readonly DRAG_THRESHOLD = 4;
-        pan_start(event?: PointerEvent): void;
-        svg_scale(): {
-            ax: number;
-            ay: number;
-        };
-        pan_move(event?: PointerEvent): void;
-        pan_end(): void;
-        client_to_svg(event: PointerEvent): {
-            x: number;
-            y: number;
-        };
-        initial_positions(): Record<string, {
-            x: number;
-            y: number;
-        }>;
-        ensure_positions(): Record<string, {
-            x: number;
-            y: number;
-        }>;
-        velocities: Record<string, {
-            vx: number;
-            vy: number;
-        }>;
-        positions_raw: Record<string, {
-            x: number;
-            y: number;
-        }>;
-        node_pos(id: string, next?: {
-            x: number;
-            y: number;
-        }): {
-            x: number;
-            y: number;
-        } | null;
-        positions(next?: Record<string, {
-            x: number;
-            y: number;
-        }>): Record<string, {
-            x: number;
-            y: number;
-        }>;
-        drag_mobile: Set<string> | null;
-        adjacency(): Record<string, string[]>;
-        layout_params(): LayoutParams;
-        tick(): void;
-        sim_running: boolean;
-        sim_frames_left: number;
-        sim_ticks: number;
-        peak_speed: number;
-        collide_peak: number;
-        frame_flip: boolean;
-        readonly SIM_INITIAL_FRAMES = 260;
-        readonly SIM_DRAG_FRAMES = 60;
-        sim_alpha: number;
-        readonly ALPHA_DECAY = 0.97;
-        readonly ALPHA_MIN = 0.03;
-        readonly ALPHA_REHEAT = 0.3;
-        readonly ALPHA_DRAG = 0.5;
-        drag_frames(): 45 | 60;
-        start_sim(frames?: number, heat?: number): void;
-        params_kick(): null;
-        initial_sim_started: boolean;
-        dom_tree(): Element;
-        size_scale(): number;
-        big_graph(): boolean;
-        huge_graph(): boolean;
-        edge_scale(): number;
-        node_by_id(): Record<string, GraphNode>;
-        node_views(): $.$mol_svg_circle[];
-        edge_views(): $.$mol_svg_line[];
-        pos(id: string): {
-            x: number;
-            y: number;
-        };
-        node_id(id: string): string;
-        node_x(id: string): string;
-        node_y(id: string): string;
-        node_radius_num(id: string): number;
-        node_radius(id: string): string;
-        node_radii(): Record<string, number>;
-        node_color(id: string): string;
-        search_lc(): string;
-        comm_set(): Set<string>;
-        node_comm(id: string): string;
-        comm_color(id: string): string;
-        filter_active(): boolean;
-        node_matches(id: string): boolean;
-        relation_nodes(): Record<string, Set<string>>;
-        node_has_relation(id: string, rel: string): boolean;
-        active_edge(): GraphEdge | null;
-        edge_endpoint(id: string): boolean;
-        active_node_hood(): Set<string> | null;
-        node_opacity(id: string): "1" | "0.12";
-        hover_timer: {
-            destructor(): void;
-        } | null;
-        readonly HOVER_DWELL_MS = 200;
-        hover_after(fire: () => void): void;
-        hover_cancel(): void;
-        hover_enter(id: string): null;
-        hover_leave(): null;
-        edge_by_id(): Record<string, GraphEdge>;
-        edge_x1(id: string): string;
-        edge_y1(id: string): string;
-        edge_x2(id: string): string;
-        edge_y2(id: string): string;
-        edge_id(id: string): string;
-        edge_active(id: string): boolean;
-        edge_base_width(id: string): number;
-        edge_width(id: string): string;
-        edge_matches(id: string): boolean;
-        edge_opacity(id: string): string;
-        edge_color(id: string): string;
-        edge_hover_enter(id: string): null;
-        edge_hover_leave(): null;
-        edge_click(id: string): null;
-        selected_edge(): GraphEdge | null;
-        node_label_views(): $.$mol_svg_text[];
-        edge_label_views(): $.$mol_svg_text[];
-        node_label_font_size(): string;
-        edge_label_font_size(): string;
-        node_label_x(id: string): string;
-        node_label_y(id: string): string;
-        node_label_vis(id: string): number;
-        node_label_text(id: string): string;
-        node_label_opacity(id: string): string;
-        edge_label_mid(id: string): {
-            x: number;
-            y: number;
-        };
-        edge_label_x(id: string): string;
-        edge_label_y(id: string): string;
-        edge_label_fits(id: string): boolean;
-        edge_label_text(id: string): string;
-        edge_label_opacity(id: string): string;
-        just_dragged: string;
-        click(id: string): null;
-        bg_click(event?: MouseEvent): null | undefined;
-        dim_active(): boolean;
-        overlay_views(): readonly $mol_view[];
-        overlay_label_text(id: string): string;
-        overlay_node_stroke_width(id: string): "2.5" | "1.5";
-        overlay_edge_width(id: string): string;
-        overlay_edge_label_text(id: string): string;
-        active_id(): string;
-        tooltip_sub(): readonly $mol_view[];
-        tooltip_text(): string;
-        tooltip_font_size(): string;
-        tooltip_anchor(): {
-            x: number;
-            y: number;
-            r: number;
-        };
-        tooltip_x(): string;
-        tooltip_y(): string;
-        tooltip_bg_w(): string;
-        tooltip_bg_h(): string;
-        tooltip_bg_x(): string;
-        tooltip_bg_y(): string;
-        selected_node(): GraphNode | null;
-        selected_color(): string;
-        selected_relations(): Array<{
-            relation: string;
-            target_label: string;
-        }>;
-    }
-    export {};
-}
-
-/** @see $bog_builderui_tokens */
-declare namespace $ {
-}
-
-declare namespace $.$raggu_web_front_api_ragu {
-    /**
-     * This file was auto-generated by openapi-typescript.
-     * Do not make direct changes to the file.
-     */
-    interface paths {
-        "/api/v1/health": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Service health check */
-            get: operations["health"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/capabilities": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Runtime feature flags */
-            get: operations["capabilities"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** List preindexed datasets */
-            get: operations["list_datasets"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Get dataset details */
-            get: operations["get_dataset"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}/graph": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Get graph node-link data */
-            get: operations["get_graph"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}/graph/nodes/{node_id}": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Get entity card data */
-            get: operations["get_node"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}/graph/nodes/{node_id}/neighbors": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Get a node neighborhood subgraph */
-            get: operations["get_node_neighbors"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}/graph/communities": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** List graph communities */
-            get: operations["get_communities"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}/agent/messages": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            get?: never;
-            put?: never;
-            /** Ask a question over a dataset graph */
-            post: operations["create_agent_message"];
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-        "/api/v1/datasets/{dataset_id}/agent/suggestions": {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** Get dataset-specific starter questions */
-            get: operations["get_agent_suggestions"];
-            put?: never;
-            post?: never;
-            delete?: never;
-            options?: never;
-            head?: never;
-            patch?: never;
-            trace?: never;
-        };
-    }
-    type webhooks = Record<string, never>;
-    interface components {
-        schemas: {
-            /** AgentRequest */
-            AgentRequest: {
-                /**
-                 * Message
-                 * @example Who wrote the Norwegian anthem?
-                 */
-                message: string;
-                /** History */
-                history?: components["schemas"]["ChatMessage"][];
-                /**
-                 * Engine
-                 * @default mix
-                 * @enum {string}
-                 */
-                engine: "local" | "global" | "naive" | "mix" | "query_plan";
-                /**
-                 * Use Query Plan
-                 * @default false
-                 */
-                use_query_plan: boolean;
-                /**
-                 * Top K
-                 * @default 8
-                 */
-                top_k: number;
-                /**
-                 * Rerank
-                 * @default true
-                 */
-                rerank: boolean;
-                /**
-                 * Include Trace
-                 * @default true
-                 */
-                include_trace: boolean;
-                /**
-                 * Locale
-                 * @description Interface locale. Does not control the answer language, which is detected from the user's message.
-                 * @default ru
-                 * @enum {string}
-                 */
-                locale: "ru" | "en";
-            };
-            /** AgentResponse */
-            AgentResponse: {
-                message: components["schemas"]["AssistantMessage"];
-            };
-            /** AnswerTrace */
-            AnswerTrace: {
-                /**
-                 * Engine
-                 * @enum {string}
-                 */
-                engine: "local" | "global" | "naive" | "mix";
-                /** Top K */
-                top_k: number;
-                /** Rerank */
-                rerank: boolean;
-                /** Rerank Error */
-                rerank_error?: string | null;
-                query_plan?: components["schemas"]["TraceQueryPlan"] | null;
-                /** Entities */
-                entities?: components["schemas"]["TraceEntity"][];
-                /** Relations */
-                relations?: components["schemas"]["TraceRelation"][];
-                /** Chunks */
-                chunks?: components["schemas"]["TraceChunk"][];
-                /** Communities */
-                communities?: components["schemas"]["TraceCommunity"][];
-                timings: components["schemas"]["TraceTimings"];
-                usage?: components["schemas"]["TraceUsage"] | null;
-                energy: components["schemas"]["TraceEnergy"];
-                highlight: components["schemas"]["GraphHighlight"];
-            };
-            /** AssistantMessage */
-            AssistantMessage: {
-                /** Id */
-                id: string;
-                /**
-                 * Role
-                 * @default assistant
-                 * @constant
-                 */
-                role: "assistant";
-                /** Content */
-                content: string;
-                /**
-                 * Created At
-                 * Format: date-time
-                 */
-                created_at: string;
-                trace?: components["schemas"]["AnswerTrace"] | null;
-            };
-            /** CapabilitiesResponse */
-            CapabilitiesResponse: {
-                /** Preindexed Datasets */
-                preindexed_datasets: boolean;
-                /** Graph Explorer */
-                graph_explorer: boolean;
-                /** Agent Chat */
-                agent_chat: boolean;
-                /** Upload Document */
-                upload_document: boolean;
-                /** Upload Index */
-                upload_index: boolean;
-                /** Live Indexing */
-                live_indexing: boolean;
-                /** Job Queue */
-                job_queue: boolean;
-                /** Gpu Worker */
-                gpu_worker: boolean;
-            };
-            /** ChatMessage */
-            ChatMessage: {
-                /**
-                 * Role
-                 * @example user
-                 * @enum {string}
-                 */
-                role: "user" | "assistant";
-                /**
-                 * Content
-                 * @example Who wrote the Norwegian anthem?
-                 */
-                content: string;
-            };
-            /** CommunitySummary */
-            CommunitySummary: {
-                /**
-                 * Id
-                 * @example wiki-c1
-                 */
-                id: string;
-                /**
-                 * Title
-                 * @example Norwegian literature
-                 */
-                title: string;
-                /** Summary */
-                summary: string;
-                /**
-                 * Level
-                 * @example 0
-                 */
-                level: number;
-                /**
-                 * Size
-                 * @example 8
-                 */
-                size: number;
-                /** Node Ids */
-                node_ids?: string[];
-            };
-            /** DatasetBadge */
-            DatasetBadge: {
-                /**
-                 * Label
-                 * @example model
-                 */
-                label: string;
-                /**
-                 * Value
-                 * @example meno-lite-7b
-                 */
-                value: string;
-            };
-            /** DatasetCard */
-            DatasetCard: {
-                /**
-                 * Id
-                 * @example wiki
-                 */
-                id: string;
-                /**
-                 * Title
-                 * @example Wikipedia topic slice
-                 */
-                title: string;
-                /**
-                 * Domain
-                 * @example Wikipedia
-                 */
-                domain: string;
-                /** Description */
-                description: string;
-                /**
-                 * Language
-                 * @enum {string}
-                 */
-                language: "ru" | "en" | "mixed";
-                /** Tags */
-                tags?: string[];
-                stats: components["schemas"]["DatasetStats"];
-                /** Badges */
-                badges?: components["schemas"]["DatasetBadge"][];
-                preview: components["schemas"]["DatasetPreview"];
-                /** Suggested Questions */
-                suggested_questions?: string[];
-            };
-            /** DatasetDetail */
-            DatasetDetail: {
-                /**
-                 * Id
-                 * @example wiki
-                 */
-                id: string;
-                /**
-                 * Title
-                 * @example Wikipedia topic slice
-                 */
-                title: string;
-                /**
-                 * Domain
-                 * @example Wikipedia
-                 */
-                domain: string;
-                /** Description */
-                description: string;
-                /**
-                 * Language
-                 * @enum {string}
-                 */
-                language: "ru" | "en" | "mixed";
-                /** Tags */
-                tags?: string[];
-                stats: components["schemas"]["DatasetStats"];
-                /** Badges */
-                badges?: components["schemas"]["DatasetBadge"][];
-                preview: components["schemas"]["DatasetPreview"];
-                /** Suggested Questions */
-                suggested_questions?: string[];
-                /**
-                 * Default Engine
-                 * @default mix
-                 * @enum {string}
-                 */
-                default_engine: "local" | "global" | "naive" | "mix" | "query_plan";
-                /** Available Engines */
-                available_engines?: ("local" | "global" | "naive" | "mix" | "query_plan")[];
-                /**
-                 * Created At
-                 * Format: date-time
-                 */
-                created_at: string;
-                /**
-                 * Updated At
-                 * Format: date-time
-                 */
-                updated_at: string;
-            };
-            /** DatasetPreview */
-            DatasetPreview: {
-                /**
-                 * Kind
-                 * @default graph
-                 * @constant
-                 */
-                kind: "graph";
-                /**
-                 * Node Count
-                 * @example 80
-                 */
-                node_count: number;
-                /**
-                 * Edge Count
-                 * @example 130
-                 */
-                edge_count: number;
-                /**
-                 * Primary Entity Types
-                 * @example [
-                 *       "PERSON",
-                 *       "LAW"
-                 *     ]
-                 */
-                primary_entity_types?: string[];
-            };
-            /** DatasetStats */
-            DatasetStats: {
-                /**
-                 * Nodes
-                 * @example 2400
-                 */
-                nodes: number;
-                /**
-                 * Edges
-                 * @example 7100
-                 */
-                edges: number;
-                /**
-                 * Communities
-                 * @example 38
-                 */
-                communities: number;
-                /**
-                 * Chunks
-                 * @example 320
-                 */
-                chunks: number;
-                /**
-                 * Documents
-                 * @example 12
-                 */
-                documents: number;
-            };
-            /** ErrorDetail */
-            ErrorDetail: {
-                /**
-                 * Code
-                 * @example dataset_not_found
-                 */
-                code: string;
-                /**
-                 * Message
-                 * @example Dataset 'unknown' was not found.
-                 */
-                message: string;
-            };
-            /** ErrorResponse */
-            ErrorResponse: {
-                detail: components["schemas"]["ErrorDetail"];
-            };
-            /** GraphCommunitiesResponse */
-            GraphCommunitiesResponse: {
-                /** Dataset Id */
-                dataset_id: string;
-                /** Communities */
-                communities: components["schemas"]["CommunitySummary"][];
-            };
-            /** GraphEdge */
-            GraphEdge: {
-                /**
-                 * Id
-                 * @example wiki-e1
-                 */
-                id: string;
-                /**
-                 * Source
-                 * @example wiki-n1
-                 */
-                source: string;
-                /**
-                 * Target
-                 * @example wiki-n2
-                 */
-                target: string;
-                /**
-                 * Relation Type
-                 * @example AUTHORED
-                 */
-                relation_type: string;
-                /** Description */
-                description: string;
-                /**
-                 * Strength
-                 * @example 0.86
-                 */
-                strength: number;
-                /** Source Chunk Ids */
-                source_chunk_ids?: string[];
-            };
-            /** GraphFilters */
-            GraphFilters: {
-                /** Search */
-                search?: string | null;
-                /** Entity Types */
-                entity_types?: string[] | null;
-                /** Community Ids */
-                community_ids?: string[] | null;
-                /**
-                 * Min Strength
-                 * @default 0
-                 */
-                min_strength: number;
-            };
-            /** GraphHighlight */
-            GraphHighlight: {
-                /** Node Ids */
-                node_ids?: string[];
-                /** Edge Ids */
-                edge_ids?: string[];
-                /** Community Ids */
-                community_ids?: string[];
-            };
-            /** GraphMeta */
-            GraphMeta: {
-                /** Dataset Id */
-                dataset_id: string;
-                /** Total Nodes */
-                total_nodes: number;
-                /** Total Edges */
-                total_edges: number;
-                /** Returned Nodes */
-                returned_nodes: number;
-                /** Returned Edges */
-                returned_edges: number;
-                /** Limit */
-                limit: number;
-                filters: components["schemas"]["GraphFilters"];
-            };
-            /** GraphNode */
-            GraphNode: {
-                /**
-                 * Id
-                 * @example wiki-n1
-                 */
-                id: string;
-                /**
-                 * Label
-                 * @example Bjoernstjerne Bjoernson
-                 */
-                label: string;
-                /** Entity Type */
-                entity_type: string;
-                /** Description */
-                description: string;
-                /** Degree */
-                degree: number;
-                /**
-                 * Community Id
-                 * @example wiki-c1
-                 */
-                community_id?: string | null;
-                /**
-                 * X
-                 * @example -120.5
-                 */
-                x: number;
-                /**
-                 * Y
-                 * @example 82
-                 */
-                y: number;
-                /** Source Chunk Ids */
-                source_chunk_ids?: string[];
-            };
-            /** GraphResponse */
-            GraphResponse: {
-                /** Nodes */
-                nodes: components["schemas"]["GraphNode"][];
-                /** Edges */
-                edges: components["schemas"]["GraphEdge"][];
-                /** Communities */
-                communities?: components["schemas"]["CommunitySummary"][];
-                meta: components["schemas"]["GraphMeta"];
-            };
-            /** HTTPValidationError */
-            HTTPValidationError: {
-                /** Detail */
-                detail?: components["schemas"]["ValidationError"][];
-            };
-            /** HealthResponse */
-            HealthResponse: {
-                /**
-                 * Status
-                 * @example ok
-                 * @constant
-                 */
-                status: "ok";
-                /**
-                 * Service
-                 * @example ragu-web-api
-                 */
-                service: string;
-                /**
-                 * Version
-                 * @example 0.1.0
-                 */
-                version: string;
-                /**
-                 * Time
-                 * Format: date-time
-                 */
-                time: string;
-            };
-            /** NodeDetailResponse */
-            NodeDetailResponse: {
-                node: components["schemas"]["GraphNode"];
-                /** Incoming Relations */
-                incoming_relations?: components["schemas"]["NodeRelation"][];
-                /** Outgoing Relations */
-                outgoing_relations?: components["schemas"]["NodeRelation"][];
-                /** Provenance Chunks */
-                provenance_chunks?: components["schemas"]["ProvenanceChunk"][];
-            };
-            /** NodeRelation */
-            NodeRelation: {
-                /**
-                 * Id
-                 * @example wiki-e1
-                 */
-                id: string;
-                /**
-                 * Source
-                 * @example wiki-n1
-                 */
-                source: string;
-                /**
-                 * Target
-                 * @example wiki-n2
-                 */
-                target: string;
-                /**
-                 * Relation Type
-                 * @example AUTHORED
-                 */
-                relation_type: string;
-                /** Description */
-                description: string;
-                /**
-                 * Strength
-                 * @example 0.86
-                 */
-                strength: number;
-                /** Source Chunk Ids */
-                source_chunk_ids?: string[];
-                /**
-                 * Direction
-                 * @enum {string}
-                 */
-                direction: "incoming" | "outgoing";
-                /** Other Node Id */
-                other_node_id: string;
-                /** Other Node Label */
-                other_node_label: string;
-            };
-            /** ProvenanceChunk */
-            ProvenanceChunk: {
-                /**
-                 * Id
-                 * @example wiki-chunk-1
-                 */
-                id: string;
-                /** Content */
-                content: string;
-                /** Doc Id */
-                doc_id: string;
-                /** Chunk Order Idx */
-                chunk_order_idx: number;
-            };
-            /** SuggestionsResponse */
-            SuggestionsResponse: {
-                /** Dataset Id */
-                dataset_id: string;
-                /** Suggestions */
-                suggestions: string[];
-            };
-            /** TraceChunk */
-            TraceChunk: {
-                /** Id */
-                id: string;
-                /** Content */
-                content: string;
-                /** Doc Id */
-                doc_id: string;
-                /** Score */
-                score: number;
-            };
-            /** TraceCommunity */
-            TraceCommunity: {
-                /** Id */
-                id: string;
-                /** Title */
-                title: string;
-                /** Summary */
-                summary: string;
-                /** Score */
-                score: number;
-            };
-            /** TraceEnergy */
-            TraceEnergy: {
-                /** Watt Hours */
-                watt_hours: number;
-                /**
-                 * Estimated
-                 * @default true
-                 */
-                estimated: boolean;
-                /**
-                 * Formula
-                 * @default TDP * time * PUE
-                 */
-                formula: string;
-            };
-            /** TraceEntity */
-            TraceEntity: {
-                /** Id */
-                id: string;
-                /** Label */
-                label: string;
-                /** Entity Type */
-                entity_type: string;
-                /** Score */
-                score: number;
-            };
-            /** TraceQueryPlan */
-            TraceQueryPlan: {
-                /** Used */
-                used: boolean;
-                /** Sub Questions */
-                sub_questions?: string[];
-            };
-            /** TraceRelation */
-            TraceRelation: {
-                /** Id */
-                id: string;
-                /** Source */
-                source: string;
-                /** Target */
-                target: string;
-                /** Relation Type */
-                relation_type: string;
-                /** Strength */
-                strength: number;
-            };
-            /** TraceStageUsage */
-            TraceStageUsage: {
-                /**
-                 * Stage
-                 * @example mix
-                 */
-                stage: string;
-                /** Calls */
-                calls: number;
-                /** Prompt Tokens */
-                prompt_tokens: number;
-                /** Completion Tokens */
-                completion_tokens: number;
-            };
-            /** TraceTimings */
-            TraceTimings: {
-                /** Retrieval Ms */
-                retrieval_ms: number;
-                /** Generation Ms */
-                generation_ms: number;
-                /** Total Ms */
-                total_ms: number;
-            };
-            /** TraceUsage */
-            TraceUsage: {
-                /**
-                 * Estimated
-                 * @default true
-                 */
-                estimated: boolean;
-                /** Calls */
-                calls: number;
-                /** Prompt Tokens */
-                prompt_tokens: number;
-                /** Completion Tokens */
-                completion_tokens: number;
-                /** Total Tokens */
-                total_tokens: number;
-                /** Stages */
-                stages?: components["schemas"]["TraceStageUsage"][];
-                /** Cost */
-                cost: number;
-                /**
-                 * Currency
-                 * @default
-                 * @example ₽
-                 */
-                currency: string;
-                /**
-                 * Priced
-                 * @description Whether token prices are configured at all
-                 */
-                priced: boolean;
-            };
-            /** ValidationError */
-            ValidationError: {
-                /** Location */
-                loc: (string | number)[];
-                /** Message */
-                msg: string;
-                /** Error Type */
-                type: string;
-                /** Input */
-                input?: unknown;
-                /** Context */
-                ctx?: Record<string, never>;
-            };
-        };
-        responses: never;
-        parameters: never;
-        requestBodies: never;
-        headers: never;
-        pathItems: never;
-    }
-    type defs = Record<string, never>;
-    interface operations {
-        health: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HealthResponse"];
-                    };
-                };
-            };
-        };
-        capabilities: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["CapabilitiesResponse"];
-                    };
-                };
-            };
-        };
-        list_datasets: {
-            parameters: {
-                query?: {
-                    /** @description Response locale. */
-                    locale?: "ru" | "en";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["DatasetCard"][];
-                    };
-                };
-                /** @description Dataset not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        get_dataset: {
-            parameters: {
-                query?: {
-                    /** @description Response locale. */
-                    locale?: "ru" | "en";
-                };
-                header?: never;
-                path: {
-                    dataset_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["DatasetDetail"];
-                    };
-                };
-                /** @description Dataset not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        get_graph: {
-            parameters: {
-                query?: {
-                    limit?: number;
-                    search?: string | null;
-                    entity_types?: string[] | null;
-                    community_ids?: string[] | null;
-                    min_strength?: number;
-                    include_communities?: boolean;
-                };
-                header?: never;
-                path: {
-                    dataset_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["GraphResponse"];
-                    };
-                };
-                /** @description Dataset or graph resource not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        get_node: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    dataset_id: string;
-                    node_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["NodeDetailResponse"];
-                    };
-                };
-                /** @description Dataset or graph resource not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        get_node_neighbors: {
-            parameters: {
-                query?: {
-                    depth?: number;
-                    limit?: number;
-                    min_strength?: number;
-                };
-                header?: never;
-                path: {
-                    dataset_id: string;
-                    node_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["GraphResponse"];
-                    };
-                };
-                /** @description Dataset or graph resource not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        get_communities: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    dataset_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["GraphCommunitiesResponse"];
-                    };
-                };
-                /** @description Dataset or graph resource not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        create_agent_message: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    dataset_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AgentRequest"];
-                };
-            };
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["AgentResponse"];
-                    };
-                };
-                /** @description Dataset not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-        get_agent_suggestions: {
-            parameters: {
-                query?: {
-                    /** @description Response locale. */
-                    locale?: "ru" | "en";
-                };
-                header?: never;
-                path: {
-                    dataset_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Successful Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["SuggestionsResponse"];
-                    };
-                };
-                /** @description Dataset not found. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Validation Error */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["HTTPValidationError"];
-                    };
-                };
-            };
-        };
-    }
-}
-declare namespace $ {
-    const $raggu_web_front_api_ragu_health: {
-        method: string;
-        route: string;
-        params: undefined;
-        query: undefined;
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["health"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_capabilities: {
-        method: string;
-        route: string;
-        params: undefined;
-        query: undefined;
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["capabilities"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_list_datasets: {
-        method: string;
-        route: string;
-        params: undefined;
-        query: $raggu_web_front_api_ragu.operations["list_datasets"]["parameters"]["query"];
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["list_datasets"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_get_dataset: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["get_dataset"]["parameters"]["path"];
-        query: $raggu_web_front_api_ragu.operations["get_dataset"]["parameters"]["query"];
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["get_dataset"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_get_graph: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["get_graph"]["parameters"]["path"];
-        query: $raggu_web_front_api_ragu.operations["get_graph"]["parameters"]["query"];
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["get_graph"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_get_node: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["get_node"]["parameters"]["path"];
-        query: undefined;
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["get_node"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_get_node_neighbors: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["get_node_neighbors"]["parameters"]["path"];
-        query: $raggu_web_front_api_ragu.operations["get_node_neighbors"]["parameters"]["query"];
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["get_node_neighbors"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_get_communities: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["get_communities"]["parameters"]["path"];
-        query: undefined;
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["get_communities"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_create_agent_message: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["create_agent_message"]["parameters"]["path"];
-        query: undefined;
-        body: ($raggu_web_front_api_ragu.operations["create_agent_message"]["requestBody"] extends {
-            content: {
-                "application/json": infer B;
-            };
-        } ? B : unknown);
-        out: NonNullable<$raggu_web_front_api_ragu.operations["create_agent_message"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-    const $raggu_web_front_api_ragu_get_agent_suggestions: {
-        method: string;
-        route: string;
-        params: $raggu_web_front_api_ragu.operations["get_agent_suggestions"]["parameters"]["path"];
-        query: $raggu_web_front_api_ragu.operations["get_agent_suggestions"]["parameters"]["query"];
-        body: undefined;
-        out: NonNullable<$raggu_web_front_api_ragu.operations["get_agent_suggestions"]["responses"][200] extends {
-            content: {
-                "application/json": infer R;
-            };
-        } ? R : unknown>;
-    };
-}
-
-declare namespace $ {
-    /**
-     * Operation descriptor produced by the generator in `-openapi/*.ts`.
-     * Each entry carries HTTP method, route template with `{placeholders}`,
-     * plus typed `params` / `query` / `body` / `out` marker fields.
-     */
-    type $raggu_web_front_api_operation = {
-        method: string;
-        route: string;
-        params: any;
-        query: any;
-        body: any;
-        out: any;
-    };
-    /** Options passed alongside operation call. */
-    type $raggu_web_front_api_options<Op extends $raggu_web_front_api_operation> = {
-        params?: Op['params'];
-        query?: Op['query'];
-        body?: Op['body'];
-    };
-    /**
-     * Backend base URL — the ONE line to change when the backend is deployed.
-     * No path suffix here: operation `route`s already carry `/api/v1/...`
-     * from FastAPI's OpenAPI dump.
-     */
-    const $raggu_web_front_api_endpoint_default = "https://ragu-back.duckdns.org";
-    /**
-     * Effective endpoint: the `?api=<url>` app argument overrides the default,
-     * so a freshly deployed backend can be pointed at WITHOUT a rebuild —
-     * e.g. `...test.html#!api=https%3A%2F%2Fback.example.com`.
-     * Reactive: reads propagate via $mol_state_arg, so changing the arg refetches.
-     */
-    function $raggu_web_front_api_endpoint(): string;
-    /**
-     * Локаль для бэкенда: RAGU принимает только `ru` | `en`, а $mol_locale.lang()
-     * отдаёт что угодно из navigator.language. Всё, что не русское, считаем
-     * английским — тексты view.tree по умолчанию тоже английские.
-     * Реактивно: смена языка в сайдбаре перефетчивает карточки и подсказки.
-     */
-    function $raggu_web_front_api_locale(): 'ru' | 'en';
-    /**
-     * Детали ребра — симметрично get_node. На бэке ручки ПОКА НЕТ, дескриптор
-     * написан руками под согласованный контракт. Когда бэк добавит её в
-     * openapi.json, генератор создаст одноимённую константу в ragu.openapi.ts —
-     * тогда эту удалить (билд сам напомнит конфликтом имён). Фронт до тех пор
-     * фолбэчится на данные из get_graph.
-     */
-    const $raggu_web_front_api_ragu_get_edge: {
-        method: string;
-        route: string;
-        params: {
-            dataset_id: string;
-            edge_id: string;
-        };
-        query: Record<string, never>;
-        body: never;
-        out: {
-            id: string;
-            source: string;
-            target: string;
-            relation_type: string;
-            description: string;
-            strength?: number;
-            chunk_ids?: string[];
-        };
-    };
-    /**
-     * Typed REST client factory for OpenAPI-generated operation descriptors.
-     *
-     * Returns a callable that takes an operation constant plus options and
-     * synchronously (via wire) returns the parsed JSON body. Any network
-     * error propagates as an exception so `$mol_view` shows an error plate.
-     */
-    const $raggu_web_front_api: <Op extends $raggu_web_front_api_operation>(op: Op, opts?: $raggu_web_front_api_options<Op>) => Op["out"];
-}
-
-declare namespace $ {
-
-	type $raggu_web_front_explorer_forcegraph__graph_key_raggu_web_front_explorer_1 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['graph_key'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['graph_key'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__nodes_raggu_web_front_explorer_2 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['graph_nodes'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['nodes'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__edges_raggu_web_front_explorer_3 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['graph_edges'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['edges'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__selected_id_raggu_web_front_explorer_4 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['selected_id'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['selected_id'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__selected_edge_id_raggu_web_front_explorer_5 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['selected_edge_id'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['selected_edge_id'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__search_raggu_web_front_explorer_6 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['search'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['search'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__filter_type_raggu_web_front_explorer_7 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['type_filter'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['filter_type'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__filter_relation_raggu_web_front_explorer_8 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['rel_filter'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['filter_relation'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__filter_comms_raggu_web_front_explorer_9 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['comms_checked'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['filter_comms'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__comm_colors_raggu_web_front_explorer_10 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['comm_color_map'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['comm_colors'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_11 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $mol_string__hint_raggu_web_front_explorer_12 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['filter_search_text'] >
-		,
-		ReturnType< $mol_string['hint'] >
-	>
-	type $mol_string__value_raggu_web_front_explorer_13 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['search'] >
-		,
-		ReturnType< $mol_string['value'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_14 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['comms_toggle'] > ): ReturnType< $raggu_web_front_explorer['comms_toggle'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_15 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_16 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_clear_showed': ReturnType< $raggu_web_front_explorer['has_comms_selection'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_17 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['comms_clear'] > ): ReturnType< $raggu_web_front_explorer['comms_clear'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_18 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_19 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_20 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_21 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_22 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_legend_on': ReturnType< $raggu_web_front_explorer['comm_active'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_23 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['comm_click'] > ): ReturnType< $raggu_web_front_explorer['comm_click'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_24 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_25 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['comm_rows'] >
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_26 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_27 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_panel_collapsed': ReturnType< $raggu_web_front_explorer['comms_closed'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_28 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_29 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_30 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_31 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_32 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['legend_toggle'] > ): ReturnType< $raggu_web_front_explorer['legend_toggle'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_33 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_34 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_35 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_36 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_legend_on': ReturnType< $raggu_web_front_explorer['legend_active'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_37 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['legend_click'] > ): ReturnType< $raggu_web_front_explorer['legend_click'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_38 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_39 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['legend_rows'] >
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_40 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_panel_collapsed': ReturnType< $raggu_web_front_explorer['legend_collapsed'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_41 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_42 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_43 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_44 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['rels_toggle'] > ): ReturnType< $raggu_web_front_explorer['rels_toggle'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_45 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_46 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_47 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_48 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_legend_on': ReturnType< $raggu_web_front_explorer['rel_legend_active'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_49 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['rel_legend_click'] > ): ReturnType< $raggu_web_front_explorer['rel_legend_click'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_50 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_51 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['rel_legend_rows'] >
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_52 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_panel_collapsed': ReturnType< $raggu_web_front_explorer['rels_collapsed'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_53 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_54 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_55 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_mock_badge_showed': ReturnType< $raggu_web_front_explorer['is_mock'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_56 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_57 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_58 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_limit_more_showed': ReturnType< $raggu_web_front_explorer['can_show_more'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_59 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['limit_more'] > ): ReturnType< $raggu_web_front_explorer['limit_more'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_60 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_61 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_limit_badge_showed': ReturnType< $raggu_web_front_explorer['is_limited'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_62 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_63 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_64 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['aside_toggle'] > ): ReturnType< $raggu_web_front_explorer['aside_toggle'] >,
+			'12': string,
+			'14': string,
+			'16': string,
+			'20': string,
 		}) 
 		,
-		ReturnType< $bog_builderui_div['event'] >
+		ReturnType< $mol_switch['options'] >
 	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_65 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_66 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_67 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_68 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_69 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_70 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_71 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_72 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_73 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_74 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_75 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_76 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer['rel_rows'] >
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_77 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__event_raggu_web_front_explorer_78 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['ask_click'] > ): ReturnType< $raggu_web_front_explorer['ask_click'] >,
-		}) 
-		,
-		ReturnType< $bog_builderui_div['event'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_79 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	type $bog_builderui_div__attr_raggu_web_front_explorer_80 = $mol_type_enforce<
-		({ 
-			'raggu_web_front_explorer_aside_collapsed': ReturnType< $raggu_web_front_explorer['aside_collapsed'] >,
-		})  & ReturnType< $bog_builderui_div['attr'] >
-		,
-		ReturnType< $bog_builderui_div['attr'] >
-	>
-	type $bog_builderui_div__sub_raggu_web_front_explorer_81 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $bog_builderui_div['sub'] >
-	>
-	export class $raggu_web_front_explorer extends $bog_builderui_div {
-		outside_click( next?: any ): any
-		graph_key( ): string
-		graph_nodes( ): readonly(any)[]
-		graph_edges( ): readonly(any)[]
-		comms_checked( ): readonly(any)[]
-		comm_color_map( ): Record<string, any>
-		Graph( ): $raggu_web_front_explorer_forcegraph
-		Canvas_bg( ): $bog_builderui_div
-		Filter_search( ): $mol_string
-		comms_closed( ): boolean
-		comms_toggle( next?: any ): any
-		comms_btn_label( ): string
-		Comms_btn( ): $bog_builderui_div
-		has_comms_selection( ): boolean
-		comms_clear( next?: any ): any
-		Comms_clear( ): $bog_builderui_div
-		comm_active( id: any): boolean
-		comm_click( id: any, next?: any ): any
-		comm_mark( id: any): string
-		Comm_mark( id: any): $bog_builderui_div
-		Comm_dot( id: any): $bog_builderui_div
-		comm_label( id: any): string
-		Comm_label( id: any): $bog_builderui_div
-		comm_count( id: any): string
-		Comm_count( id: any): $bog_builderui_div
-		Comm_row( id: any): $bog_builderui_div
-		comm_rows( ): readonly(any)[]
-		Comms_rows( ): $bog_builderui_div
-		Comms_list( ): $bog_builderui_div
-		Comms( ): $bog_builderui_div
-		Filters( ): $bog_builderui_div
-		legend_toggle( next?: any ): any
-		Legend_title( ): $bog_builderui_div
-		legend_caret( ): string
-		Legend_caret( ): $bog_builderui_div
-		Legend_head( ): $bog_builderui_div
-		legend_active( id: any): boolean
-		legend_click( id: any, next?: any ): any
-		Legend_dot( id: any): $bog_builderui_div
-		legend_label( id: any): string
-		Legend_label( id: any): $bog_builderui_div
-		legend_count( id: any): string
-		Legend_count( id: any): $bog_builderui_div
-		Legend_row( id: any): $bog_builderui_div
-		legend_rows( ): readonly(any)[]
-		Legend_list( ): $bog_builderui_div
-		Legend( ): $bog_builderui_div
-		rels_toggle( next?: any ): any
-		Rels_title( ): $bog_builderui_div
-		rels_caret( ): string
-		Rels_caret( ): $bog_builderui_div
-		Rels_head( ): $bog_builderui_div
-		rel_legend_active( id: any): boolean
-		rel_legend_click( id: any, next?: any ): any
-		rel_legend_label( id: any): string
-		Rel_row_label( id: any): $bog_builderui_div
-		rel_legend_count( id: any): string
-		Rel_row_count( id: any): $bog_builderui_div
-		Rel_row( id: any): $bog_builderui_div
-		rel_legend_rows( ): readonly(any)[]
-		Rels_list( ): $bog_builderui_div
-		Rels( ): $bog_builderui_div
-		Legends( ): $bog_builderui_div
-		is_mock( ): boolean
-		Mock_badge( ): $bog_builderui_div
-		is_limited( ): boolean
-		limit_text( ): string
-		Limit_text( ): $bog_builderui_div
-		can_show_more( ): boolean
-		limit_more( next?: any ): any
-		Limit_more( ): $bog_builderui_div
-		Limit_badge( ): $bog_builderui_div
-		Canvas( ): $bog_builderui_div
-		aside_toggle( next?: any ): any
-		aside_caret( ): string
-		Aside_toggle( ): $bog_builderui_div
-		aside_title( ): string
-		Aside_title( ): $bog_builderui_div
-		Aside_head( ): $bog_builderui_div
-		Entity_dot( ): $bog_builderui_div
-		entity_name( ): string
-		Entity_name( ): $bog_builderui_div
-		Entity_head( ): $bog_builderui_div
-		entity_type( ): string
-		Entity_type( ): $bog_builderui_div
-		entity_desc( ): string
-		Entity_desc( ): $bog_builderui_div
-		relations_title( ): string
-		Relations_title( ): $bog_builderui_div
-		rel_type( id: any): string
-		Rel_type( id: any): $bog_builderui_div
-		rel_target( id: any): string
-		Rel_target( id: any): $bog_builderui_div
-		Rel( id: any): $bog_builderui_div
-		rel_rows( ): readonly(any)[]
-		Relations_list( ): $bog_builderui_div
-		ask_click( next?: any ): any
-		Ask_btn( ): $bog_builderui_div
-		Aside_body( ): $bog_builderui_div
-		Aside( ): $bog_builderui_div
-		dataset_id( ): string
-		selected_id( next?: string ): string
-		selected_edge_id( next?: string ): string
-		search( next?: string ): string
-		type_filter( next?: string ): string
-		rel_filter( next?: string ): string
-		legend_collapsed( next?: boolean ): boolean
-		rels_collapsed( next?: boolean ): boolean
-		aside_collapsed( next?: boolean ): boolean
-		selected( ): any
-		selected_edge( ): any
-		node_label( id: any): string
-		filter_search_text( ): string
-		aside_title_text( ): string
-		aside_relation_title_text( ): string
-		aside_empty_text( ): string
-		relations_title_template( ): string
-		ask_btn_text( ): string
-		legend_title_text( ): string
-		rels_title_text( ): string
-		comms_open( next?: boolean ): boolean
-		comms_btn_text( ): string
-		comms_clear_text( ): string
-		limit_template( ): string
-		limit_more_text( ): string
-		mock_badge_text( ): string
-		event( ): ({ 
-			click( next?: ReturnType< $raggu_web_front_explorer['outside_click'] > ): ReturnType< $raggu_web_front_explorer['outside_click'] >,
-		})  & ReturnType< $bog_builderui_div['event'] >
-		sub( ): readonly(any)[]
-	}
-	
-}
-
-//# sourceMappingURL=explorer.view.tree.d.ts.map
-declare namespace $.$$ {
-    type GraphNode = $raggu_web_front_explorer_forcegraph_node;
-    type GraphEdge = $raggu_web_front_explorer_forcegraph_edge;
-    type GraphMeta = {
-        total_nodes: number;
-        returned_nodes: number;
-        limit: number;
-    };
-    export class $raggu_web_front_explorer extends $.$raggu_web_front_explorer {
-        mock_flag(): boolean;
-        graph_limit(next?: number): number;
-        graph_key(): string;
-        graph_remote(): {
-            nodes: GraphNode[];
-            edges: GraphEdge[];
-            meta: GraphMeta | null;
-        } | null;
-        is_mock(): boolean;
-        legend_entries(): Array<{
-            type: string;
-            count: number;
-        }>;
-        legend_rows(): $bog_builderui_div[];
-        legend_label(i: number): string;
-        legend_count(i: number): string;
-        legend_active(i: number): boolean;
-        Legend_dot(i: number): $bog_builderui_div;
-        legend_click(i: number): null;
-        rel_entries(): Array<{
-            type: string;
-            count: number;
-        }>;
-        rel_legend_rows(): $bog_builderui_div[];
-        rel_legend_label(i: number): string;
-        rel_legend_count(i: number): string;
-        active_relation(): string;
-        rel_legend_active(i: number): boolean;
-        rel_legend_click(i: number): null;
-        communities(): Array<{
-            id: string;
-            title: string;
-            size: number;
-        }>;
-        comm_color_map(): Record<string, string>;
-        comms_selected(next?: readonly string[]): readonly string[];
-        comms_checked(): readonly string[];
-        comm_rows(): $bog_builderui_div[];
-        comm_label(i: number): string;
-        comm_visible_counts(): Record<string, number>;
-        comm_count(i: number): string;
-        comm_active(i: number): boolean;
-        comm_mark(i: number): "" | "✓";
-        Comm_dot(i: number): $bog_builderui_div;
-        comm_click(i: number): null;
-        has_comms_selection(): boolean;
-        comms_clear(): null;
-        comms_toggle(): null;
-        comms_closed(): boolean;
-        outside_click(event?: MouseEvent): null;
-        comms_btn_label(): string;
-        legend_caret(): "▾" | "▸";
-        rels_caret(): "▾" | "▸";
-        aside_caret(): "⟨" | "⟩";
-        legend_toggle(): null;
-        rels_toggle(): null;
-        aside_toggle(): null;
-        graph_data(): {
-            nodes: readonly GraphNode[];
-            edges: readonly GraphEdge[];
-        };
-        graph_meta(): GraphMeta | null;
-        is_limited(): boolean;
-        limit_text(): string;
-        can_show_more(): boolean;
-        limit_more(): null;
-        graph_nodes(): readonly GraphNode[];
-        graph_edges(): readonly GraphEdge[];
-        graph_view(): $.$$.$raggu_web_front_explorer_forcegraph;
-        selected(): $raggu_web_front_explorer_forcegraph_node | null;
-        selected_edge(): $raggu_web_front_explorer_forcegraph_edge | null;
-        node_label(id: string): string;
-        aside_title(): string;
-        entity_name(): string;
-        entity_type(): string;
-        edge_remote_desc(): string | null;
-        node_remote_desc(): string | null;
-        entity_desc(): string;
-        relations_title(): string;
-        rels(): Array<{
-            relation: string;
-            target_label: string;
-        }>;
-        rel_rows(): $bog_builderui_div[];
-        rel_type(i: number): string;
-        rel_target(i: number): string;
-        Entity_dot(): $bog_builderui_div;
-    }
-    export {};
-}
-
-/** @see $bog_builderui_tokens */
-declare namespace $ {
-}
-
-declare namespace $ {
-
-	type $raggu_web_front_explorer_forcegraph__nodes_raggu_web_front_explorer_forcegraph_demo_1 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['graph_nodes'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['nodes'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__edges_raggu_web_front_explorer_forcegraph_demo_2 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['graph_edges'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['edges'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__gravity_raggu_web_front_explorer_forcegraph_demo_3 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['gravity'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['gravity'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__force_scale_raggu_web_front_explorer_forcegraph_demo_4 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['force_scale'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['force_scale'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__damping_raggu_web_front_explorer_forcegraph_demo_5 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['damping'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['damping'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__min_move_raggu_web_front_explorer_forcegraph_demo_6 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['min_move'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['min_move'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__max_speed_raggu_web_front_explorer_forcegraph_demo_7 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['max_speed'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['max_speed'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__node_size_base_raggu_web_front_explorer_forcegraph_demo_8 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['node_size_base'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_size_base'] >
-	>
-	type $raggu_web_front_explorer_forcegraph__node_size_growth_raggu_web_front_explorer_forcegraph_demo_9 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['node_size_growth'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph['node_size_growth'] >
-	>
-	type $mol_view__sub_raggu_web_front_explorer_forcegraph_demo_10 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_view__sub_raggu_web_front_explorer_forcegraph_demo_11 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_12 = $mol_type_enforce<
+	type $bog_demo_nozoom_set__title_bog_demo_nozoom_3 = $mol_type_enforce<
 		string
 		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
+		ReturnType< $bog_demo_nozoom_set['title'] >
 	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_13 = $mol_type_enforce<
+	type $bog_demo_nozoom_set__size_bog_demo_nozoom_4 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom['size'] >
+		,
+		ReturnType< $bog_demo_nozoom_set['size'] >
+	>
+	type $bog_demo_nozoom_set__title_bog_demo_nozoom_5 = $mol_type_enforce<
 		string
 		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
+		ReturnType< $bog_demo_nozoom_set['title'] >
 	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_14 = $mol_type_enforce<
-		number
+	type $bog_demo_nozoom_set__fixed_bog_demo_nozoom_6 = $mol_type_enforce<
+		boolean
 		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
+		ReturnType< $bog_demo_nozoom_set['fixed'] >
 	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_15 = $mol_type_enforce<
-		number
+	type $bog_demo_nozoom_set__size_bog_demo_nozoom_7 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom['size'] >
 		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
+		ReturnType< $bog_demo_nozoom_set['size'] >
 	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_16 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_17 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['graph_n'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_18 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_19 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_20 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_21 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_22 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_23 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['gravity'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_24 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_25 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_26 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_27 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_28 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_29 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['force_scale'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_30 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_31 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_32 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_33 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_34 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_35 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['damping'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_36 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_37 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_38 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_39 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_40 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_41 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['min_move'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_42 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_43 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_44 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_45 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_46 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_47 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['max_speed'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_48 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_49 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_50 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_51 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_52 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_53 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['node_size_base'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__label_raggu_web_front_explorer_forcegraph_demo_54 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__info_raggu_web_front_explorer_forcegraph_demo_55 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['info'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__step_raggu_web_front_explorer_forcegraph_demo_56 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_min_raggu_web_front_explorer_forcegraph_demo_57 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_max_raggu_web_front_explorer_forcegraph_demo_58 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
-	>
-	type $raggu_web_front_explorer_forcegraph_demo_row__value_raggu_web_front_explorer_forcegraph_demo_59 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['node_size_growth'] >
-		,
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
-	>
-	type $mol_button_minor__sub_raggu_web_front_explorer_forcegraph_demo_60 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__click_raggu_web_front_explorer_forcegraph_demo_61 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo['reset'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_view__sub_raggu_web_front_explorer_forcegraph_demo_62 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	export class $raggu_web_front_explorer_forcegraph_demo extends $mol_example_small {
-		Theme( ): $mol_theme_auto
-		graph_nodes( ): readonly(any)[]
-		graph_edges( ): readonly(any)[]
-		Graph( ): $raggu_web_front_explorer_forcegraph
-		Canvas( ): $mol_view
-		Panel_title( ): $mol_view
-		Row_n( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_gravity( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_force( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_damping( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_min_move( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_max_speed( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_size_base( ): $raggu_web_front_explorer_forcegraph_demo_row
-		Row_size_growth( ): $raggu_web_front_explorer_forcegraph_demo_row
-		reset( next?: any ): any
-		Reset( ): $mol_button_minor
-		Panel( ): $mol_view
+	export class $bog_demo_nozoom extends $mol_example_large {
+		size( next?: string ): string
+		Size( ): $mol_switch
+		Plain( ): $bog_demo_nozoom_set
+		Fixed( ): $bog_demo_nozoom_set
 		title( ): string
-		plugins( ): readonly(any)[]
-		graph_n( next?: number ): number
-		gravity( next?: number ): number
-		force_scale( next?: number ): number
-		damping( next?: number ): number
-		min_move( next?: number ): number
-		max_speed( next?: number ): number
-		node_size_base( next?: number ): number
-		node_size_growth( next?: number ): number
 		sub( ): readonly(any)[]
 		tags( ): readonly(any)[]
 		aspects( ): readonly(any)[]
 	}
 	
-	type $mol_view__sub_raggu_web_front_explorer_forcegraph_demo_row_1 = $mol_type_enforce<
+	type $mol_view__sub_bog_demo_nozoom_set_1 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_number__value_raggu_web_front_explorer_forcegraph_demo_row_2 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value'] >
+	type $mol_string__hint_bog_demo_nozoom_set_2 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_string__value_bog_demo_nozoom_set_3 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['string'] >
+		,
+		ReturnType< $mol_string['value'] >
+	>
+	type $mol_form_field__name_bog_demo_nozoom_set_4 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_form_field['name'] >
+	>
+	type $mol_form_field__Content_bog_demo_nozoom_set_5 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['String'] >
+		,
+		ReturnType< $mol_form_field['Content'] >
+	>
+	type $mol_number__value_bog_demo_nozoom_set_6 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['number'] >
 		,
 		ReturnType< $mol_number['value'] >
 	>
-	type $mol_number__hint_raggu_web_front_explorer_forcegraph_demo_row_3 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['label'] >
+	type $mol_form_field__name_bog_demo_nozoom_set_7 = $mol_type_enforce<
+		string
 		,
-		ReturnType< $mol_number['hint'] >
+		ReturnType< $mol_form_field['name'] >
 	>
-	type $mol_number__precision_raggu_web_front_explorer_forcegraph_demo_row_4 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['step'] >
+	type $mol_form_field__Content_bog_demo_nozoom_set_8 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['Number'] >
 		,
-		ReturnType< $mol_number['precision'] >
+		ReturnType< $mol_form_field['Content'] >
 	>
-	type $mol_number__value_min_raggu_web_front_explorer_forcegraph_demo_row_5 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_min'] >
+	type $mol_search__query_bog_demo_nozoom_set_9 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['search'] >
 		,
-		ReturnType< $mol_number['value_min'] >
+		ReturnType< $mol_search['query'] >
 	>
-	type $mol_number__value_max_raggu_web_front_explorer_forcegraph_demo_row_6 = $mol_type_enforce<
-		ReturnType< $raggu_web_front_explorer_forcegraph_demo_row['value_max'] >
+	type $mol_form_field__name_bog_demo_nozoom_set_10 = $mol_type_enforce<
+		string
 		,
-		ReturnType< $mol_number['value_max'] >
+		ReturnType< $mol_form_field['name'] >
 	>
-	type $mol_view__sub_raggu_web_front_explorer_forcegraph_demo_row_7 = $mol_type_enforce<
-		readonly(any)[]
+	type $mol_form_field__Content_bog_demo_nozoom_set_11 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['Search'] >
 		,
-		ReturnType< $mol_view['sub'] >
+		ReturnType< $mol_form_field['Content'] >
 	>
-	type $mol_view__sub_raggu_web_front_explorer_forcegraph_demo_row_8 = $mol_type_enforce<
-		readonly(any)[]
+	type $mol_textarea__hint_bog_demo_nozoom_set_12 = $mol_type_enforce<
+		string
 		,
-		ReturnType< $mol_view['sub'] >
+		ReturnType< $mol_textarea['hint'] >
 	>
-	export class $raggu_web_front_explorer_forcegraph_demo_row extends $mol_view {
-		Label( ): $mol_view
-		Slider( ): $mol_number
-		Row_top( ): $mol_view
-		Info( ): $mol_view
-		label( ): string
-		info( ): string
-		step( ): number
-		value_min( ): number
-		value_max( ): number
-		value( next?: number ): number
-		sub( ): readonly(any)[]
+	type $mol_textarea__value_bog_demo_nozoom_set_13 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['text'] >
+		,
+		ReturnType< $mol_textarea['value'] >
+	>
+	type $mol_form_field__name_bog_demo_nozoom_set_14 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_form_field['name'] >
+	>
+	type $mol_form_field__Content_bog_demo_nozoom_set_15 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['Textarea'] >
+		,
+		ReturnType< $mol_form_field['Content'] >
+	>
+	type $mol_button_minor__title_bog_demo_nozoom_set_16 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['tap_title'] >
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__click_bog_demo_nozoom_set_17 = $mol_type_enforce<
+		ReturnType< $bog_demo_nozoom_set['tap'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	export class $bog_demo_nozoom_set extends $mol_list {
+		font_size( ): string
+		Title( ): $mol_view
+		string( next?: string ): string
+		String( ): $mol_string
+		String_field( ): $mol_form_field
+		number( next?: number ): number
+		Number( ): $mol_number
+		Number_field( ): $mol_form_field
+		search( next?: string ): string
+		Search( ): $mol_search
+		Search_field( ): $mol_form_field
+		text( next?: string ): string
+		Textarea( ): $mol_textarea
+		Textarea_field( ): $mol_form_field
+		tap_title( ): string
+		tap( next?: any ): any
+		Tap( ): $mol_button_minor
+		title( ): string
+		size( ): string
+		fixed( ): boolean
+		attr( ): ({ 
+			'bog_demo_nozoom_fixed': ReturnType< $bog_demo_nozoom_set['fixed'] >,
+		}) 
+		style( ): ({ 
+			'fontSize': ReturnType< $bog_demo_nozoom_set['font_size'] >,
+		}) 
+		rows( ): readonly(any)[]
 	}
 	
 }
 
-//# sourceMappingURL=demo.view.tree.d.ts.map
+//# sourceMappingURL=nozoom.view.tree.d.ts.map
 declare namespace $.$$ {
-    class $raggu_web_front_explorer_forcegraph_demo extends $.$raggu_web_front_explorer_forcegraph_demo {
-        mock(): {
-            nodes: $raggu_web_front_explorer_forcegraph_node[];
-            edges: $raggu_web_front_explorer_forcegraph_edge[];
-        };
-        graph_nodes(): readonly $raggu_web_front_explorer_forcegraph_node[];
-        graph_edges(): readonly $raggu_web_front_explorer_forcegraph_edge[];
-        reset(): null;
+    class $bog_demo_nozoom_set extends $.$bog_demo_nozoom_set {
+        font_size(): string;
+        taps(next?: number): number;
+        tap(): void;
+        tap_title(): string;
     }
 }
 

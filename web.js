@@ -2417,14 +2417,14 @@ var $;
     class $mol_view_selection extends $mol_object {
         static focused(next, notify) {
             const parents = [];
-            let element = next?.[0] ?? $mol_dom_context.document.activeElement;
+            let element = next?.[0] ?? $mol_dom.document.activeElement;
             while (element?.shadowRoot) {
                 element = element.shadowRoot.activeElement;
             }
             while (element) {
                 parents.push(element);
                 const parent = element.parentNode;
-                if (parent instanceof ShadowRoot)
+                if (parent instanceof $mol_dom.ShadowRoot)
                     element = parent.host;
                 else
                     element = parent;
@@ -2436,7 +2436,7 @@ var $;
                 if (element)
                     element.focus();
                 else
-                    $mol_dom_context.blur();
+                    $mol_dom.blur();
             });
             return parents;
         }
@@ -2773,27 +2773,6 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    /**
-     * Disable reaping of current subscriber
-     */
-    function $mol_wire_solid() {
-        let current = $mol_wire_auto();
-        if (current.temp)
-            current = current.host;
-        if (current.reap !== nothing) {
-            current?.sub_on(sub, sub.data.length);
-        }
-        current.reap = nothing;
-    }
-    $.$mol_wire_solid = $mol_wire_solid;
-    const nothing = () => { };
-    const sub = new $mol_wire_pub_sub;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
     function $mol_dom_render_attributes(el, attrs) {
         for (let name in attrs) {
             let val = attrs[name];
@@ -2934,7 +2913,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("mol/view/view/view.css", "@view-transition {\n\tnavigation: auto;\n}\n\n[mol_view] {\n\ttransition-property: height, width, min-height, min-width, max-width, max-height, transform, scale, translate, rotate;\n\ttransition-duration: .2s;\n\ttransition-timing-function: ease-out;\n\t-webkit-appearance: none;\n\tbox-sizing: border-box;\n\tdisplay: flex;\n\tflex-shrink: 0;\n\tcontain: style;\n\tscrollbar-color: var(--mol_theme_line) transparent;\n\tscrollbar-width: thin;\n\t/* text-wrap-style: pretty; dont work in textarea */\n\tunicode-bidi: plaintext\n}\n\n[mol_view]::selection {\n\tbackground: var(--mol_theme_line);\n}\t\n\n[mol_view]::-webkit-scrollbar {\n\twidth: .25rem;\n\theight: .25rem;\n}\n\n[mol_view]::-webkit-scrollbar-corner {\n\tbackground-color: var(--mol_theme_line);\n}\n\n[mol_view]::-webkit-scrollbar-track {\n\tbackground-color: transparent;\n}\n\n[mol_view]::-webkit-scrollbar-thumb {\n\tbackground-color: var(--mol_theme_line);\n\tborder-radius: var(--mol_gap_round);\n}\n\n[mol_view] > * {\n\tword-break: inherit;\n}\n\n[mol_view_root] {\n\tmargin: 0;\n\tpadding: 0;\n\twidth: 100%;\n\theight: 100%;\n\tbox-sizing: border-box;\n\tfont-family: system-ui, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n\tfont-size: 1rem;\n\tline-height: 1.5rem;\n\t/* background: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text); */\n\tcontain: unset; /** Fixes bg ignoring when applied to body on Chrome */\n\ttab-size: 4;\n\t/*overscroll-behavior: contain; /** Disable navigation gestures **/\n}\n\n@media print {\n\t[mol_view_root] {\n\t\theight: auto;\n\t}\n}\n[mol_view][mol_view_error]:not([mol_view_error=\"Promise\"], [mol_view_error=\"$mol_promise_blocker\"]) {\n\tbackground-image: repeating-linear-gradient(\n\t\t-45deg,\n\t\t#f92323,\n\t\t#f92323 .5rem,\n\t\t#ff3d3d .5rem,\n\t\t#ff3d3d 1.5rem\n\t);\n\tcolor: black;\n\talign-items: center;\n\tjustify-content: center;\n}\n\n@keyframes mol_view_wait {\n\tfrom {\n\t\topacity: .25;\n\t}\n\t20% {\n\t\topacity: .75;\n\t}\n\tto {\n\t\topacity: .25;\n\t}\n}\n\n:where([mol_view][mol_view_error=\"$mol_promise_blocker\"]),\n:where([mol_view][mol_view_error=\"Promise\"]) {\n\tbackground: var(--mol_theme_hover);\n}\n\n[mol_view][mol_view_error=\"Promise\"] {\n\tanimation: mol_view_wait 1s steps(20,end) infinite;\n}\n");
+    $mol_style_attach("mol/view/view/view.css", "@view-transition {\n\tnavigation: auto;\n}\n\n[mol_view] {\n\ttransition-property: height, width, min-height, min-width, max-width, max-height, transform, scale, translate, rotate;\n\ttransition-duration: .2s;\n\ttransition-timing-function: ease-out;\n\t-webkit-appearance: none;\n\tbox-sizing: border-box;\n\tdisplay: flex;\n\tflex-shrink: 0;\n\tcontain: style;\n\tscrollbar-color: var(--mol_theme_line) transparent;\n\tscrollbar-width: thin;\n\t/* text-wrap-style: pretty; dont work in textarea */\n\tunicode-bidi: plaintext;\n}\n\n[mol_view]::selection {\n\tbackground: var(--mol_theme_line);\n}\t\n\n[mol_view]::-webkit-scrollbar {\n\twidth: .25rem;\n\theight: .25rem;\n}\n\n[mol_view]::-webkit-scrollbar-corner {\n\tbackground-color: var(--mol_theme_line);\n}\n\n[mol_view]::-webkit-scrollbar-track {\n\tbackground-color: transparent;\n}\n\n[mol_view]::-webkit-scrollbar-thumb {\n\tbackground-color: var(--mol_theme_line);\n\tborder-radius: var(--mol_gap_round);\n}\n\n[mol_view] > * {\n\tword-break: inherit;\n\tunicode-bidi: inherit;\n}\n\n[mol_view_root] {\n\tmargin: 0;\n\tpadding: 0;\n\twidth: 100%;\n\theight: 100%;\n\tbox-sizing: border-box;\n\tfont-family: system-ui, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n\tfont-size: 1rem;\n\tline-height: 1.5rem;\n\t/* background: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text); */\n\tcontain: unset; /** Fixes bg ignoring when applied to body on Chrome */\n\ttab-size: 4;\n\t/*overscroll-behavior: contain; /** Disable navigation gestures **/\n}\n\n@media print {\n\t[mol_view_root] {\n\t\theight: auto;\n\t}\n}\n[mol_view][mol_view_error]:not([mol_view_error=\"Promise\"], [mol_view_error=\"$mol_promise_blocker\"]) {\n\tbackground-image: repeating-linear-gradient(\n\t\t-45deg,\n\t\t#f92323,\n\t\t#f92323 .5rem,\n\t\t#ff3d3d .5rem,\n\t\t#ff3d3d 1.5rem\n\t);\n\tcolor: black;\n\talign-items: center;\n\tjustify-content: center;\n}\n\n@keyframes mol_view_wait {\n\tfrom {\n\t\topacity: .25;\n\t}\n\t20% {\n\t\topacity: .75;\n\t}\n\tto {\n\t\topacity: .25;\n\t}\n}\n\n:where([mol_view][mol_view_error=\"$mol_promise_blocker\"]),\n:where([mol_view][mol_view_error=\"Promise\"]) {\n\tbackground: var(--mol_theme_hover);\n}\n\n[mol_view][mol_view_error=\"Promise\"] {\n\tanimation: mol_view_wait 1s steps(20,end) infinite;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -3098,7 +3077,7 @@ var $;
             return node;
         }
         dom_node(next) {
-            $mol_wire_solid();
+            // $mol_wire_solid()
             const node = this.dom_node_external(next);
             $mol_dom_render_attributes(node, this.attr_static());
             const events = this.event_async();
@@ -3603,7 +3582,7 @@ var $;
                         }
                     }
                 }
-                else if (key === '@media' || key === '@container') {
+                else if (key === '@media' || key === '@container' || key === '@supports') {
                     const media = config[key];
                     for (let query of Object.keys(media).reverse()) {
                         rules.push('}\n');
@@ -3726,7 +3705,7 @@ var $;
             boxSizing: 'border-box',
             willChange: 'scroll-position',
             scroll: {
-                padding: [rem(.75), 0],
+                padding: ['2.5rem', 0],
             },
             maxHeight: per(100),
             maxWidth: per(100),
@@ -3933,6 +3912,25 @@ var $;
 
 ;
 "use strict";
+var $;
+(function ($) {
+    class $mol_media extends $mol_object2 {
+        static match(query, next) {
+            if (next !== undefined)
+                return next;
+            const res = this.$.$mol_dom_context.matchMedia?.(query) ?? {};
+            res.onchange = () => this.match(query, res.matches);
+            return res.matches;
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $mol_media, "match", null);
+    $.$mol_media = $mol_media;
+})($ || ($ = {}));
+
+;
+"use strict";
 
 ;
 "use strict";
@@ -4088,25 +4086,6 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    class $mol_media extends $mol_object2 {
-        static match(query, next) {
-            if (next !== undefined)
-                return next;
-            const res = this.$.$mol_dom_context.matchMedia?.(query) ?? {};
-            res.onchange = () => this.match(query, res.matches);
-            return res.matches;
-        }
-    }
-    __decorate([
-        $mol_mem_key
-    ], $mol_media, "match", null);
-    $.$mol_media = $mol_media;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
     class $mol_storage extends $mol_object2 {
         /** Is storage a long term. */
         static persisted(next) {
@@ -4143,6 +4122,27 @@ var $;
         }
     }
     $.$mol_storage = $mol_storage;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Disable reaping of current subscriber
+     */
+    function $mol_wire_solid() {
+        let current = $mol_wire_auto();
+        if (current.temp)
+            current = current.host;
+        if (current.reap !== nothing) {
+            current?.sub_on(sub, sub.data.length);
+        }
+        current.reap = nothing;
+    }
+    $.$mol_wire_solid = $mol_wire_solid;
+    const nothing = () => { };
+    const sub = new $mol_wire_pub_sub;
 })($ || ($ = {}));
 
 ;
@@ -4239,34 +4239,6 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    /** State of time moment */
-    class $mol_state_time extends $mol_object {
-        static task(precision, reset) {
-            if (precision) {
-                return new $mol_after_timeout(precision, () => this.task(precision, null));
-            }
-            else {
-                return new $mol_after_frame(() => this.task(precision, null));
-            }
-        }
-        static now(precision) {
-            this.task(precision);
-            return Date.now();
-        }
-    }
-    __decorate([
-        $mol_mem_key
-    ], $mol_state_time, "task", null);
-    __decorate([
-        $mol_mem_key
-    ], $mol_state_time, "now", null);
-    $.$mol_state_time = $mol_state_time;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
     class $mol_storage_web extends $mol_storage {
         static native() {
             return this.$.$mol_dom_context.navigator.storage ?? {
@@ -4294,9 +4266,11 @@ var $;
             }
             return next ?? $mol_wire_sync(native).persisted();
         }
-        static estimate() {
-            $mol_state_time.now(1000);
-            return $mol_wire_sync(this.native() ?? {}).estimate();
+        static estimate(next) {
+            $mol_mem_persist();
+            const res = $mol_wire_sync(this.native() ?? {}).estimate();
+            new this.$.$mol_after_timeout(1000, $mol_wire_async(() => this.estimate(null)));
+            return res;
         }
         static total() {
             return this.estimate().quota ?? 0;
@@ -4409,13 +4383,14 @@ var $;
             return false;
         return null;
     }
+    // Get once because chrome switches to light on print
+    const base = $.$mol_media.match('(prefers-color-scheme: light)');
     /**
      * Switcher between light/dark themes (usually for `mol_theme_auto` plugin).
      * @see https://mol.hyoo.ru/#!section=demos/demo=mol_lights_demo
      */
     function $mol_lights(next) {
         const arg = parse(this.$mol_state_arg.value('mol_lights'));
-        const base = this.$mol_media.match('(prefers-color-scheme: light)');
         if (next === undefined) {
             return arg ?? this.$mol_state_local.value('$mol_lights') ?? base;
         }
@@ -4749,45 +4724,49 @@ var $;
         }
         stat(next, virt) {
             const path = this.path();
-            const parent = this.parent();
-            // Отслеживать проверку наличия родительской папки не стоит до корня диска
-            // Лучше ограничить mam-ом
-            if (!this.root()) {
-                /*
-                Если parent папка удалилась, надо ресетнуть все объекты в ней на любой глубине.
-                Например, rm -rf с последующим git pull: parent папка может удалиться, потом создасться,
-                а текущая папка успеет только удалиться до момента выполнения stat.
-                Поэтому parent.exists() не запустит перевычисления, нужна именно parent.version()
-
-                Однако, parent.version() меняется не только при удалении, будет ложное срабатывание
-                С этим придется мириться, красивого решения пока нет.
-                */
-                parent.version();
-            }
-            parent.watcher();
+            // Отслеживать проверку наличия родительской папки не стоит до корня диска, только до root
+            // a/b
+            // rm -rf a; mkdir a # watcher пересоздался, у детей сбросился stat
+            // новый вотчер - всегда сброс stat у всех дочерних
+            // вотчер меняется, только когда parent пересоздается или восстанавливается после ошибки
+            if (!this.root())
+                this.parent().watcher();
             if (virt)
                 return next ?? null;
-            return next ?? this.info(path);
+            if (next)
+                return next;
+            return this.info(path);
         }
-        static changed = new Set;
+        static changed = new Map;
         static frame = null;
+        static watching = true;
+        // type: 'unknown' - надо отресетить path и все его дочерние, т.к. вотчер точно не смог определить
+        // path - полный путь к измененной папке, всегда с unix слешами, на конце слеша нет
         static changed_add(type, path) {
-            if (/([\/\\]\.|___$)/.test(path))
-                return;
-            const file = this.relative(path.at(-1) === '/' ? path.slice(0, -1) : path);
-            // console.log(type, path)
+            const file = this.relative(path);
             // add (change): добавился файл - у parent надо обновить список sub, если он был заюзан
             // change, unlink (rename): обновился или удалился файл - ресетим
             // addDir (change), добавилась папка, у parent обновляем список директорий в sub
             // дочерние ресетим
             // unlinkDir (rename), удалилась папка, ресетим ее
             // stat у всех дочерних обновится сам, т.к. связан с parent.version()
-            this.changed.add(file);
+            let next_type = this.changed.get(file) ?? type;
+            // приоритет: change < rename < unknown
+            // нельзя затереть тип с высшим приоритетом, если уже был записан в changed
+            if (next_type === 'change' && type !== 'change')
+                next_type = type;
+            if (next_type === 'rename' && type === 'unknown')
+                next_type = type;
+            this.changed.set(file, next_type);
             if (!this.watching)
                 return;
-            // throttle, пока события поступают не сбрасываем.
-            // аналог awaitWriteFinish из chokidar
-            // интервалы между change-сообщениями модифицируемого файла должны быть меньше watch_debounce
+            // Если каждый watch_debounce приходит хотя бы одно сообщение от вотчера,
+            // то flush никогда не выполнится, игнорим этот случай
+            //
+            // Однако, если тут сделать throttle и просто каждый 500 мс флашить - будут лишние рефреши,
+            // например, когда большой проект пулится внешней (внутренние вызовы юзают unwatched и в них нет такой проблемы)
+            // командой из гита и не консистентен
+            // Бандл будет пытаться пересобираться, в браузере будут рефреши и ошибки от сборки
             this.frame?.destructor();
             this.frame = new this.$.$mol_after_timeout(this.watch_debounce(), () => {
                 if (!this.watching)
@@ -4804,26 +4783,37 @@ var $;
         static flush() {
             // Пока flush работает, вотчер сюда не заходит, но может добавлять новые изменения
             // на каждом перезапуске они применятся
-            // Пока run выполняется, изменения накапливаются, в конце run вызывается flush
-            // Пока применяются изменения, run должен ожидать конца flush
-            for (const file of this.changed) {
+            // Пока unwatched выполняется, изменения накапливаются, в конце unwatched вызывается flush
+            // Пока применяются изменения, unwatched должен ожидать конца flush
+            const parents = new Set();
+            for (const [file, type] of this.changed) {
+                // если type === unknown, то file - это parent, в котором непонятно что поменялось
+                // одного reset недостаточно, надо сбросить stat у всех чилдов,
+                // для этого достаточно сбросить parent.watcher(null) от которого зависят childs stat, child version апнется 100%
+                if (type === 'unknown') {
+                    file.watcher(null);
+                    continue;
+                }
+                file.reset();
+                if (type === 'change')
+                    continue;
+                // type: rename, unknown - создание, удаление, переименование
                 const parent = file.parent();
-                try {
-                    if ($mol_wire_probe(() => parent.sub()))
-                        parent.sub(null);
-                    file.reset();
-                }
-                catch (error) {
-                    if ($mol_fail_catch(error))
-                        $mol_fail_log(error);
-                }
+                // если sub не юзается никем, то probe вернет undefined
+                if (!$mol_wire_probe(() => parent.sub()))
+                    continue;
+                // надо parent-у сбросить version (sub сбросится автоматом), watcher останется прежним
+                // parent-ы могут повторяться, поэтому пишем в set и ресетим отдельным циклом,
+                // также потому, что надо сперва ресетить чилдов, что б sub получил актуальные exists
+                parents.add(parent);
             }
+            // если файл добавили, а parent.sub где-то вытянули ранее, то parent никак не узнает про этот kid
+            // сброс версии сбросит и parent.sub
+            for (const parent of parents)
+                parent.reset();
             this.changed.clear();
             this.watching = true;
-            // this.watch_wd?.destructor()
-            // this.watch_wd = null
         }
-        static watching = true;
         static lock = new $mol_lock;
         static watch_off(path) {
             this.watching = false;
@@ -4841,7 +4831,7 @@ var $;
             на следующем перезапуске вызывается git pull, т.к.
             с точки зрения реактивной системы hyoo/board еще не существует.
             */
-            this.changed.add(this.absolute(path));
+            this.changed.set(this.absolute(path), 'rename');
         }
         // protected static watch_wd = null as null | $mol_after_timeout
         static unwatched(side_effect, affected_dir) {
@@ -4862,14 +4852,61 @@ var $;
                 $mol_fail_hidden(e);
             }
         }
-        reset() {
-            this.stat(null);
+        created() {
+            const stat = this.stat();
+            if (!stat)
+                return null;
+            // в linux ctime - change time, типа mtime, только без возможности повлиять со стороны юзера
+            // в других фс, где нет btime, юзаем ctime, скорее всего это время создания
+            // допускаем, что теряется точность btime
+            return new Date(Number(stat.created));
         }
-        modified() { return this.stat()?.mtime ?? null; }
-        version() {
-            const next = this.stat()?.mtime.getTime().toString(36).toUpperCase() ?? '';
-            // console.log('version', next, this.path())
-            return next;
+        modified() {
+            const stat = this.stat();
+            if (!stat)
+                return null;
+            // допускаем, что теряется точность mtime
+            return new Date(Number(stat.modified));
+        }
+        // version нужен, что б перечитывать buffer у файла, если данные поменялись
+        // перечитывать папку, если добавились/удалились файлы в ней (возможен промах, если файл только изменился)
+        // reset = null - явно апаем версию, это скорее всего сброс от вотчера в результате rename или change
+        version(reset) {
+            const prev = $mol_wire_probe(() => this.version());
+            const stat = this.stat(reset);
+            const next = stat?.modified ? this.version_make(stat.modified) : '';
+            // mkdir -p a/b, watcher на a
+            // t1 = b.mtime
+            // mkdir a/b; rm -r a/b
+            // t2 = b.mtime
+            // может ли t1 === t2?
+            // может, не доверяем mtime (modified), смена содержимого каталога или файла != смена mtime
+            // разрешение у mtime: exfat - 10ms, fat32 - 2s, hfs+, ext3 - 1s
+            if (!prev)
+                return next;
+            if (prev < next)
+                return next;
+            // если mtime не поменялся и мы не ресетим - возвращаем mtime version
+            if (reset === undefined && prev == next)
+                return next;
+            // не допускаем понижения версии
+            // если ранее версию меняли через reset: null, то она может быть > mtime,
+            // сломаются вычисления, зависящие от version, типа sub
+            // т.к. версия может смениться на прежнюю old -> new -> old
+            return this.version_make();
+        }
+        version_make(time = Date.now()) {
+            return time.toString(36).toUpperCase();
+        }
+        reset() {
+            try {
+                this.version(null);
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                $mol_fail_log(error);
+            }
         }
         info(path) { return null; }
         ensure() { }
@@ -4919,14 +4956,12 @@ var $;
             this.write(next);
             return next;
         }
-        stat_make(size) {
-            const now = new Date();
+        stat_make(size, now = new Date().getTime()) {
             return {
                 type: 'file',
                 size,
-                atime: now,
-                mtime: now,
-                ctime: now,
+                modified: now,
+                created: now,
             };
         }
         clone(to) {
@@ -4947,17 +4982,8 @@ var $;
             }
             return null;
         }
-        // static watch_root = ''
-        // static watcher_warned = false
-        watcher() {
-            // const constructor = this.constructor as typeof $mol_file_base
-            // if (! constructor.watcher_warned) {
-            // 	console.warn(`${constructor}.watcher() not implemented`)
-            // 	constructor.watcher_warned = true
-            // }
-            return {
-                destructor() { }
-            };
+        watcher(reset) {
+            return null;
         }
         exists(next) {
             const exists = Boolean(this.stat());
@@ -5009,13 +5035,27 @@ var $;
                 return next;
             }
         }
-        sub(reset) {
+        sub() {
             if (!this.exists())
                 return [];
             if (this.type() !== 'dir')
                 return [];
+            // смена version у папки - всегда перечитываем содержимое
+            // version меняется при rename событии от parent или rename от дочернего
+            // подготовка: mkdir a
+            // вытянули a.sub()
+            // mkdir a/b
+            // a.watcher: rename b -> b.reset -> b.parent.reset
             this.version();
-            // Если дочерний file удалился, список надо обновить
+            // удерживаем свой watch, что б перевычислялся sub при добавлении файла
+            // было: mkdir -p a/b
+            // вытянули a.sub()[0].sub()
+            // создали: touch a/b/с
+            // b.watcher -> rename c -> c.reset -> c.parent.reset -> b.version changed -> sub
+            this.watcher();
+            // exists что б частично работало без watcher,
+            // пытаемся поддерживать работу и без вотчера, т.к. вотчер запаздывает и вообще может не запустится
+            // Если дочерний file удалился (exists станет false), список надо обновить
             return this.kids().filter(file => file.exists());
         }
         resolve(path) {
@@ -5065,6 +5105,9 @@ var $;
     __decorate([
         $mol_mem
     ], $mol_file_base.prototype, "stat", null);
+    __decorate([
+        $mol_mem
+    ], $mol_file_base.prototype, "created", null);
     __decorate([
         $mol_mem
     ], $mol_file_base.prototype, "modified", null);
@@ -5516,13 +5559,37 @@ var $;
                         continue;
                     if (response.nodeName !== 'D:propstat')
                         continue;
-                    const stat = webdav_stat(response);
+                    const stat = this.webdav_stat_make(response);
                     const file = this.resolve(path);
                     file.stat(stat, 'virt');
                     result.push(file);
                 }
             }
             return result;
+        }
+        webdav_stat_make(prop_stat) {
+            const stat = this.stat_make(0);
+            for (const prop of prop_stat.childNodes) {
+                if (prop.nodeName !== 'D:prop')
+                    continue;
+                for (const value of prop.childNodes) {
+                    const name = value.nodeName;
+                    const text = value.textContent ?? '';
+                    if (name === 'D:getcontenttype') {
+                        stat.type = text.endsWith('directory') ? 'dir' : 'file';
+                    }
+                    if (name === 'D:getcontentlength') {
+                        stat.size = Number(value.textContent || '0');
+                        if (Number.isNaN(stat.size))
+                            stat.size = 0;
+                    }
+                    if (name === 'D:getlastmodified')
+                        stat.modified = new Date(text).getTime();
+                    if (name === 'D:creationdate')
+                        stat.created = new Date(text).getTime();
+                }
+            }
+            return stat;
         }
         readable(opts) {
             return this.fetch({
@@ -5539,39 +5606,22 @@ var $;
         $mol_mem_key
     ], $mol_file_webdav.prototype, "readable", null);
     $.$mol_file_webdav = $mol_file_webdav;
-    function webdav_stat(prop_stat) {
-        const now = new Date();
-        const stat = {
-            type: 'file',
-            size: 0,
-            atime: now,
-            mtime: now,
-            ctime: now,
-        };
-        for (const prop of prop_stat.childNodes) {
-            if (prop.nodeName !== 'D:prop')
-                continue;
-            for (const value of prop.childNodes) {
-                const name = value.nodeName;
-                const text = value.textContent ?? '';
-                if (name === 'D:getcontenttype') {
-                    stat.type = text.endsWith('directory') ? 'dir' : 'file';
-                }
-                if (name === 'D:getcontentlength') {
-                    stat.size = Number(value.textContent || '0');
-                    if (Number.isNaN(stat.size))
-                        stat.size = 0;
-                }
-                if (name === 'D:getlastmodified')
-                    stat.mtime = stat.atime = new Date(text);
-                if (name === 'D:creationdate')
-                    stat.ctime = new Date(text);
-            }
-        }
-        return stat;
-    }
 })($ || ($ = {}));
 
+;
+
+var $node = $node || {}
+void function( module ) { var exports = module.exports = this; function require( id ) { return $node[ id.replace( /^.\// , "mol/" ) ] }; 
+;
+module.exports = function (webpackConf) {
+  let babelLoader = Object.assign({}, webpackConf.module.loaders[0]);
+  babelLoader.exclude = [];
+  babelLoader.test = /mokit[\s\S]+\.js$/;
+  webpackConf.module.loaders.push(babelLoader);
+};
+;
+
+$node[ "mol/webpack.config" ] = $node[ "mol/webpack.config.js" ] = module.exports }.call( {} , {} )
 ;
 "use strict";
 var $;
@@ -5592,14 +5642,8 @@ var $;
                 if (Number.isNaN(size))
                     size = 0;
                 const last = headers.get('Last-Modified');
-                const mtime = last ? new Date(last) : new Date();
-                return {
-                    type: 'file',
-                    size,
-                    mtime,
-                    atime: mtime,
-                    ctime: mtime,
-                };
+                const mtime = last ? new Date(last).getTime() : Date.now();
+                return this.stat_make(size, mtime);
             }
             catch (error) {
                 if (error instanceof Error
@@ -5804,14 +5848,11 @@ var $;
                 basis: 'auto',
                 direction: 'column',
             },
-            position: 'relative',
             alignSelf: 'stretch',
             maxWidth: per(100),
             maxHeight: per(100),
             boxSizing: 'border-box',
             color: $mol_theme.text,
-            // backdropFilter: blur( `3px` ), enforces layering
-            // zIndex: 0 ,
             ':focus': {
                 outline: 'none',
             },
@@ -5820,7 +5861,6 @@ var $;
                 flexWrap: 'wrap',
                 justifyContent: 'flex-end',
                 flex: 'none',
-                position: 'relative',
                 margin: 0,
                 minHeight: rem(4),
                 padding: $mol_gap.block,
@@ -5836,7 +5876,6 @@ var $;
                         [0, `0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
                     ],
                 },
-                zIndex: 2,
                 '@media': {
                     'print': {
                         box: {
@@ -5915,7 +5954,6 @@ var $;
                         [0, `0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
                     ],
                 },
-                zIndex: 1,
                 padding: $mol_gap.block,
                 ':empty': {
                     display: 'none',
@@ -6034,20 +6072,24 @@ var $;
                 const anchor_rect = this.Anchor()?.view_rect();
                 if (!anchor_rect)
                     return null;
+                const size = this.$.$mol_window.size();
                 const offset = this.offset();
                 const align = this.align();
-                const left = Math.floor((prev?.left ?? 0)
-                    - (self_rect?.left ?? 0)
-                    + (self_rect?.width ?? 0) * align[0]
-                    + (anchor_rect?.left ?? 0)
-                    + offset[0] * (anchor_rect?.width ?? 0));
-                const top = Math.floor((prev?.top ?? 0)
-                    - (self_rect?.top ?? 0)
-                    + (self_rect?.height ?? 0) * align[1]
-                    + (anchor_rect?.top ?? 0)
-                    + offset[1] * (anchor_rect?.height ?? 0));
+                const width = self_rect?.width ?? 0;
+                const height = self_rect?.height ?? 0;
+                let left = Math.floor(+width * align[0]
+                    + anchor_rect.left
+                    + offset[0] * anchor_rect.width);
+                const base_left = (prev?.left ?? 0) - (self_rect?.left ?? 0);
+                left = Math.max(0, Math.min(left, size.width - width)) + base_left;
+                let top = Math.floor(+height * align[1]
+                    + anchor_rect.top
+                    + offset[1] * anchor_rect.height);
+                const base_top = (prev?.top ?? 0) - (self_rect?.top ?? 0);
+                top = Math.max(0, Math.min(top, size.height - height)) + base_top;
                 return { left, top };
             }
+            locale() { return this.$.$mol_locale; }
             transform() {
                 const pos = this.pos();
                 if (!pos)
@@ -6090,6 +6132,9 @@ var $;
 		bubble_align(){
 			return [0, 0];
 		}
+		anchor_visible(){
+			return false;
+		}
 		bubble_content(){
 			return [];
 		}
@@ -6098,6 +6143,7 @@ var $;
 		}
 		Bubble(){
 			const obj = new this.$.$mol_pop_bubble();
+			(obj.visible) = () => ((this.anchor_visible()));
 			(obj.content) = () => ((this.bubble_content()));
 			(obj.height_max) = () => ((this.height_max()));
 			return obj;
@@ -6149,6 +6195,9 @@ var $;
 		height_max(){
 			return 9999;
 		}
+		visible(){
+			return false;
+		}
 		sub(){
 			return (this.content());
 		}
@@ -6158,6 +6207,7 @@ var $;
 		attr(){
 			return {
 				...(super.attr()), 
+				"mol_pop_bubble_visible": (this.visible()), 
 				"tabindex": 0, 
 				"popover": "manual"
 			};
@@ -6183,6 +6233,13 @@ var $;
             showed(next = false) {
                 this.focused();
                 return next;
+            }
+            anchor_visible() {
+                const rect = this.Anchor().view_rect();
+                if (!rect)
+                    return false;
+                const size = this.$.$mol_window.size();
+                return rect.top > 0 && rect.left > 0 && rect.bottom <= size.height && rect.right <= size.width;
             }
             sub_visible() {
                 return [
@@ -6270,6 +6327,9 @@ var $;
         ], $mol_pop.prototype, "showed", null);
         __decorate([
             $mol_mem
+        ], $mol_pop.prototype, "anchor_visible", null);
+        __decorate([
+            $mol_mem
         ], $mol_pop.prototype, "sub_visible", null);
         __decorate([
             $mol_mem
@@ -6300,7 +6360,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("mol/pop/pop.view.css", "@keyframes mol_pop_show {\n\tfrom {\n\t\topacity: 0;\n\t}\n}\n\n[mol_pop] {\n\tposition: relative;\n\tdisplay: inline-flex;\n}\n\n[mol_pop_bubble] {\n\tborder: none;\n\tpadding: 0;\n\tcolor: var(--mol_theme_text);\n\tbox-shadow: 0 0 1rem hsla(0,0%,0%,.5);\n\tborder-radius: var(--mol_gap_round);\n\tposition: fixed;\n\tz-index: var(--mol_layer_popup);\n\tbackground: var(--mol_theme_back);\n\tmax-width: none;\n\tmax-height: none;\n\t/* overflow: hidden;\n\toverflow-y: scroll;\n\toverflow-y: overlay; */\n\tword-break: normal;\n\twidth: max-content;\n\t/* height: max-content; */\n\tflex-direction: column;\n\tmax-width: 100vw;\n\tmax-height: 80vw;\n\tcontain: paint;\n\ttransition-property: opacity;\n\t/* Safari ios layer fix, https://t.me/mam_mol/170017 */\n\ttransform: translateZ(0);\n\tanimation: mol_pop_show .1s ease-in;\n}\n\n:where( [mol_pop_bubble] > * ) {\n\tbackground: var(--mol_theme_card);\n}\n\n[mol_pop_bubble][mol_scroll] {\n\tbackground: var(--mol_theme_back);\n}\n\n[mol_pop_bubble]:focus {\n\toutline: none;\n}\n");
+    $mol_style_attach("mol/pop/pop.view.css", "@keyframes mol_pop_show {\n\tfrom {\n\t\topacity: 0;\n\t}\n}\n\n[mol_pop] {\n\tposition: relative;\n\tdisplay: inline-flex;\n}\n\n[mol_pop_bubble] {\n\tborder: none;\n\tpadding: 0;\n\tmargin: 0;\n\tcolor: var(--mol_theme_text);\n\tbox-shadow: 0 0 1rem hsla(0,0%,0%,.5);\n\tborder-radius: var(--mol_gap_round);\n\tposition: fixed;\n\tz-index: var(--mol_layer_popup);\n\tbackground: var(--mol_theme_back);\n\t/* overflow: hidden;\n\toverflow-y: scroll;\n\toverflow-y: overlay; */\n\tword-break: normal;\n\twidth: max-content;\n\t/* height: max-content; */\n\tflex-direction: column;\n\tmax-width: 100vw;\n\tmax-height: 80vw;\n\tcontain: paint;\n\ttransition-property: opacity;\n\t/* Safari ios layer fix, https://t.me/mam_mol/170017 */\n\ttransform: translateZ(0);\n\tanimation: mol_pop_show .1s ease-in;\n}\n\n[mol_pop_bubble]:where(:not([mol_pop_bubble_visible])) {\n\tvisibility: hidden;\n}\n\n:where( [mol_pop_bubble] > * ) {\n\tbackground: var(--mol_theme_card);\n}\n\n[mol_pop_bubble][mol_scroll] {\n\tbackground: var(--mol_theme_back);\n}\n\n[mol_pop_bubble]:focus {\n\toutline: none;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -6740,6 +6800,34 @@ var $;
 		}
 	};
 
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** State of time moment */
+    class $mol_state_time extends $mol_object {
+        static task(precision, reset) {
+            if (precision) {
+                return new $mol_after_timeout(precision, () => this.task(precision, null));
+            }
+            else {
+                return new $mol_after_frame(() => this.task(precision, null));
+            }
+        }
+        static now(precision) {
+            this.task(precision);
+            return Date.now();
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $mol_state_time, "task", null);
+    __decorate([
+        $mol_mem_key
+    ], $mol_state_time, "now", null);
+    $.$mol_state_time = $mol_state_time;
+})($ || ($ = {}));
 
 ;
 "use strict";
@@ -8142,8 +8230,40 @@ var $;
 "use strict";
 var $;
 (function ($) {
+    class $mol_dom_transfer extends $mol_object {
+        native;
+        static wrap(native) {
+            return new this(native);
+        }
+        constructor(native) {
+            super();
+            this.native = native;
+        }
+        get(type) {
+            return this.native.getData(type);
+        }
+        files() {
+            return $mol_wire_sync(this.native.files);
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_dom_transfer.prototype, "files", null);
+    __decorate([
+        $mol_action
+    ], $mol_dom_transfer, "wrap", null);
+    $.$mol_dom_transfer = $mol_dom_transfer;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
     class $mol_dom_event extends $mol_object {
         native;
+        static wrap(event) {
+            return new this(event);
+        }
         constructor(native) {
             super();
             this.native = native;
@@ -8153,13 +8273,19 @@ var $;
                 this.native.preventDefault();
             return this.native.defaultPrevented;
         }
-        static wrap(event) {
-            return new this.$.$mol_dom_event(event);
+        transfer() {
+            const transfer = this.native instanceof ClipboardEvent ? this.native.clipboardData
+                : this.native instanceof DragEvent ? this.native.dataTransfer
+                    : null;
+            return transfer && $mol_dom_transfer.wrap(transfer);
         }
     }
     __decorate([
         $mol_action
     ], $mol_dom_event.prototype, "prevented", null);
+    __decorate([
+        $mol_action
+    ], $mol_dom_event.prototype, "transfer", null);
     __decorate([
         $mol_action
     ], $mol_dom_event, "wrap", null);
@@ -8654,7 +8780,11 @@ var $;
         '': { id: $mol_dom_safe_attr },
         // special
         a: { href: $mol_dom_safe_uri },
-        img: { src: $mol_dom_safe_uri },
+        img: {
+            src: $mol_dom_safe_uri,
+            width: $mol_dom_safe_attr,
+            height: $mol_dom_safe_attr,
+        },
         object: { src: $mol_dom_safe_uri },
         // blocks
         div: {},
@@ -8817,7 +8947,7 @@ var $;
     $mol_style_define($mol_link, {
         textDecoration: 'none',
         color: $mol_theme.control,
-        stroke: 'currentcolor',
+        stroke: 'currentColor',
         cursor: 'pointer',
         padding: $mol_gap.text,
         boxSizing: 'border-box',
@@ -11839,7 +11969,7 @@ var $;
                     .map((row, rowId) => {
                     const cells = [];
                     for (const line of row.trim().split(/\r?\n/)) {
-                        const [_, indent, content] = /^( *)! (.*)/.exec(line);
+                        const [_, indent, content] = /^( *)! (.*)/.exec(line) ?? ['', '', ''];
                         const col = Math.ceil(indent.length / 2);
                         cells[col] = (cells[col] ? cells[col] + '\n' : '') + content;
                     }
@@ -13846,10 +13976,17 @@ var $;
          */
         class $mol_form_field extends $.$mol_form_field {
             state() {
-                return this.bid() ? 'bid' : null;
+                return $mol_error_fence(() => this.bid() ? 'bid' : null, e => e, p => null // do not flash all form field if bid is async
+                );
+            }
+            label() {
+                // flash label if bids async
+                // bid handles error - prevent hiding label on first fetch error
+                this.bid();
+                return super.label();
             }
             bid() {
-                return this.bids().filter(Boolean)[0] ?? '';
+                return $mol_error_fence(() => this.bids().filter(Boolean)[0] ?? '', e => ($mol_fail_log(e), this.$.$mol_error_message(e)));
             }
         }
         __decorate([
@@ -18779,99 +18916,56 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    /** @deprecated Use $mol_crypto2_nonce */
-    $.$mol_crypto_salt = $mol_crypto2_nonce;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    /** Symmetric cipher with shortest payload. */
-    class $mol_crypto_sacred extends $mol_buffer {
-        /** Key size in bytes. */
+    /** Symmetric AES-CTR secret. */
+    class $mol_crypto2_secret extends $mol_buffer {
         static size = 16;
         /** Makes new random secret. */
         static make() {
-            return this.from($mol_crypto_salt());
+            return this.from($mol_crypto2_nonce());
         }
-        /** Makes from string of buffer view. */
+        /** Makes from string or buffer view. */
         static from(serial) {
-            if (typeof serial === 'string') {
-                serial = new Uint8Array([
-                    ...$mol_base64_url_decode(serial),
-                ]);
+            if (typeof serial === 'string')
+                serial = $mol_base64_url_decode(serial);
+            if (serial.byteLength !== $mol_crypto2_secret.size) {
+                return $mol_fail(new RangeError('Wrong key size', { cause: { size: serial.byteLength } }));
             }
             if (!(serial instanceof Uint8Array)) {
                 serial = new Uint8Array(serial.buffer, serial.byteOffset, serial.byteLength);
             }
-            ;
-            serial[0] = 0xFF;
-            const sacred = super.from(serial);
-            return sacred;
+            return super.from(serial);
         }
         static async from_native(native) {
-            const buf = await $mol_crypto_native.subtle.exportKey('raw', native).catch($mol_crypto_restack);
-            const sacred = this.from(new Uint8Array(buf));
-            sacred._native = native;
-            return sacred;
-        }
-        constructor(buffer, byteOffset, byteLength) {
-            super(buffer, byteOffset, byteLength);
-            if (this.getUint8(0) !== 0xFF)
-                $mol_fail(new Error('Buffer should starts with 0xFF byte'));
+            const buffer = await $mol_crypto_native.subtle.exportKey('raw', native).catch($mol_crypto_restack);
+            const secret = this.from(new Uint8Array(buffer));
+            secret._native = native;
+            return secret;
         }
         toString() {
             return $mol_base64_url_encode(this.asArray());
         }
         _native;
-        /** Native crypto secret */
+        /** Native crypto secret. */
         async native() {
-            return this._native ?? (this._native = await $mol_crypto_native.subtle.importKey('raw', this, {
-                name: 'AES-CBC',
-                length: 128,
-            }, true, ['encrypt', 'decrypt']).catch($mol_crypto_restack));
+            return this._native ?? (this._native = await $mol_crypto_native.subtle.importKey('raw', // format
+            this, // buffer source
+            'AES-CTR', // algorithm
+            true, // extractable
+            ['encrypt', 'decrypt']).catch($mol_crypto_restack));
         }
-        /** Encrypt any binary message. 16n bytes */
-        async encrypt(open, salt) {
-            return new Uint8Array(await $mol_crypto_native.subtle.encrypt({
-                name: 'AES-CBC',
-                length: 128,
-                tagLength: 32,
-                iv: salt,
-            }, await this.native(), open).catch($mol_crypto_restack));
+        /** Encrypts data without changing its length. */
+        async encrypt(open, nonce) {
+            return new Uint8Array(await $mol_crypto_native.subtle.encrypt({ name: 'AES-CTR', counter: nonce, length: 64 }, await this.native(), open).catch($mol_crypto_restack));
         }
-        /** Decrypt any binary message. */
-        async decrypt(closed, salt) {
-            return new Uint8Array(await $mol_crypto_native.subtle.decrypt({
-                name: 'AES-CBC',
-                length: 128,
-                tagLength: 32,
-                iv: salt,
-            }, await this.native(), closed).catch($mol_crypto_restack));
-        }
-        /** Encrypts 0xFF prefixed buffer. 16 bytes */
-        async close(opened, salt) {
-            if (opened.getUint8(0) !== 0xFF)
-                throw new Error('Closable buffer should starts with 0xFF');
-            const trimed = new Uint8Array(opened.buffer, opened.byteOffset + 1, opened.byteLength - 1);
-            return this.encrypt(trimed, salt);
-        }
-        /** Decrypts 0xFF prefixed buffer. 16 bytes */
-        async open(closed, salt) {
-            const trimed = await this.decrypt(closed, salt);
-            if (trimed.byteLength !== closed.byteLength - 1)
-                throw new Error('Length of opened buffer should be ' + (closed.byteLength - 1));
-            const opened = new Uint8Array(closed.byteLength);
-            opened[0] = 0xFF;
-            opened.set(trimed, 1);
-            return opened;
+        /** Decrypts data without changing its length. */
+        async decrypt(closed, nonce) {
+            return new Uint8Array(await $mol_crypto_native.subtle.decrypt({ name: 'AES-CTR', counter: nonce, length: 64 }, await this.native(), closed).catch($mol_crypto_restack));
         }
     }
     __decorate([
         $mol_memo.method
-    ], $mol_crypto_sacred.prototype, "toString", null);
-    $.$mol_crypto_sacred = $mol_crypto_sacred;
+    ], $mol_crypto2_secret.prototype, "toString", null);
+    $.$mol_crypto2_secret = $mol_crypto2_secret;
 })($ || ($ = {}));
 
 ;
@@ -18910,12 +19004,12 @@ var $;
         socket() {
             return $mol_crypto2_socket.from(this.asArray());
         }
-        /** Makes shared secret for combination of Chiper and Soacket. */
+        /** Makes shared secret for combination of Chiper and Socket. */
         async secret(pub) {
-            return $mol_crypto_sacred.from(new Uint8Array(await $mol_crypto_native.subtle.deriveBits({
+            return $mol_crypto2_secret.from(new Uint8Array(await $mol_crypto_native.subtle.deriveBits({
                 name: "X25519",
                 public: await pub.native(),
-            }, await this.nativePrivate(), $mol_crypto_sacred.size * 8).catch($mol_crypto_restack)));
+            }, await this.nativePrivate(), $mol_crypto2_secret.size * 8).catch($mol_crypto_restack)));
         }
     }
     __decorate([
@@ -20972,6 +21066,13 @@ var $;
         let text = '';
         let pos = 0;
         let page_offset = 0;
+        /** Char by char concatenation builds a rope with ~32 bytes per char, kept until flattened. */
+        const codes = [];
+        const flush = () => {
+            text += String.fromCodePoint(...codes);
+            codes.length = 0;
+            return text;
+        };
         const read_code = () => {
             let code = buffer[pos++];
             if (code >= 0x80)
@@ -20983,7 +21084,7 @@ var $;
             if (code >= 0x80)
                 code = ascii_set[code - 0x80];
             if (code === undefined)
-                $mol_fail(new Error('Wrong byte', { cause: { text, pos: pos - 1 } }));
+                $mol_fail(new Error('Wrong byte', { cause: { text: flush(), pos: pos - 1 } }));
             return code;
         };
         while (pos < buffer.length) {
@@ -20999,17 +21100,19 @@ var $;
                         code = ascii_set[code - 0x80];
                     if (mode < tiny_mode) {
                         if (pos === buffer.length)
-                            $mol_fail(new Error('Expected 2 bytes', { cause: { text, pos: pos - 1 } }));
+                            $mol_fail(new Error('Expected 2 bytes', { cause: { text: flush(), pos: pos - 1 } }));
                         code |= read_remap() << 7;
                     }
                     if (mode === full_mode) {
                         if (pos === buffer.length)
-                            $mol_fail(new Error('Expected 3 bytes', { cause: { text, pos: pos - 2 } }));
+                            $mol_fail(new Error('Expected 3 bytes', { cause: { text: flush(), pos: pos - 2 } }));
                         code |= read_remap() << 14;
                     }
                     code += page_offset;
                 }
-                text += String.fromCodePoint(code);
+                codes.push(code);
+                if (codes.length === 1024)
+                    flush();
             }
             else if (code >= tiny_mode) { // Tiny Set
                 mode = code;
@@ -21025,9 +21128,9 @@ var $;
             }
         }
         if (mode !== tiny_mode) {
-            return $mol_fail(new Error('Wrong ending', { cause: { text, mode } }));
+            return $mol_fail(new Error('Wrong ending', { cause: { text: flush(), mode } }));
         }
-        return text;
+        return flush();
     }
     $.$mol_charset_ucf_decode = $mol_charset_ucf_decode;
 })($ || ($ = {}));
@@ -22102,11 +22205,12 @@ var $;
             for (const gift of this._gift.values()) {
                 collect(gift);
                 if (gift.mate().str) {
-                    if (skip_faces.has(gift.lord().peer().str))
+                    if (skip_faces.has(gift.mate().peer().str))
                         continue;
                     const mate_pass = this.lord_pass(gift.mate());
-                    if (mate_pass)
-                        passes.add(mate_pass);
+                    if (!mate_pass)
+                        return $mol_fail(new Error('No pass for mate'));
+                    passes.add(mate_pass);
                 }
             }
             for (const kids of this._sand.values()) {
@@ -22427,7 +22531,7 @@ var $;
                     const secret_mutual = this.auth().secret_mutual(mate_pass);
                     if (secret_mutual) {
                         const salt = $mol_buffer.from(gift.salt().slice()).mix(this.link().lord().toBin());
-                        const code = $mol_wire_sync(secret_mutual).close(secret_land, salt);
+                        const code = $mol_wire_sync(secret_mutual).encrypt(secret_land, salt);
                         gift.code().set(code);
                     }
                 }
@@ -22447,8 +22551,15 @@ var $;
             const lord_pass = this.auth().pass();
             const encrypted = vary === null ? false : this.encrypted();
             let open = $giper_baza_link_base(this.link(), () => $giper_baza_vary.pack([vary]));
-            const length = encrypted ? Math.ceil((open.byteLength + 1) / 16) * 16 : open.byteLength;
-            const sand = $giper_baza_unit_sand.make(length, tag);
+            if (encrypted && (open.byteLength < 16)) {
+                const padded = new Uint8Array(16);
+                padded.set(open);
+                for (let i = open.byteLength; i < 16; ++i) {
+                    padded[i] = Math.floor(Math.random() * 55 - 27); // [ -27; 27 ]
+                }
+                open = padded;
+            }
+            const sand = $giper_baza_unit_sand.make(open.byteLength, tag);
             sand._open = open;
             sand._land = this;
             $giper_baza_unit_trusted_grant(sand);
@@ -22705,6 +22816,7 @@ var $;
                         const sens = seal.shot().mix(this.link());
                         const sign = await auth.signer().sign(sens);
                         seal.sign(sign);
+                        seal.hash(null);
                     } while (seal.rate_min() > rate);
                     return seal;
                 });
@@ -22838,6 +22950,7 @@ var $;
         }
         encrypted(next) {
             $mol_wire_solid();
+            // if( !this._gift.size ) this.loading()
             const gift = this._gift.get(this.link().str);
             const prev = gift?.code_exists() ?? false;
             if (next === undefined)
@@ -22856,9 +22969,9 @@ var $;
             unit.mate(auth.pass().lord());
             unit._land = this;
             if (next) {
-                const secret = $mol_wire_sync($mol_crypto_sacred).make();
+                const secret = $mol_wire_sync($mol_crypto2_secret).make();
                 const secret_mutual = auth.secret_mutual(auth.pass());
-                const secret_closed = $mol_wire_sync(secret_mutual).close(secret, unit.salt());
+                const secret_closed = $mol_wire_sync(secret_mutual).encrypt(secret, unit.salt());
                 unit.code().set(secret_closed);
             }
             this.diff_apply([auth.pass(), unit]);
@@ -22877,7 +22990,7 @@ var $;
             if (!secret_mutual)
                 return $mol_fail(new Error(`Can't decrypt secret`));
             const salt = $mol_buffer.from(gift.salt().slice()).mix(this.link().lord().toBin());
-            return new $mol_crypto_sacred($mol_wire_sync(secret_mutual).open(gift.code(), salt).buffer);
+            return new $mol_crypto2_secret($mol_wire_sync(secret_mutual).decrypt(gift.code(), salt).buffer);
         }
         dump() {
             this.units_saving();
@@ -23038,6 +23151,7 @@ var $;
         send_code(code) { }
         send_type(mime) { }
         send_name(name) { }
+        send_prop(name, value) { }
         origin() { return 'unknown'; }
         address() { return 'unknown'; }
         send_data(data) {
@@ -23222,6 +23336,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
+    const Actives = new WeakMap();
     const Passives = new WeakMap();
     /** Glob synchronizer */
     class $giper_baza_yard extends $mol_object {
@@ -23372,7 +23487,10 @@ var $;
             }
         }
         port_lands_active(port) {
-            return new $mol_wire_set();
+            let actives = Actives.get(port);
+            if (!actives)
+                Actives.set(port, actives = new $mol_wire_set);
+            return actives;
         }
         port_lands_passive(port) {
             let passives = Passives.get(port);
@@ -23567,9 +23685,6 @@ var $;
         $mol_mem
     ], $giper_baza_yard.prototype, "masters", null);
     __decorate([
-        $mol_mem_key
-    ], $giper_baza_yard.prototype, "port_lands_active", null);
-    __decorate([
         $mol_mem
     ], $giper_baza_yard.prototype, "lands_alive", null);
     __decorate([
@@ -23676,7 +23791,10 @@ var $;
                     graph.link(seal, nodes.get(seal.lord().str) ?? null, 0); // seal -> lord
                     graph.link(seal, null, 0); // seal -> every
                     for (const hash of seal.hash_list()) {
-                        graph.link(nodes.get(hash.str) ?? null, seal, 1); // unit => seal
+                        const node = nodes.get(hash.str);
+                        if (!node)
+                            continue;
+                        graph.link(node, seal, 1); // unit => seal
                     }
                 }
             });
@@ -23785,8 +23903,11 @@ var $;
         salt() {
             return new Uint8Array(this.buffer, this.byteOffset + 2, 16); /* tick(2), time(4), lord(10) */
         }
-        hash() {
-            return $giper_baza_link.hash_bin(this.asArray());
+        _hash = null;
+        hash(refresh) {
+            if (this._hash && !refresh)
+                return this._hash;
+            return this._hash = $giper_baza_link.hash_bin(this.asArray());
         }
         tier_min() {
             return $giper_baza_rank_tier.rule;
@@ -24572,7 +24693,7 @@ var $;
                 const units = res.map(bin => $giper_baza_unit_base.narrow(bin[0]));
                 for (const unit of units) {
                     this.units_persisted.add(unit);
-                    // $giper_baza_unit_trusted_grant( unit )
+                    $giper_baza_unit_trusted_grant(unit);
                 }
                 return units;
             });
@@ -25796,7 +25917,7 @@ var $;
     }, 'Subj') {
         static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_U2e5XejQ`);
         name(next) {
-            return this.Name(next)?.val(next) ?? this.link().str;
+            return this.Name(next)?.val(next) ?? '';
         }
         icon(next) {
             return this.Icon(next)?.val(next) ?? '💫';
@@ -26066,6 +26187,7 @@ var $;
             return land.Pawn(Pawn).Head(link.head());
         }
         static Seed() {
+            $mol_wire_solid();
             const link = $giper_baza_flex_deck_link.lord();
             const seed = this.Pawn(link, $giper_baza_flex_seed);
             // if( !$mol_wire_sync( seed ).meta() )
@@ -26112,6 +26234,139 @@ var $;
         $mol_action
     ], $giper_baza_glob, "apply_parts", null);
     $.$giper_baza_glob = $giper_baza_glob;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_offline() { }
+    $.$mol_offline = $mol_offline;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const blacklist = new Set([
+        '//cse.google.com/adsense/search/async-ads.js'
+    ]);
+    /** Installs service worker proxy, which caches all requests and respond from cache on http errors. */
+    function $mol_offline_web() {
+        if (typeof window === 'undefined') {
+            self.addEventListener('install', (event) => {
+                ;
+                self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+                // caches.delete( '$mol_offline' )
+                ;
+                self.clients.claim();
+                $$.$mol_log3_done({
+                    place: '$mol_offline',
+                    message: 'Activated',
+                });
+            });
+            self.addEventListener('fetch', (event) => {
+                const request = event.request;
+                // console.log( 'FETCH', request.mode, request.cache, request.url )
+                if (blacklist.has(request.url.replace(/^https?:/, ''))) {
+                    return event.respondWith(new Response(null, {
+                        status: 418,
+                        statusText: 'Blocked'
+                    }));
+                }
+                if (request.method !== 'GET')
+                    return;
+                if (!/^https?:/.test(request.url))
+                    return;
+                if (/\?/.test(request.url))
+                    return;
+                if (request.cache === 'no-store')
+                    return;
+                const fetch_data = () => fetch(new Request(request, { credentials: 'omit' })).then(response => {
+                    if (response.status !== 200)
+                        return response;
+                    event.waitUntil(caches.open('$mol_offline').then(cache => cache.put(request, response)));
+                    return response.clone();
+                });
+                const enrich = (response) => {
+                    // console.log( 'ENRICH', response.status, response.url )
+                    if (!response.status)
+                        return response;
+                    const headers = new Headers(response.headers);
+                    headers.set("$mol_offline", "");
+                    headers.set("Origin-Agent-Cluster", "?1"); // prevent thread sharing
+                    // headers.set( "Cross-Origin-Embedder-Policy", "credentialless" )
+                    // headers.set( "Cross-Origin-Resource-Policy", "cross-origin" )
+                    // headers.set( "Cross-Origin-Opener-Policy", "same-origin" )
+                    return new Response(response.body, {
+                        status: response.status,
+                        statusText: response.statusText,
+                        headers,
+                    });
+                };
+                const fresh = request.cache === 'force-cache' ? null : fetch_data();
+                if (fresh)
+                    event.waitUntil(fresh.then(enrich));
+                event.respondWith(caches.match(request).then(cached => request.cache === 'no-cache' || request.cache === 'reload'
+                    ? (cached
+                        ? fresh
+                            .then(actual => {
+                            if (actual.status === cached.status)
+                                return actual;
+                            throw new Error(`${actual.status}${actual.statusText ? ` ${actual.statusText}` : ''}`, { cause: actual });
+                        })
+                            .catch((err) => {
+                            const cloned = cached.clone();
+                            const message = `${err.cause instanceof Response ? '' : '500 '}${err.message} $mol_offline fallback to cache`;
+                            cloned.headers.set('$mol_offline_remote_status', message);
+                            return cloned;
+                        })
+                        : fresh)
+                    : (cached || fresh || fetch_data())).then(enrich));
+            });
+            self.addEventListener('beforeinstallprompt', (event) => event.prompt());
+        }
+        else if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+            console.warn('HTTPS or localhost is required for service workers.');
+        }
+        else if (!navigator.serviceWorker) {
+            console.warn('Service Worker is not supported.');
+        }
+        else {
+            $mol_dom.addEventListener('DOMContentLoaded', () => {
+                navigator.serviceWorker.register('web.js').then(reg => {
+                    reg.addEventListener('updatefound', () => {
+                        $$.$mol_log3_rise({
+                            place: '$mol_offline',
+                            message: 'Outdated',
+                        });
+                        const worker = reg.installing;
+                        worker.addEventListener('statechange', () => {
+                            if (worker.state !== 'activated')
+                                return;
+                            window.location.reload();
+                        });
+                    });
+                });
+            });
+        }
+    }
+    $.$mol_offline_web = $mol_offline_web;
+    $.$mol_offline = $mol_offline_web;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    try {
+        $mol_offline();
+    }
+    catch (error) {
+        console.error(error);
+    }
 })($ || ($ = {}));
 
 ;
@@ -26747,6 +27002,45 @@ var $;
 })($ || ($ = {}));
 
 ;
+	($.$mol_icon_link) = class $mol_icon_link extends ($.$mol_icon) {
+		path(){
+			return "M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12M8,13H16V11H8V13M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_link_variant) = class $mol_icon_link_variant extends ($.$mol_icon) {
+		path(){
+			return "M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_bar) = class $mol_bar extends ($.$mol_view) {};
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/bar/bar.view.css", "[mol_bar] {\n\tdisplay: flex;\n\t/* box-shadow: inset 0 0 0 1px var(--mol_theme_line); */\n\tborder-radius: var(--mol_gap_round);\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
 	($.$mol_drop) = class $mol_drop extends ($.$mol_ghost) {
 		enter(next){
 			if(next !== undefined) return next;
@@ -26774,6 +27068,7 @@ var $;
 		}
 		event(){
 			return {
+				...(super.event()), 
 				"dragenter": (next) => (this.enter(next)), 
 				"dragover": (next) => (this.move(next)), 
 				"dragleave": (next) => (this.leave(next)), 
@@ -26781,7 +27076,7 @@ var $;
 			};
 		}
 		attr(){
-			return {"mol_drop_status": (this.status())};
+			return {...(super.attr()), "mol_drop_status": (this.status())};
 		}
 		adopt(next){
 			if(next !== undefined) return next;
@@ -26864,9 +27159,10 @@ var $;
                 return transfer;
             }
             drop(event) {
-                if (event.defaultPrevented)
+                const e = $mol_dom_event.wrap(event);
+                if (e.prevented())
                     return;
-                event.preventDefault();
+                e.prevented(true);
                 setTimeout(() => this.status('ready'));
                 const obj = this.adopt(event.dataTransfer);
                 if (!obj)
@@ -26908,21 +27204,6 @@ var $;
 var $;
 (function ($) {
     $mol_style_attach("mol/check/box/box.view.css", "[mol_check_box_icon] {\n\tborder-radius: var(--mol_gap_round);\n\tbox-shadow: inset 0 0 0 1px var(--mol_theme_line);\n\tcolor: var(--mol_theme_shade);\n\theight: 1rem;\n\talign-self: center;\n}\n\n[mol_check]:not([mol_check_checked]) > [mol_check_box_icon] {\n\tfill: transparent;\n}\n\n[mol_check]:not([disabled]) > [mol_check_box_icon] {\n\tbackground: var(--mol_theme_field);\n\tcolor: var(--mol_theme_text);\n}\n");
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
-	($.$mol_bar) = class $mol_bar extends ($.$mol_view) {};
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/bar/bar.view.css", "[mol_bar] {\n\tdisplay: flex;\n\t/* box-shadow: inset 0 0 0 1px var(--mol_theme_line); */\n\tborder-radius: var(--mol_gap_round);\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -27679,11 +27960,14 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("mol/calendar/calendar.view.css", "[mol_calendar] {\n\tdisplay: table;\n\tfont-family: monospace;\n}\n\n[mol_calendar_head] {\n\tdisplay: table-caption;\n\tbackground: inherit;\n\twidth: max-content;\n}\n\n[mol_calendar_title] {\n\tjustify-content: center;\n}\n\n[mol_calendar_weekdays] ,\n[mol_calendar_week] {\n\tdisplay: table-row;\n\tpadding: 0;\n}\n\n[mol_calendar_day] {\n\tdisplay: table-cell;\n\tpadding: .25rem .5rem;\n\ttext-align: center;\n\tword-break: normal;\n\tbox-shadow: none;\n\tborder-radius: var(--mol_gap_round);\n}\n\n[mol_calendar_weekday] {\n\tcolor: var(--mol_theme_shade);\n\tborder-bottom: 1px solid var(--mol_theme_line);\n}\n\n[mol_calendar_holiday] {\n\tcolor: var(--mol_theme_special);\n}\n\n[mol_calendar_today] {\n\tfont-weight: bolder;\n}\n\n[mol_calendar_ghost] {\n\topacity: .2;\n}\n");
+    $mol_style_attach("mol/calendar/calendar.view.css", "[mol_calendar] {\n\tdisplay: table;\n\tfont-family: monospace;\n}\n\n[mol_calendar_head] {\n\tdisplay: table-caption;\n\tbackground: inherit;\n\tmin-width: max-content;\n}\n\n[mol_calendar_title] {\n\tjustify-content: center;\n}\n\n[mol_calendar_weekdays] ,\n[mol_calendar_week] {\n\tdisplay: table-row;\n\tpadding: 0;\n}\n\n[mol_calendar_day] {\n\tdisplay: table-cell;\n\tpadding: .25rem .5rem;\n\ttext-align: center;\n\tword-break: normal;\n\tbox-shadow: none;\n\tborder-radius: var(--mol_gap_round);\n}\n\n[mol_calendar_weekday] {\n\tcolor: var(--mol_theme_shade);\n\tborder-bottom: 1px solid var(--mol_theme_line);\n}\n\n[mol_calendar_holiday] {\n\tcolor: var(--mol_theme_special);\n}\n\n[mol_calendar_today] {\n\tfont-weight: bolder;\n}\n\n[mol_calendar_ghost] {\n\topacity: .2;\n}\n");
 })($ || ($ = {}));
 
 ;
 	($.$mol_date) = class $mol_date extends ($.$mol_pick) {
+		error(){
+			return "";
+		}
 		enabled(){
 			return true;
 		}
@@ -27881,6 +28165,11 @@ var $;
 			const obj = new this.$.$mol_icon_calendar();
 			return obj;
 		}
+		Error(){
+			const obj = new this.$.$mol_speck();
+			(obj.value) = () => ((this.error()));
+			return obj;
+		}
 		bubble_content(){
 			return [(this.Input_row()), (this.Calendar())];
 		}
@@ -27919,6 +28208,7 @@ var $;
 	($mol_mem(($.$mol_date.prototype), "Calendar_tools"));
 	($mol_mem(($.$mol_date.prototype), "Calendar"));
 	($mol_mem(($.$mol_date.prototype), "Icon"));
+	($mol_mem(($.$mol_date.prototype), "Error"));
 	($mol_mem(($.$mol_date.prototype), "value_number"));
 	($mol_mem(($.$mol_date.prototype), "value_moment"));
 	($.$mol_date_calendar) = class $mol_date_calendar extends ($.$mol_calendar) {
@@ -27961,6 +28251,8 @@ var $;
          */
         class $mol_date extends $.$mol_date {
             trigger_content() {
+                if (this.error())
+                    return [this.Error(), this.Icon()];
                 return [this.value() || this.Icon()];
             }
             input_mask(val) {
@@ -27970,13 +28262,16 @@ var $;
                 return [
                     this.Today(),
                     this.Input(),
-                    ...this.value() ? [this.Clear()] : [],
+                    ...this.error() || this.value() ? [this.Clear()] : [],
                 ];
             }
+            error() {
+                const err = $mol_error_fence(() => (this.value_moment(), [null]), e => ($mol_fail_log(e), [e]))?.[0];
+                return !err ? '' : this.$.$mol_error_message(err);
+            }
             value(val) {
-                const moment = this.value_moment();
                 if (val === undefined)
-                    return moment?.toString('YYYY-MM-DD hh:mm') ?? '';
+                    return this.value_moment()?.toString('YYYY-MM-DD hh:mm') ?? '';
                 const moment2 = val && $mol_try(() => new $mol_time_moment(val)) || null;
                 if (moment2 instanceof Error)
                     return val;
@@ -27984,16 +28279,16 @@ var $;
                 return val;
             }
             value_moment(next) {
-                const stamp = this.value_number();
                 if (next === undefined) {
+                    const stamp = this.value_number();
                     return isNaN(stamp) ? null : new $mol_time_moment(stamp);
                 }
                 this.value_number(next?.valueOf() ?? NaN);
                 return next;
             }
             value_number(next) {
-                const value = this.value();
                 if (next === undefined) {
+                    const value = this.value();
                     if (!value)
                         return NaN;
                     const moment = $mol_try(() => new $mol_time_moment(value));
@@ -28002,11 +28297,11 @@ var $;
                     return moment.valueOf() ?? NaN;
                 }
                 const moment = $mol_try(() => new $mol_time_moment(next));
-                this.value(moment.toString(value.length > 12 ? 'YYYY-MM-DD hh:mm' : 'YYYY-MM-DD'));
+                this.value(moment.toString(this.error() || this.value().length > 12 ? 'YYYY-MM-DD hh:mm' : 'YYYY-MM-DD'));
                 return next;
             }
             value_moment_today() {
-                return this.value()
+                return !this.error() && this.value()
                     ? new $mol_time_moment().mask(this.value())
                     : new $mol_time_moment();
             }
@@ -28026,12 +28321,15 @@ var $;
                 }
                 return moment;
             }
+            value_moment_safe() {
+                return this.error() ? null : this.value_moment();
+            }
             day_selected(day) {
-                return this.value_moment()?.toString('YYYY-MM-DD') === day;
+                return this.value_moment_safe()?.toString('YYYY-MM-DD') === day;
             }
             day_click(day) {
                 const moment = new $mol_time_moment(day);
-                this.value_moment(this.value_moment()?.merge(moment) ?? moment);
+                this.value_moment(this.value_moment_safe()?.merge(moment) ?? moment);
                 this.showed(false);
             }
             month_prev() {
@@ -28050,6 +28348,15 @@ var $;
                 this.value_moment(this.value_moment_today());
             }
         }
+        __decorate([
+            $mol_mem
+        ], $mol_date.prototype, "trigger_content", null);
+        __decorate([
+            $mol_mem
+        ], $mol_date.prototype, "input_content", null);
+        __decorate([
+            $mol_mem
+        ], $mol_date.prototype, "error", null);
         __decorate([
             $mol_mem
         ], $mol_date.prototype, "value", null);
@@ -28147,7 +28454,6 @@ var $;
 		}
 		View(){
 			const obj = new this.$.$mol_text_code();
-			(obj.attr) = () => ({...(this.$.$mol_text_code.prototype.attr.call(obj)), "inert": ""});
 			(obj.text) = () => ((this.value()));
 			(obj.render_visible_only) = () => (false);
 			(obj.row_numb) = (id) => ((this.row_numb(id)));
@@ -28346,7 +28652,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("mol/textarea/textarea.view.css", "[mol_textarea] {\n\tflex: 1 0 auto;\n\tflex-direction: column;\n\tvertical-align: top;\n\tmin-height: max-content;\n\twhite-space: pre-wrap;\n\tword-break: break-word;\n\tborder-radius: var(--mol_gap_round);\n\tfont-family: monospace;\n\tposition: relative;\n\ttab-size: 4;\n}\n\n[mol_textarea_view] {\n\tpointer-events: none;\n\twhite-space: inherit;\n\tfont-family: inherit;\n\ttab-size: inherit;\n\tuser-select: none;\n}\n\n[mol_textarea_view_copy] {\n\tpointer-events: all;\n}\n\n[mol_textarea_clickable] > [mol_textarea_view] {\n\tpointer-events: all;\n\tuser-select: auto;\n}\n\n[mol_textarea_clickable] > [mol_textarea_edit] {\n\tuser-select: none;\n}\n\n[mol_textarea_edit] {\n\tfont-family: inherit;\n\tpadding: var(--mol_gap_text);\n\tcolor: transparent !important;\n\tcaret-color: var(--mol_theme_text);\n\tresize: none;\n\ttext-align: inherit;\n\twhite-space: inherit;\n\tborder-radius: inherit;\n\toverflow-anchor: none;\n\tposition: absolute;\n\theight: 100%;\n\twidth: 100%;\n\ttab-size: inherit;\n}\n\n[mol_textarea_sidebar_showed] [mol_textarea_edit] {\n\tleft: 1.75rem;\n\twidth: calc( 100% - 1.75rem );\n}\n\n[mol_textarea_edit]:hover + [mol_textarea_view] {\n\tz-index: var(--mol_layer_hover);\n}\n\n[mol_textarea_edit]:focus + [mol_textarea_view] {\n\tz-index: var(--mol_layer_focus);\n}\n");
+    $mol_style_attach("mol/textarea/textarea.view.css", "[mol_textarea] {\n\tflex: 1 0 auto;\n\tflex-direction: column;\n\tvertical-align: top;\n\tmin-height: max-content;\n\twhite-space: pre-wrap;\n\tword-break: break-word;\n\tborder-radius: var(--mol_gap_round);\n\tfont-family: monospace;\n\tposition: relative;\n\ttab-size: 4;\n}\n\n[mol_textarea_view] {\n    interactivity: inert;\n\twhite-space: inherit;\n\tfont-family: inherit;\n\ttab-size: inherit;\n\tunicode-bidi: normal;\n}\n\n[mol_textarea_view_copy] {\n    interactivity: initial;\n}\n\n[mol_textarea_clickable] > [mol_textarea_view] {\n    interactivity: initial;\n}\n\n[mol_textarea_clickable] > [mol_textarea_edit] {\n    interactivity: inert;\n}\n\n[mol_textarea_edit] {\n\tfont-family: inherit;\n\tpadding: var(--mol_gap_text);\n\tcolor: transparent !important;\n\tcaret-color: var(--mol_theme_text);\n\tresize: none;\n\ttext-align: inherit;\n\twhite-space: inherit;\n\tborder-radius: inherit;\n\toverflow-anchor: none;\n\tposition: absolute;\n\theight: 100%;\n\twidth: 100%;\n\ttab-size: inherit;\n}\n\n[mol_textarea_sidebar_showed] [mol_textarea_edit] {\n\tleft: 1.75rem;\n\twidth: calc( 100% - 1.75rem );\n}\n\n[mol_textarea_edit]:hover + [mol_textarea_view] {\n\tz-index: var(--mol_layer_hover);\n}\n\n[mol_textarea_edit]:focus + [mol_textarea_view] {\n\tz-index: var(--mol_layer_focus);\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -28384,25 +28690,42 @@ var $;
 		drag_end(next){
 			return (this.end(next));
 		}
+		draggable(){
+			return true;
+		}
 		status(next){
 			if(next !== undefined) return next;
 			return "ready";
 		}
+		plain(){
+			return (this.title());
+		}
+		html(){
+			return "";
+		}
+		uris(){
+			return "";
+		}
 		event(){
 			return {
+				...(super.event()), 
 				"dragstart": (next) => (this.drag_start(next)), 
 				"drag": (next) => (this.drag_move(next)), 
 				"dragend": (next) => (this.drag_end(next))
 			};
 		}
 		attr(){
-			return {"draggable": true, "mol_drag_status": (this.status())};
+			return {
+				...(super.attr()), 
+				"draggable": (this.draggable()), 
+				"mol_drag_status": (this.status())
+			};
 		}
 		transfer(){
 			return {
-				"text/plain": "", 
-				"text/html": "", 
-				"text/uri-list": ""
+				"text/plain": (this.plain()), 
+				"text/html": (this.html()), 
+				"text/uri-list": (this.uris())
 			};
 		}
 		allow_copy(){
@@ -29395,18 +29718,6 @@ var $;
 })($ || ($ = {}));
 
 ;
-	($.$mol_icon_link) = class $mol_icon_link extends ($.$mol_icon) {
-		path(){
-			return "M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12M8,13H16V11H8V13M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
 	($.$giper_baza_vary_edit) = class $giper_baza_vary_edit extends ($.$mol_vary_edit) {
 		link(){
 			const obj = new this.$.$giper_baza_link();
@@ -29997,9 +30308,21 @@ var $;
 
 
 ;
-	($.$mol_icon_marker) = class $mol_icon_marker extends ($.$mol_icon) {
+	($.$mol_icon_arrow_collapse) = class $mol_icon_arrow_collapse extends ($.$mol_icon) {
 		path(){
-			return "M18.5,1.15C17.97,1.15 17.46,1.34 17.07,1.73L11.26,7.55L16.91,13.2L22.73,7.39C23.5,6.61 23.5,5.35 22.73,4.56L19.89,1.73C19.5,1.34 19,1.15 18.5,1.15M10.3,8.5L4.34,14.46C3.56,15.24 3.56,16.5 4.36,17.31C3.14,18.54 1.9,19.77 0.67,21H6.33L7.19,20.14C7.97,20.9 9.22,20.89 10,20.12L15.95,14.16";
+			return "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_arrow_collapse_left) = class $mol_icon_arrow_collapse_left extends ($.$mol_icon) {
+		path(){
+			return "M11.92,19.92L4,12L11.92,4.08L13.33,5.5L7.83,11H22V13H7.83L13.34,18.5L11.92,19.92M4,12V2H2V22H4V12Z";
 		}
 	};
 
@@ -30093,9 +30416,9 @@ var $;
 
 
 ;
-	($.$mol_icon_arrow_collapse) = class $mol_icon_arrow_collapse extends ($.$mol_icon) {
+	($.$mol_icon_marker) = class $mol_icon_marker extends ($.$mol_icon) {
 		path(){
-			return "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z";
+			return "M18.5,1.15C17.97,1.15 17.46,1.34 17.07,1.73L11.26,7.55L16.91,13.2L22.73,7.39C23.5,6.61 23.5,5.35 22.73,4.56L19.89,1.73C19.5,1.34 19,1.15 18.5,1.15M10.3,8.5L4.34,14.46C3.56,15.24 3.56,16.5 4.36,17.31C3.14,18.54 1.9,19.77 0.67,21H6.33L7.19,20.14C7.97,20.9 9.22,20.89 10,20.12L15.95,14.16";
 		}
 	};
 
@@ -30105,9 +30428,9 @@ var $;
 
 
 ;
-	($.$mol_icon_arrow_collapse_left) = class $mol_icon_arrow_collapse_left extends ($.$mol_icon) {
+	($.$mol_icon_upload) = class $mol_icon_upload extends ($.$mol_icon) {
 		path(){
-			return "M11.92,19.92L4,12L11.92,4.08L13.33,5.5L7.83,11H22V13H7.83L13.34,18.5L11.92,19.92M4,12V2H2V22H4V12Z";
+			return "M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z";
 		}
 	};
 
@@ -30115,6 +30438,123 @@ var $;
 ;
 "use strict";
 
+
+;
+	($.$mol_button_open) = class $mol_button_open extends ($.$mol_button_minor) {
+		Icon(){
+			const obj = new this.$.$mol_icon_upload();
+			return obj;
+		}
+		files(next){
+			if(next !== undefined) return next;
+			return [];
+		}
+		files_handled(next){
+			return (this.files(next));
+		}
+		accept(){
+			return "";
+		}
+		multiple(){
+			return true;
+		}
+		Native(){
+			const obj = new this.$.$mol_button_open_native();
+			(obj.files) = (next) => ((this.files_handled(next)));
+			(obj.accept) = () => ((this.accept()));
+			(obj.multiple) = () => ((this.multiple()));
+			return obj;
+		}
+		sub(){
+			return [(this.Icon()), (this.Native())];
+		}
+	};
+	($mol_mem(($.$mol_button_open.prototype), "Icon"));
+	($mol_mem(($.$mol_button_open.prototype), "files"));
+	($mol_mem(($.$mol_button_open.prototype), "Native"));
+	($.$mol_button_open_native) = class $mol_button_open_native extends ($.$mol_view) {
+		accept(){
+			return "";
+		}
+		multiple(){
+			return true;
+		}
+		picked(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		dom_name(){
+			return "input";
+		}
+		files(next){
+			if(next !== undefined) return next;
+			return [];
+		}
+		attr(){
+			return {
+				"type": "file", 
+				"accept": (this.accept()), 
+				"multiple": (this.multiple())
+			};
+		}
+		event(){
+			return {"change": (next) => (this.picked(next))};
+		}
+	};
+	($mol_mem(($.$mol_button_open_native.prototype), "picked"));
+	($mol_mem(($.$mol_button_open_native.prototype), "files"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_button_open extends $.$mol_button_open {
+            files_handled(next) {
+                try {
+                    const files = this.files(next);
+                    this.status([null]);
+                    return files;
+                }
+                catch (error) {
+                    // Calling actions from catch section, if throwing promise breaks idempotency
+                    Promise.resolve().then(() => this.status([error]));
+                    $mol_fail_hidden(error);
+                }
+            }
+        }
+        $$.$mol_button_open = $mol_button_open;
+        /**
+         * File open button
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_button_demo
+         */
+        class $mol_button_open_native extends $.$mol_button_open_native {
+            dom_node() {
+                return super.dom_node();
+            }
+            picked() {
+                const files = this.dom_node().files;
+                if (!files || !files.length)
+                    return;
+                this.files([...files]);
+            }
+        }
+        $$.$mol_button_open_native = $mol_button_open_native;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/button/open/open.view.css", "[mol_button_open_native] {\n\tposition: absolute;\n\tleft: 0;\n\ttop: -100%;\n\twidth: 100%;\n\theight: 200%;\n\tcursor: pointer;\n\topacity: 0;\n}\n");
+})($ || ($ = {}));
 
 ;
 	($.$giper_baza_rich_edit) = class $giper_baza_rich_edit extends ($.$mol_view) {
@@ -30143,6 +30583,14 @@ var $;
 			if(next !== undefined) return next;
 			return null;
 		}
+		undo(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		redo(next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		Hotkey(){
 			const obj = new this.$.$mol_hotkey2();
 			(obj.action) = () => ({
@@ -30157,69 +30605,26 @@ var $;
 				"alt_O": (next) => (this.block_wrap("ol", next)), 
 				"alt_P": (next) => (this.block_wrap("pre", next)), 
 				"tab": (next) => (this.block_rewrap(next)), 
-				"shift_tab": (next) => (this.block_unwrap(next))
+				"shift_tab": (next) => (this.block_unwrap(next)), 
+				"ctrl_Z": (next) => (this.undo(next)), 
+				"ctrl_shift_Z": (next) => (this.redo(next))
 			});
-			return obj;
-		}
-		Inline_format_menu_icon(){
-			const obj = new this.$.$mol_icon_marker();
 			return obj;
 		}
 		selected(next){
 			if(next !== undefined) return next;
 			return false;
 		}
-		Strong_button(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Strong_button_title")));
-			(obj.hint) = () => ("Alt+S");
-			(obj.enabled) = (next) => ((this.selected(next)));
-			(obj.click) = (next) => ((this.inline_toggle("strong", next)));
+		Unwrap_icon(){
+			const obj = new this.$.$mol_icon_arrow_collapse_left();
 			return obj;
 		}
-		Em_button(){
+		Unwrap_button(){
 			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Em_button_title")));
-			(obj.hint) = () => ("Alt+E");
+			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Unwrap_button_hint")));
 			(obj.enabled) = (next) => ((this.selected(next)));
-			(obj.click) = (next) => ((this.inline_toggle("em", next)));
-			return obj;
-		}
-		Ins_button(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Ins_button_title")));
-			(obj.hint) = () => ("Alt+I");
-			(obj.enabled) = (next) => ((this.selected(next)));
-			(obj.click) = (next) => ((this.inline_toggle("ins", next)));
-			return obj;
-		}
-		Del_button(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Del_button_title")));
-			(obj.hint) = () => ("Alt+R");
-			(obj.enabled) = (next) => ((this.selected(next)));
-			(obj.click) = (next) => ((this.inline_toggle("del", next)));
-			return obj;
-		}
-		Code_button(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Code_button_title")));
-			(obj.hint) = () => ("Alt+C");
-			(obj.enabled) = (next) => ((this.selected(next)));
-			(obj.click) = (next) => ((this.inline_toggle("code", next)));
-			return obj;
-		}
-		Inline_format_menu(){
-			const obj = new this.$.$mol_pick();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Inline_format_menu_hint")));
-			(obj.trigger_content) = () => ([(this.Inline_format_menu_icon())]);
-			(obj.bubble_content) = () => ([
-				(this.Strong_button()), 
-				(this.Em_button()), 
-				(this.Ins_button()), 
-				(this.Del_button()), 
-				(this.Code_button())
-			]);
+			(obj.click) = (next) => ((this.block_unwrap(next)));
+			(obj.sub) = () => ([(this.Unwrap_icon())]);
 			return obj;
 		}
 		Section_icon(){
@@ -30282,29 +30687,110 @@ var $;
 			(obj.sub) = () => ([(this.Preformat_icon())]);
 			return obj;
 		}
-		Decrease_icon(){
-			const obj = new this.$.$mol_icon_arrow_collapse_left();
+		Inline_format_menu_icon(){
+			const obj = new this.$.$mol_icon_marker();
 			return obj;
 		}
-		Unwrap_button(){
+		Strong_button(){
 			const obj = new this.$.$mol_button_minor();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Unwrap_button_hint")));
+			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Strong_button_title")));
+			(obj.hint) = () => ("Alt+S");
 			(obj.enabled) = (next) => ((this.selected(next)));
-			(obj.click) = (next) => ((this.block_unwrap(next)));
-			(obj.sub) = () => ([(this.Decrease_icon())]);
+			(obj.click) = (next) => ((this.inline_toggle("strong", next)));
 			return obj;
 		}
-		Tools(){
-			const obj = new this.$.$mol_float();
+		Em_button(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Em_button_title")));
+			(obj.hint) = () => ("Alt+E");
+			(obj.enabled) = (next) => ((this.selected(next)));
+			(obj.click) = (next) => ((this.inline_toggle("em", next)));
+			return obj;
+		}
+		Ins_button(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Ins_button_title")));
+			(obj.hint) = () => ("Alt+I");
+			(obj.enabled) = (next) => ((this.selected(next)));
+			(obj.click) = (next) => ((this.inline_toggle("ins", next)));
+			return obj;
+		}
+		Del_button(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Del_button_title")));
+			(obj.hint) = () => ("Alt+R");
+			(obj.enabled) = (next) => ((this.selected(next)));
+			(obj.click) = (next) => ((this.inline_toggle("del", next)));
+			return obj;
+		}
+		Code_button(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.title) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Code_button_title")));
+			(obj.hint) = () => ("Alt+C");
+			(obj.enabled) = (next) => ((this.selected(next)));
+			(obj.click) = (next) => ((this.inline_toggle("code", next)));
+			return obj;
+		}
+		Inline_format_menu(){
+			const obj = new this.$.$mol_pick();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Inline_format_menu_hint")));
+			(obj.trigger_enabled) = (next) => ((this.selected(next)));
+			(obj.trigger_content) = () => ([(this.Inline_format_menu_icon())]);
+			(obj.bubble_content) = () => ([
+				(this.Strong_button()), 
+				(this.Em_button()), 
+				(this.Ins_button()), 
+				(this.Del_button()), 
+				(this.Code_button())
+			]);
+			return obj;
+		}
+		attach_files(next){
+			if(next !== undefined) return next;
+			return [];
+		}
+		Attach(){
+			const obj = new this.$.$mol_button_open();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Attach_hint")));
+			(obj.enabled) = (next) => ((this.selected(next)));
+			(obj.files) = (next) => ((this.attach_files(next)));
+			return obj;
+		}
+		Main(){
+			const obj = new this.$.$mol_bar();
 			(obj.sub) = () => ([
-				(this.Inline_format_menu()), 
+				(this.Unwrap_button()), 
 				(this.Section_button()), 
 				(this.List_bullet_button()), 
 				(this.List_number_button()), 
 				(this.Quote_button()), 
 				(this.Preformat_button()), 
-				(this.Unwrap_button())
+				(this.Inline_format_menu()), 
+				(this.Attach())
 			]);
+			return obj;
+		}
+		Search_query(){
+			const obj = new this.$.$mol_string();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Search_query_hint")));
+			return obj;
+		}
+		Search_replace(){
+			const obj = new this.$.$mol_string();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$giper_baza_rich_edit_Search_replace_hint")));
+			return obj;
+		}
+		Search_panel(){
+			const obj = new this.$.$mol_bar();
+			(obj.sub) = () => ([(this.Search_query()), (this.Search_replace())]);
+			return obj;
+		}
+		tools(){
+			return [(this.Main()), (this.Search_panel())];
+		}
+		Tools(){
+			const obj = new this.$.$mol_float();
+			(obj.sub) = () => ((this.tools()));
 			return obj;
 		}
 		editable(next){
@@ -30362,15 +30848,12 @@ var $;
 	($mol_mem_key(($.$giper_baza_rich_edit.prototype), "block_wrap"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "block_rewrap"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "block_unwrap"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "undo"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "redo"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Hotkey"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Inline_format_menu_icon"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "selected"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Strong_button"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Em_button"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Ins_button"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Del_button"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Code_button"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Inline_format_menu"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Unwrap_icon"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Unwrap_button"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Section_icon"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Section_button"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "List_bullet_icon"));
@@ -30381,8 +30864,19 @@ var $;
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Quote_button"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Preformat_icon"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Preformat_button"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Decrease_icon"));
-	($mol_mem(($.$giper_baza_rich_edit.prototype), "Unwrap_button"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Inline_format_menu_icon"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Strong_button"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Em_button"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Ins_button"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Del_button"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Code_button"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Inline_format_menu"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "attach_files"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Attach"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Main"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Search_query"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Search_replace"));
+	($mol_mem(($.$giper_baza_rich_edit.prototype), "Search_panel"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "Tools"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "editable"));
 	($mol_mem(($.$giper_baza_rich_edit.prototype), "save"));
@@ -30433,6 +30927,12 @@ var $;
         [Symbol.iterator]() {
             return [this.node, this.pos].values();
         }
+        /** Point before the node. */
+        static nose(node) {
+            return node.previousSibling
+                ? new this(node.previousSibling, -1)
+                : new this(node.parentNode, 0);
+        }
         /** Point after start of the node. */
         static head(node) {
             return new this(node, 0);
@@ -30442,7 +30942,7 @@ var $;
             const length = node.nodeValue?.length ?? node.childNodes.length;
             return new this(node, length);
         }
-        /** Point after end of the node. */
+        /** Point after the node. */
         static tail(node) {
             return new this(node, -1);
         }
@@ -30477,12 +30977,20 @@ var $;
             return $mol_dom_point.tail(this.node);
         }
         native() {
-            if (this.is_tail())
-                return [
-                    this.node.parentNode,
-                    [...this.node.parentNode.childNodes].indexOf(this.node) + 1,
-                ];
-            return [this.node, this.pos];
+            if (!this.is_tail())
+                return [this.node, this.pos];
+            return [
+                this.node.parentNode,
+                [...this.node.parentNode.childNodes].indexOf(this.node) + 1,
+            ];
+        }
+        /** Finds child of container which contains this point. */
+        lifted_to(container) {
+            if (this.node === container)
+                return container;
+            if (this.node.parentNode === container)
+                return this.node;
+            return $mol_dom_point.head(this.node.parentNode).lifted_to(container);
         }
         /** Point near the node. -1: before, +1: after. */
         static near(node, axis) {
@@ -30572,7 +31080,7 @@ var $;
     class $mol_dom_range extends Object {
         anchor;
         extend;
-        constructor(anchor, extend) {
+        constructor(anchor, extend = anchor) {
             super();
             this.anchor = anchor;
             this.extend = extend;
@@ -30604,6 +31112,17 @@ var $;
         /** Deeper Element which contain whole selection. */
         container() {
             return this.native().commonAncestorContainer;
+        }
+        /** Returns range with points ordered in document order. */
+        ordered() {
+            const anchor = new $mol_dom_range(this.anchor);
+            return anchor.point_compare(this.extend) >= 0 ? this : this.swap();
+        }
+        /** Raises range boundaries to a common parent. */
+        lifted() {
+            const ordered = this.ordered();
+            const container = ordered.container();
+            return new $mol_dom_range($mol_dom_point.nose(ordered.anchor.lifted_to(container)), $mol_dom_point.tail(ordered.extend.lifted_to(container)));
         }
         /** Has now content. */
         is_empty() {
@@ -30699,9 +31218,632 @@ var $;
 
 ;
 "use strict";
+// namespace $ {
+// 	$mol_report_bugsnag = '18acf016ed2a2a4cc4445daa9dd2dd3c'
+// }
+
+;
+"use strict";
 var $;
 (function ($) {
-    $mol_style_attach("giper/baza/rich/edit/edit.view.css", "[giper_baza_rich_edit] {\n\tflex-direction: column;\n\tflex: 1;\n\tborder-radius: var(--mol_gap_round);\n\tbackground-color: var(--mol_theme_field);\n}\n\n[giper_baza_rich_edit_enabled] {\n\toutline: 1px solid var(--mol_theme_line);\n}\n\n[giper_baza_rich_edit]:focus-within {\n\tz-index: var(--mol_layer_focus);\n\toutline: 1px solid var(--mol_theme_focus);\n}\n\n[giper_baza_rich_edit_tools] {\n\tborder-radius: var(--mol_gap_round);\n}\n\n[giper_baza_rich_edit_content] {\n\tflex-direction: column;\n\tflex: 1;\n\twhite-space: pre-wrap;\n\toutline: none;\n\tpadding: var(--mol_gap_block);\n}\n\n[giper_baza_rich_edit_content] a {\n\tcolor: var(--mol_theme_control);\n\ttext-decoration: none;\n\tborder-radius: var(--mol_gap_round);\n}\n\n[giper_baza_rich_edit_content] a:hover {\n\tbackground: var(--mol_theme_card);\n\tbox-shadow: 0 0 0 .25rem var(--mol_theme_card);\n}\n\n[giper_baza_rich_edit_content] p {\n\tmargin: 0;\n\tpadding: var(--mol_gap_text);\n}\n\n[giper_baza_rich_edit_content] ul {\n\tmargin: 0;\n\tpadding: 0 1.5rem;\n}\n\n[giper_baza_rich_edit_content] ul > p:before {\n\tcontent: '• ';\n\twidth: 0;\n    display: inline-flex;\n    white-space: pre;\n    flex-direction: row-reverse;\n}\n\n[giper_baza_rich_edit_content] ol {\n\tmargin: 0;\n\tpadding: 0 1.5rem;\n}\n\n[giper_baza_rich_edit_content] ol > p:before {\n\tcontent: counter(giper_baza_rich_edit_content_ol) \". \";\n\twidth: 0;\n    display: inline-flex;\n    white-space: pre;\n    flex-direction: row-reverse;\n}\n\n[giper_baza_rich_edit_content] blockquote {\n\tmargin: var(--mol_gap_block);\n\tpadding: var(--mol_gap_block);\n\tbackground: var(--mol_theme_card);\n\tborder-radius: var(--mol_gap_round);\n}\n\n[giper_baza_rich_edit_content] pre {\n\tmargin: 0 var(--mol_gap_block);\n\tpadding: 0 var(--mol_gap_block);\n\tborder-radius: var(--mol_gap_round);\n\toverflow-x: auto;\n}\n\n[giper_baza_rich_edit_content] img {\n\tmargin: var(--mol_gap_block);\n\tmax-width: calc( 100% - 2 * var(--mol_gap_block) );\n}\n\n[giper_baza_rich_edit_content] strong {\n\ttext-shadow: 0 0;\n\tfont-weight: normal;\n}\n\n[giper_baza_rich_edit_content] em {\n\tfont-style: italic;\n}\n\n[giper_baza_rich_edit_content] ins {\n\ttext-decoration: none;\n\tcolor: var(--mol_theme_special);\n}\n\n[giper_baza_rich_edit_content] del {\n\ttext-decoration: none;\n\tcolor: var(--mol_theme_shade);\n}\n\n[giper_baza_rich_edit_content] del {\n\tfont-family: monospace;\n}\n\n[giper_baza_rich_edit_content] hr {\n\tmargin: var(--mol_gap_block);\n\tborder: none;\n\tbox-shadow: 0 -1px 0 0px var(--mol_theme_line);\n    height: 1px;\n}\n\n[giper_baza_rich_edit_content] section {\n\tpadding: 0;\n\tmargin: 0;\n}\n\n[giper_baza_rich_edit_content] section > p:first-child {\n\tfont-size: 2rem;\n\tline-height: 3rem;\n\tfont-weight: normal;\n\tletter-spacing: 2px;\n}\n\n[giper_baza_rich_edit_content] section section > p:first-child {\n\tfont-size: 1.75rem;\n\tline-height: 3rem;\n}\n\n[giper_baza_rich_edit_content] section section section > p:first-child {\n\tfont-size: 1.5rem;\n\tline-height: 3rem;\n}\n\n[giper_baza_rich_edit_content] section section section section > p:first-child {\n\tfont-size: 1.25rem;\n\tline-height: 3rem;\n}\n\n[giper_baza_rich_edit_content] section section section section section > p:first-child {\n\tfont-size: 1.25rem;\n\tline-height: 3rem;\n\tfont-style: italic;\n}\n\n[giper_baza_rich_edit_content] section:not(:last-child) {\n\tbox-shadow: 0 1px 0 0 var(--mol_theme_line);\n}\n\n[giper_baza_rich_edit_content] section:not(:last-child) {\n\tpadding-bottom: var(--mol_gap_block);\n\tmargin-bottom: var(--mol_gap_block);\n\tbox-shadow: 0 1px 0 0 var(--mol_theme_line);\n}\n");
+    /**
+     * Checks for some of given runtype or throws error.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_variant_demo
+     */
+    function $mol_data_variant(...sub) {
+        return $mol_data_setup((val) => {
+            const errors = [];
+            for (const type of sub) {
+                let hidden = $.$mol_fail_hidden;
+                try {
+                    $.$mol_fail = $.$mol_fail_hidden;
+                    return type(val);
+                }
+                catch (error) {
+                    $.$mol_fail = hidden;
+                    if (error instanceof $mol_data_error) {
+                        errors.push(error);
+                    }
+                    else {
+                        return $mol_fail_hidden(error);
+                    }
+                }
+            }
+            return $mol_fail(new $mol_data_error(`${val} is not any of variants`, {}, ...errors));
+        }, sub);
+    }
+    $.$mol_data_variant = $mol_data_variant;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for string and returns string type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_string_demo
+     */
+    $.$mol_data_string = (val) => {
+        if (typeof val === 'string')
+            return val;
+        return $mol_fail(new $mol_data_error(`${val} is not a string`));
+    };
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for undefined or passing given runtype.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_optional_demo
+     */
+    function $mol_data_optional(sub, fallback) {
+        return $mol_data_setup((val) => {
+            if (val === undefined) {
+                return fallback?.();
+            }
+            return sub(val);
+        }, { sub, fallback });
+    }
+    $.$mol_data_optional = $mol_data_optional;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for record of given fields with by its runtypes and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_record_demo
+     */
+    function $mol_data_record(sub) {
+        return $mol_data_setup((val) => {
+            let res = {};
+            for (const field in sub) {
+                try {
+                    res[field] =
+                        sub[field](val[field]);
+                }
+                catch (error) {
+                    if (error instanceof Promise)
+                        return $mol_fail_hidden(error);
+                    error.message = `[${JSON.stringify(field)}] ${error.message}`;
+                    return $mol_fail(error);
+                }
+            }
+            return res;
+        }, sub);
+    }
+    $.$mol_data_record = $mol_data_record;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for array of given runtype and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_array_demo
+     */
+    function $mol_data_array(sub) {
+        return $mol_data_setup((val) => {
+            if (!Array.isArray(val))
+                return $mol_fail(new $mol_data_error(`${val} is not an array`));
+            return val.map((item, index) => {
+                try {
+                    return sub(item);
+                }
+                catch (error) {
+                    if (error instanceof Promise)
+                        return $mol_fail_hidden(error);
+                    error.message = `[${index}] ${error.message}`;
+                    return $mol_fail(error);
+                }
+            });
+        }, sub);
+    }
+    $.$mol_data_array = $mol_data_array;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for boolean and returns boolean type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_boolean_demo
+     */
+    $.$mol_data_boolean = (val) => {
+        if (typeof val === 'boolean')
+            return val;
+        return $mol_fail(new $mol_data_error(`${val} is not a boolean`));
+    };
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    const syntax = new $mol_syntax2({
+        'filter': /!?=/,
+        'range_separator': /@/,
+        'fetch_open': /\(/,
+        'fetch_separator': /[:;&\/?#]/,
+        'fetch_close': /\)/,
+    });
+    function $hyoo_harp_from_string(uri) {
+        let parent = {};
+        let prev = null;
+        let stack = [parent];
+        let range = null;
+        let values = null;
+        function fail_at(offset) {
+            const uri_marked = uri.substring(0, offset) + '\u035C' + uri.substring(offset);
+            $mol_fail(new Error(`Unexpected token at ${offset} of "${uri_marked}"`));
+        }
+        syntax.parse(uri, {
+            '': (text, chunks, offset) => {
+                if (values) {
+                    text = decodeURIComponent(text);
+                    range = (range && range.length > 1)
+                        ? [range[0], range[1] + text]
+                        : [(range?.[0] ?? '') + text];
+                }
+                else {
+                    let [, order, name] = /^([+-]?)(.*)$/.exec(text);
+                    prev = parent[decodeURIComponent(name)] = {};
+                    if (order)
+                        prev['+'] = order === '+';
+                    stack.push(parent);
+                }
+            },
+            'filter': (filter, chinks, offset) => {
+                if (values) {
+                    if (range) {
+                        if (filter === '!=')
+                            range.push(range.pop() + '!');
+                        values.push(range);
+                        range = null;
+                    }
+                    else {
+                        range = [filter];
+                    }
+                }
+                else if (prev) {
+                    values = prev[filter] = [];
+                }
+                else {
+                    values = [];
+                    parent[''] = values;
+                }
+            },
+            'range_separator': (found, chunks, offset) => {
+                if (!values)
+                    fail_at(offset);
+                range = [range?.[0] ?? '', ''];
+            },
+            'fetch_open': (found, chunks, offset) => {
+                if (range) {
+                    range[range.length - 1] += found;
+                }
+                else {
+                    if (!prev)
+                        fail_at(offset);
+                    parent = prev;
+                    values = null;
+                    prev = null;
+                }
+            },
+            'fetch_separator': (found, chunks, offset) => {
+                if (range) {
+                    values.push(range);
+                    range = null;
+                }
+                parent = stack.pop();
+                values = null;
+                prev = null;
+            },
+            'fetch_close': (found) => {
+                if (range) {
+                    range[range.length - 1] += found;
+                }
+                else {
+                    parent = stack.pop();
+                    values = null;
+                    prev = null;
+                }
+            },
+        });
+        if (range)
+            values.push(range);
+        return stack[0];
+    }
+    $.$hyoo_harp_from_string = $hyoo_harp_from_string;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $hyoo_harp_to_string(query) {
+        return Object.entries(query).map(([field, harp]) => {
+            if (field === '+')
+                return '';
+            if (field === '=')
+                return '';
+            if (field === '!=')
+                return '';
+            if (!harp)
+                return '';
+            const harp2 = harp;
+            const order = harp2['+'] === true ? '+' : harp2['+'] === false ? '-' : '';
+            const filter = harp2['='] ? '=' : harp2['!='] ? '!=' : '';
+            const name = encodeURIComponent(field);
+            let values = (harp2['='] || harp2['!='] || []).map(([min, max]) => {
+                if (max === undefined || min === max)
+                    return encodeURIComponent(String(min)) + '=';
+                min = (min === undefined) ? '' : encodeURIComponent(String(min));
+                max = (max === undefined) ? '' : encodeURIComponent(String(max));
+                return `${min}@${max}=`;
+            }).join('');
+            let fetch = $hyoo_harp_to_string(harp);
+            if (fetch)
+                fetch = `(${fetch})`;
+            return `${order}${name}${filter}${values}${fetch}`;
+        }).filter(Boolean).join(';');
+    }
+    $.$hyoo_harp_to_string = $hyoo_harp_to_string;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const Int = $mol_data_pipe($mol_data_variant($mol_data_string, $mol_data_integer), Number);
+    function $hyoo_harp_scheme(sub, value = $mol_data_integer) {
+        const inner = $mol_data_optional($mol_data_record(sub));
+        const values = $mol_data_optional($mol_data_array($mol_data_array(value)));
+        const val = $mol_data_record({
+            ...sub,
+            '+': $mol_data_optional($mol_data_boolean),
+            '=': values,
+            '!=': values,
+            '_num': $mol_data_optional($mol_data_record({
+                '=': $mol_data_array($mol_data_array(Int))
+            })),
+            '_len': inner,
+            '_max': inner,
+            '_min': inner,
+            '_sum': inner,
+        });
+        return Object.assign(val, {
+            parse(str) {
+                return val($hyoo_harp_from_string(str));
+            },
+            build(query) {
+                return $hyoo_harp_to_string(query);
+            },
+        });
+    }
+    $.$hyoo_harp_scheme = $hyoo_harp_scheme;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_file_extensions = {
+        'css': 'text/css;charset=utf-8',
+        'csv': 'text/csv;charset=utf-8',
+        'htm': 'text/html;charset=utf-8',
+        'html': 'text/html;charset=utf-8',
+        'ics': 'text/calendar;charset=utf-8',
+        'js': 'text/javascript;charset=utf-8',
+        'jsx': 'text/javascript;charset=utf-8',
+        'md': 'text/plain;charset=utf-8',
+        'mjs': 'text/javascript;charset=utf-8',
+        'ts': 'text/typescript;charset=utf-8',
+        'tsx': 'text/typescript;charset=utf-8',
+        'txt': 'text/plain;charset=utf-8',
+        'aac': 'audio/aac',
+        'mid': 'audio/midi',
+        'midi': 'audio/midi',
+        'mp3': 'audio/mpeg',
+        'oga': 'audio/ogg',
+        'opus': 'audio/opus',
+        'wav': 'audio/wav',
+        'weba': 'audio/webm',
+        'apng': 'image/apng',
+        'avif': 'image/avif',
+        'bmp': 'image/bmp',
+        'gif': 'image/gif',
+        'ico': 'image/vnd.microsoft.icon',
+        'jpeg': 'image/jpeg',
+        'jpg': 'image/jpeg',
+        'png': 'image/png',
+        'svg': 'image/svg+xml',
+        'tiff': 'image/tiff',
+        'tif': 'image/tiff',
+        'webp': 'image/webp',
+        'avi': 'video/x-msvideo',
+        'mpeg': 'video/mpeg',
+        'mp4': 'video/mp4',
+        'ogv': 'video/ogg',
+        'webm': 'video/webm',
+        '3gp': 'video/3gpp',
+        '3g2': 'video/3gpp2',
+        'otf': 'font/otf',
+        'ttf': 'font/ttf',
+        'woff': 'font/woff',
+        'woff2': 'font/woff2',
+        'abw': 'application/x-abiword',
+        'arc': 'application/x-freearc',
+        'azw': 'application/vnd.amazon.ebook',
+        'bin': 'application/octet-stream',
+        'bz': 'application/x-bzip',
+        'bz2': 'application/x-bzip2',
+        'cda': 'application/x-cdf',
+        'crus': 'application/x-crus',
+        'csh': 'application/x-csh',
+        'doc': 'application/msword',
+        'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'eot': 'application/vnd.ms-fontobject',
+        'epub': 'application/epub+zip',
+        'gz': 'application/gzip',
+        'jar': 'application/java-archive',
+        'json': 'application/json',
+        'jsonld': 'application/ld+json',
+        'map': 'application/json',
+        'mpkg': 'application/vnd.apple.installer+xml',
+        'odp': 'application/vnd.oasis.opendocument.presentation',
+        'ods': 'application/vnd.oasis.opendocument.spreadsheet',
+        'odt': 'application/vnd.oasis.opendocument.text',
+        'ogx': 'application/ogg',
+        'pdf': 'application/pdf',
+        'php': 'application/x-httpd-php',
+        'ppt': 'application/vnd.ms-powerpoint',
+        'pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'rar': 'application/vnd.rar',
+        'rtf': 'application/rtf',
+        'sh': 'application/x-sh',
+        'tar': 'application/x-tar',
+        'tree': 'application/x-tree',
+        'vsd': 'application/vnd.visio',
+        'xhtml': 'application/xhtml+xml',
+        'xls': 'application/vnd.ms-excel',
+        'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'xml': 'application/xml',
+        'xul': 'application/vnd.mozilla.xul+xml',
+        'zip': 'application/zip',
+        '7z': 'application/x-7z-compressed',
+    };
+    $.$mol_file_extensions_mime = Object.fromEntries(Object.entries($.$mol_file_extensions).map(([ext, mime]) => [mime, ext]));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_file_csp = [
+        'Content-Security-Policy',
+        "sandbox; default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; form-action 'none'",
+    ];
+    $.$giper_baza_file_query = $hyoo_harp_scheme({
+        BAZA: $hyoo_harp_scheme({}),
+        file: $hyoo_harp_scheme({}, $mol_data_string),
+    });
+    class $giper_baza_file extends $giper_baza_dict.with({
+        /** File name */
+        Name: $giper_baza_atom_text,
+        /** File Content-Type */
+        Type: $giper_baza_atom_text,
+        /** File content in chunks - list of binaries */
+        Chunks: $giper_baza_list_bin,
+    }) {
+        /** Persistent URI to file content */
+        uri() {
+            const time = this.last_change()?.valueOf() ?? 0;
+            return `${this.name()}?BAZA:file=${this.link()};time=${time}`;
+        }
+        /** File name */
+        name(next) {
+            const name = this.Name(next)?.val(next);
+            if (name)
+                return name.replaceAll(/(\/|\.\.|:)/g, '_');
+            const ext = $mol_file_extensions_mime[this.type()] ?? 'bin';
+            return `${this.link()}.${ext}`;
+        }
+        /** Mime type */
+        type(next) {
+            return this.Type(next)?.val(next) ?? 'application/octet-stream';
+        }
+        /** Blob, File etc. */
+        blob(next) {
+            if (!next)
+                return new $mol_blob(this.chunks(), { type: this.type() });
+            const buffer = new Uint8Array($mol_wire_sync(next).arrayBuffer());
+            this.buffer(buffer);
+            this.type(next.type);
+            if (next instanceof $mol_dom_context.File)
+                this.name(next.name);
+            return next;
+        }
+        /** Solid byte buffer. */
+        buffer(next) {
+            if (next) {
+                const chunks = [];
+                for (let offset = 0; offset < next.byteLength;) {
+                    chunks.push(next.slice(offset, offset += 2 ** 15)); // split by 32 KB
+                }
+                this.chunks(chunks);
+                return next;
+            }
+            else {
+                const chunks = this.chunks();
+                const size = chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0);
+                const res = new Uint8Array(size);
+                let offset = 0;
+                for (const chunk of chunks) {
+                    res.set(chunk, offset);
+                    offset += chunk.byteLength;
+                }
+                return res;
+            }
+        }
+        chunks(next) {
+            return (this.Chunks(next)?.items(next)?.filter($mol_guard_defined) ?? []);
+        }
+        str(next, type = 'text/plain') {
+            if (next === undefined)
+                return $mol_charset_decode(this.buffer());
+            this.buffer($mol_charset_encode(next));
+            this.type(type);
+            return next;
+        }
+        json(next, type = 'application/json') {
+            if (next === undefined)
+                return JSON.parse(this.str());
+            this.str(JSON.stringify(next), type);
+            return next;
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_file.prototype, "uri", null);
+    $.$giper_baza_file = $giper_baza_file;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    if (typeof window === 'undefined') {
+        self.addEventListener('fetch', (event) => {
+            const url = new URL(event.request.url);
+            try {
+                var query = $giper_baza_file_query.parse(url.search);
+            }
+            catch {
+                return;
+            }
+            const id = query.file['=']?.[0][0];
+            if (!id)
+                return;
+            const link = $giper_baza_link.check(id);
+            if (!link)
+                return event.respondWith(new Response(null, { status: 400 }));
+            const file = $.$giper_baza_glob.Pawn(link, $giper_baza_file);
+            return event.respondWith($mol_wire_async(file).blob().then(blob => {
+                return new Response(blob, {
+                    status: file.filled() ? 200 : 404,
+                    statusText: file.filled() ? 'OK' : 'Not Found',
+                    headers: {
+                        'Content-Type': file.type(),
+                        'Content-Length': String(blob.size),
+                        'Cache-Control': 'private, immutable',
+                        'X-Content-Type-Options': 'nosniff',
+                        'X-Powered-By': '$giper_baza_file',
+                        ...Object.fromEntries([$giper_baza_file_csp]),
+                    },
+                });
+            }));
+        });
+    }
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Image processing. */
+    class $mol_picture extends $mol_object2 {
+        canvas;
+        constructor(canvas) {
+            super();
+            this.canvas = canvas;
+        }
+        get context() {
+            return this.canvas.getContext('2d');
+        }
+        get bitmap() {
+            return this.context.getImageData(0, 0, this.canvas.width, this.canvas.height);
+        }
+        static fit(image, width = Number.POSITIVE_INFINITY, height = width) {
+            if (image instanceof Blob)
+                image = $mol_wire_sync(URL).createObjectURL(image);
+            if (typeof image === 'string')
+                image = $mol_wire_sync(this).load(image);
+            let [w, h] = this.sizes(image);
+            if (w > width) {
+                h *= width / w;
+                w = width;
+            }
+            if (h > height) {
+                w *= height / h;
+                h = height;
+            }
+            return this.make(image, w, h);
+        }
+        static make(image, width, height = width) {
+            const canvas = $mol_dom_context.document.createElement('canvas');
+            Object.assign(canvas, { width, height });
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0, width, height);
+            return new this(canvas);
+        }
+        static sizes(image) {
+            if (image instanceof HTMLVideoElement)
+                return [
+                    image.videoWidth,
+                    image.videoHeight,
+                ];
+            if (image instanceof SVGImageElement)
+                return [
+                    image.width.baseVal.value,
+                    image.height.baseVal.value,
+                ];
+            return [
+                image.width,
+                image.height,
+            ];
+        }
+        static async load(uri) {
+            const image = new Image;
+            image.src = uri;
+            await new Promise((onload, onerror) => Object.assign(image, { onload, onerror }));
+            return image;
+        }
+        format(type, quality = .9) {
+            return new Promise(done => this.canvas.toBlob(done, type, quality));
+        }
+        url(type = 'image/webp', quality = .9) {
+            return this.canvas.toDataURL(type, quality);
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_picture.prototype, "format", null);
+    __decorate([
+        $mol_action
+    ], $mol_picture.prototype, "url", null);
+    __decorate([
+        $mol_action
+    ], $mol_picture, "fit", null);
+    $.$mol_picture = $mol_picture;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("giper/baza/rich/edit/edit.view.css", "[giper_baza_rich_edit] {\n\tmin-width: 0;\n\tflex-direction: column;\n\tflex: 1;\n\tborder-radius: var(--mol_gap_round);\n\tbackground-color: var(--mol_theme_field);\n}\n\n[giper_baza_rich_edit_enabled] {\n\toutline: 1px solid var(--mol_theme_line);\n}\n\n[giper_baza_rich_edit]:focus-within {\n\tz-index: var(--mol_layer_focus);\n\toutline: 1px solid var(--mol_theme_focus);\n}\n\n[giper_baza_rich_edit_tools] {\n\tborder-radius: var(--mol_gap_round);\n\tbottom: 0;\n}\n\n/* [giper_baza_rich_edit]:not(:focus-within) [giper_baza_rich_edit_tools] {\n\tdisplay: none;\n} */\n\n[giper_baza_rich_edit_content] {\n\tflex-direction: column;\n\tflex: 1;\n\twhite-space: pre-wrap;\n\toutline: none;\n\tpadding: var(--mol_gap_block);\n}\n\n[giper_baza_rich_edit_content] a {\n\tcolor: var(--mol_theme_control);\n\ttext-decoration: none;\n\tborder-radius: var(--mol_gap_round);\n}\n\n[giper_baza_rich_edit_content] a:hover {\n\tbackground: var(--mol_theme_card);\n\tbox-shadow: 0 0 0 .25rem var(--mol_theme_card);\n}\n\n[giper_baza_rich_edit_content] p {\n\tmargin: 0;\n\tpadding: var(--mol_gap_text);\n}\n\n[giper_baza_rich_edit_content] ul {\n\tmargin: 0;\n\tpadding: 0 0 0 1.5rem;\n}\n\n/* [giper_baza_rich_edit_content] ul > p:before {\n\tcontent: '• ';\n    color: var(--mol_theme_shade);\n\twidth: 0;\n    display: inline-flex;\n    white-space: pre;\n    flex-direction: row-reverse;\n} */\n\n[giper_baza_rich_edit_content] ol {\n\tmargin: 0;\n\tpadding: 0 0 0 1.5rem;\n\tcounter-reset: giper_baza_rich_edit_content_ol 0;\n}\n\n[giper_baza_rich_edit_content] ol > p:before {\n\tcounter-increment: giper_baza_rich_edit_content_ol 1;\n\tcontent: counters(giper_baza_rich_edit_content_ol, \".\") \". \";\n\tcolor: var(--mol_theme_shade);\n\twidth: 0;\n    display: inline-flex;\n    white-space: pre;\n    flex-direction: row-reverse;\n}\n\n[giper_baza_rich_edit_content] blockquote {\n\tmargin: var(--mol_gap_block);\n\tpadding: var(--mol_gap_block);\n\tbackground: var(--mol_theme_card);\n\tborder-radius: var(--mol_gap_round);\n}\n\n[giper_baza_rich_edit_content] pre {\n\tmargin: 0 var(--mol_gap_block);\n\tpadding: 0 var(--mol_gap_block);\n\tborder-radius: var(--mol_gap_round);\n\toverflow-x: auto;\n\tbox-shadow: inset 1px 0 var(--mol_theme_line);\n}\n\n[giper_baza_rich_edit_content] img {\n\tmax-width: 100%;\n\theight: auto;\n}\n\n[giper_baza_rich_edit_content] strong {\n\ttext-shadow: 0 0;\n\tfont-weight: normal;\n}\n\n[giper_baza_rich_edit_content] em {\n\tfont-style: italic;\n}\n\n[giper_baza_rich_edit_content] ins {\n\ttext-decoration: none;\n\tcolor: var(--mol_theme_special);\n}\n\n[giper_baza_rich_edit_content] del {\n\ttext-decoration: none;\n\tcolor: var(--mol_theme_shade);\n}\n\n[giper_baza_rich_edit_content] code {\n\tfont-family: monospace;\n}\n\n[giper_baza_rich_edit_content] hr {\n\tmargin: var(--mol_gap_block);\n\tborder: none;\n\tbox-shadow: 0 -1px 0 0px var(--mol_theme_line);\n    height: 1px;\n}\n\n[giper_baza_rich_edit_content] section {\n\tpadding: 0;\n\tmargin: 0;\n}\n\n[giper_baza_rich_edit_content] section > p:first-child {\n\tfont-size: 2rem;\n\tline-height: 3rem;\n\tfont-weight: normal;\n\tletter-spacing: 2px;\n}\n\n[giper_baza_rich_edit_content] section section > p:first-child {\n\tfont-size: 1.75rem;\n\tline-height: 3rem;\n}\n\n[giper_baza_rich_edit_content] section section section > p:first-child {\n\tfont-size: 1.5rem;\n\tline-height: 3rem;\n}\n\n[giper_baza_rich_edit_content] section section section section > p:first-child {\n\tfont-size: 1.25rem;\n\tline-height: 3rem;\n}\n\n[giper_baza_rich_edit_content] section section section section section > p:first-child {\n\tfont-size: 1.25rem;\n\tline-height: 3rem;\n\tfont-style: italic;\n}\n\n[giper_baza_rich_edit_content] section:not(:last-child) {\n\tbox-shadow: 0 1px 0 0 var(--mol_theme_line);\n}\n\n[giper_baza_rich_edit_content] section:not(:last-child) {\n\tpadding-bottom: var(--mol_gap_block);\n\tmargin-bottom: var(--mol_gap_block);\n\tbox-shadow: 0 1px 0 0 var(--mol_theme_line);\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -30725,8 +31867,14 @@ var $;
             }
             sub() {
                 return [
-                    ...this.enabled() ? [this.Tools()] : [],
                     this.Content(),
+                    ...this.enabled() ? [this.Tools()] : [],
+                ];
+            }
+            tools() {
+                return [
+                    // ... this.search_active() ? [ this.Search_panel() ] : [],
+                    this.Main(),
                 ];
             }
             content() {
@@ -30826,53 +31974,53 @@ var $;
             // 	} ) )
             // 	obs.observe( this.Body(), { attributes: true, childList: true, subtree: true, characterData: true } )
             // }
-            block_wrap(Type, event) {
+            blocks_selected() {
                 const sel = $mol_dom_range.from_selection();
-                if (!sel.is_empty())
-                    return;
-                let box = sel.container();
-                if (box.nodeType !== box.ELEMENT_NODE)
-                    box = box.parentNode;
-                while (box) {
-                    if (box === this.Content().dom_node()) {
-                        $mol_dom_range.inside(box).surround($mol_jsx("p", null)).surround($mol_jsx(Type, null));
-                        break;
-                    }
-                    if (box.localName === 'p') {
-                        $mol_dom_range.around(box).surround($mol_jsx(Type, null));
-                        break;
-                    }
-                    box = box.parentNode;
-                }
+                const node = sel.container();
+                const box = node.nodeType === node.ELEMENT_NODE ? node : node.parentElement;
+                const paragraph = box.closest('p');
+                return paragraph ? $mol_dom_range.around(paragraph) : sel.lifted();
+            }
+            block_wrap(Type, event) {
+                this.blocks_selected().surround($mol_jsx(Type, null));
                 this.selection_load();
                 this.save();
                 event.preventDefault();
             }
+            block_rewrap(event) {
+                const range = this.blocks_selected();
+                const box = range.container();
+                const root = this.Content().dom_node();
+                const fractal = ['ol', 'pre'];
+                const type = box.localName;
+                this.block_wrap(fractal.includes(type) ? type : 'ul', event);
+            }
             block_unwrap(event) {
-                const sel = $mol_dom_range.from_selection();
-                if (!sel.is_empty())
+                event.preventDefault();
+                const range = this.blocks_selected();
+                const root = this.Content().dom_node();
+                const container = range.container();
+                if (container === root)
                     return;
-                let box = sel.container();
-                if (box.nodeType !== box.ELEMENT_NODE)
-                    box = box.parentNode;
-                while (box) {
-                    if (box === this.Content().dom_node())
-                        return;
-                    if (box.localName === 'p') {
-                        const parent = box.parentNode;
-                        if (parent === this.Content().dom_node())
-                            return;
-                        // $mol_dom_range.around( box ).split() ???
-                        while (parent.firstChild)
-                            parent.parentNode.insertBefore(parent.firstChild, parent);
-                        parent.remove();
-                        break;
+                if (range.anchor.pos !== 0) {
+                    const prev = container.cloneNode();
+                    while (range.anchor.node.previousSibling) {
+                        prev.insertBefore(range.anchor.node.previousSibling, prev.firstChild);
                     }
-                    box = box.parentNode;
+                    prev.insertBefore(range.anchor.node, null);
+                    container.before(prev);
                 }
+                if (range.extend.node.nextSibling) {
+                    const next = container.cloneNode();
+                    while (range.extend.node.nextSibling)
+                        next.appendChild(range.extend.node.nextSibling);
+                    container.after(next);
+                }
+                while (container.firstChild)
+                    container.before(container.firstChild);
+                container.remove();
                 this.selection_load();
                 this.save();
-                event.preventDefault();
             }
             /** Wraps selecion to given element type. */
             inline_toggle(Type, event) {
@@ -30902,10 +32050,36 @@ var $;
                 this.save();
                 event.preventDefault();
             }
+            attach_files(files) {
+                const blob = files[0];
+                const area = this.pawn().land().area_make();
+                const file = area.Data($giper_baza_file);
+                if (blob.size > 1024 ** 2)
+                    return []; // 1MB limit
+                if (blob.type.startsWith('image/')) {
+                    file.type(blob.type);
+                    file.name(blob.name);
+                    file.buffer($mol_wire_sync(blob).bytes());
+                    file.land().units_saving();
+                    const img = $mol_wire_sync($mol_picture).load(file.uri());
+                    const [width, height] = $mol_picture.sizes(img);
+                    const sel = $mol_dom_range.from_selection();
+                    sel.paste($mol_jsx("img", { src: file.uri(), width: width, height: height }));
+                }
+                this.selection_load();
+                this.save();
+                return [];
+            }
             paste(event) {
+                event.preventDefault();
+                const trans = $mol_dom_event.wrap(event).transfer();
+                if (trans.files().length) {
+                    this.attach_files([trans.files().item(0)]);
+                    return;
+                }
                 const sel = $mol_dom_range.from_selection();
-                const html = event.clipboardData.getData('text/html');
-                const text = event.clipboardData.getData('text/plain');
+                const html = trans.get('text/html');
+                const text = trans.get('text/plain');
                 let url = true;
                 try {
                     new URL(text);
@@ -30927,7 +32101,6 @@ var $;
                 }
                 this.selection_load();
                 this.save();
-                event?.preventDefault();
             }
             hover(event) {
                 this.editable(event.ctrlKey ? 'false' : null);
@@ -30939,6 +32112,9 @@ var $;
         __decorate([
             $mol_mem
         ], $giper_baza_rich_edit.prototype, "sub", null);
+        __decorate([
+            $mol_mem
+        ], $giper_baza_rich_edit.prototype, "tools", null);
         __decorate([
             $mol_mem
         ], $giper_baza_rich_edit.prototype, "content", null);
@@ -31611,6 +32787,7 @@ var $;
     var $$;
     (function ($$) {
         $mol_style_define($giper_baza_flex_field, {
+            minWidth: 0,
             flex: {
                 grow: 1,
                 shrink: 1,
@@ -31681,6 +32858,27 @@ var $;
 			if(next !== undefined) return next;
 			return true;
 		}
+		field_uri(id){
+			return "";
+		}
+		Field_link_icon(id){
+			const obj = new this.$.$mol_icon_link_variant();
+			return obj;
+		}
+		Field_link(id){
+			const obj = new this.$.$mol_link();
+			(obj.uri) = () => ((this.field_uri(id)));
+			(obj.sub) = () => ([(this.Field_link_icon(id))]);
+			return obj;
+		}
+		field_tools(id){
+			return [(this.Field_link(id))];
+		}
+		Field_tools(id){
+			const obj = new this.$.$mol_bar();
+			(obj.sub) = () => ((this.field_tools(id)));
+			return obj;
+		}
 		field_pawn(id, next){
 			if(next !== undefined) return next;
 			const obj = new this.$.$giper_baza_pawn();
@@ -31709,6 +32907,7 @@ var $;
 			const obj = new this.$.$mol_expander();
 			(obj.title) = () => ((this.field_name(id)));
 			(obj.expanded) = (next) => ((this.field_expanded(id, next)));
+			(obj.Tools) = () => ((this.Field_tools(id)));
 			(obj.content) = () => ([(this.Field_content(id))]);
 			return obj;
 		}
@@ -31728,6 +32927,9 @@ var $;
 		}
 	};
 	($mol_mem_key(($.$giper_baza_flex_form.prototype), "field_expanded"));
+	($mol_mem_key(($.$giper_baza_flex_form.prototype), "Field_link_icon"));
+	($mol_mem_key(($.$giper_baza_flex_form.prototype), "Field_link"));
+	($mol_mem_key(($.$giper_baza_flex_form.prototype), "Field_tools"));
 	($mol_mem_key(($.$giper_baza_flex_form.prototype), "field_pawn"));
 	($mol_mem_key(($.$giper_baza_flex_form.prototype), "field_prop"));
 	($mol_mem_key(($.$giper_baza_flex_form.prototype), "Field_control"));
@@ -31762,6 +32964,14 @@ var $;
             field_name(prop) {
                 return prop.name();
             }
+            field_tools(prop) {
+                return [
+                    ...this.field_pawn(prop) ? [this.Field_link(prop)] : []
+                ];
+            }
+            field_uri(prop) {
+                return this.$.$mol_state_arg.link({ link: (this.field_pawn(prop) ?? this.pawn()).link().str });
+            }
             field_pawn(prop, auto) {
                 return this.pawn().cast($giper_baza_dict).dive(prop.Path(auto)?.val() ?? prop.link(), $giper_baza_pawn, auto);
             }
@@ -31778,6 +32988,9 @@ var $;
         __decorate([
             $mol_mem
         ], $giper_baza_flex_form.prototype, "fields", null);
+        __decorate([
+            $mol_mem_key
+        ], $giper_baza_flex_form.prototype, "field_tools", null);
         $$.$giper_baza_flex_form = $giper_baza_flex_form;
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
@@ -32642,135 +33855,6 @@ var $;
         }
         $$.$giper_baza_land_grab = $giper_baza_land_grab;
     })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$mol_icon_upload) = class $mol_icon_upload extends ($.$mol_icon) {
-		path(){
-			return "M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_button_open) = class $mol_button_open extends ($.$mol_button_minor) {
-		Icon(){
-			const obj = new this.$.$mol_icon_upload();
-			return obj;
-		}
-		files(next){
-			if(next !== undefined) return next;
-			return [];
-		}
-		files_handled(next){
-			return (this.files(next));
-		}
-		accept(){
-			return "";
-		}
-		multiple(){
-			return true;
-		}
-		Native(){
-			const obj = new this.$.$mol_button_open_native();
-			(obj.files) = (next) => ((this.files_handled(next)));
-			(obj.accept) = () => ((this.accept()));
-			(obj.multiple) = () => ((this.multiple()));
-			return obj;
-		}
-		sub(){
-			return [(this.Icon()), (this.Native())];
-		}
-	};
-	($mol_mem(($.$mol_button_open.prototype), "Icon"));
-	($mol_mem(($.$mol_button_open.prototype), "files"));
-	($mol_mem(($.$mol_button_open.prototype), "Native"));
-	($.$mol_button_open_native) = class $mol_button_open_native extends ($.$mol_view) {
-		accept(){
-			return "";
-		}
-		multiple(){
-			return true;
-		}
-		picked(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		dom_name(){
-			return "input";
-		}
-		files(next){
-			if(next !== undefined) return next;
-			return [];
-		}
-		attr(){
-			return {
-				"type": "file", 
-				"accept": (this.accept()), 
-				"multiple": (this.multiple())
-			};
-		}
-		event(){
-			return {"change": (next) => (this.picked(next))};
-		}
-	};
-	($mol_mem(($.$mol_button_open_native.prototype), "picked"));
-	($mol_mem(($.$mol_button_open_native.prototype), "files"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $mol_button_open extends $.$mol_button_open {
-            files_handled(next) {
-                try {
-                    const files = this.files(next);
-                    this.status([null]);
-                    return files;
-                }
-                catch (error) {
-                    // Calling actions from catch section, if throwing promise breaks idempotency
-                    Promise.resolve().then(() => this.status([error]));
-                    $mol_fail_hidden(error);
-                }
-            }
-        }
-        $$.$mol_button_open = $mol_button_open;
-        /**
-         * File open button
-         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_button_demo
-         */
-        class $mol_button_open_native extends $.$mol_button_open_native {
-            dom_node() {
-                return super.dom_node();
-            }
-            picked() {
-                const files = this.dom_node().files;
-                if (!files || !files.length)
-                    return;
-                this.files([...files]);
-            }
-        }
-        $$.$mol_button_open_native = $mol_button_open_native;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/button/open/open.view.css", "[mol_button_open_native] {\n\tposition: absolute;\n\tleft: 0;\n\ttop: -100%;\n\twidth: 100%;\n\theight: 200%;\n\tcursor: pointer;\n\topacity: 0;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -35431,10 +36515,14 @@ var $;
 			const obj = new this.$.$giper_baza_status();
 			return obj;
 		}
+		info_page(next){
+			if(next !== undefined) return next;
+			return "https://page.hyoo.ru/#!=sy2u0y_9rb8zj";
+		}
 		Info(){
 			const obj = new this.$.$mol_frame();
 			(obj.title) = () => ("💨 Giper Encyclopedy");
-			(obj.uri) = () => ("https://page.hyoo.ru/#!=sy2u0y_9rb8zj");
+			(obj.uri) = (next) => ((this.info_page(next)));
 			return obj;
 		}
 		Glob(){
@@ -35475,6 +36563,7 @@ var $;
 	};
 	($mol_mem(($.$giper_baza_app.prototype), "Source"));
 	($mol_mem(($.$giper_baza_app.prototype), "Status"));
+	($mol_mem(($.$giper_baza_app.prototype), "info_page"));
 	($mol_mem(($.$giper_baza_app.prototype), "Info"));
 	($mol_mem(($.$giper_baza_app.prototype), "Glob"));
 	($mol_mem(($.$giper_baza_app.prototype), "Stat"));
@@ -35495,6 +36584,9 @@ var $;
             auto() {
                 this.$.$giper_baza_glob.home();
                 return [];
+            }
+            info_page(next) {
+                return this.$.$mol_state_arg.value('page', next) ?? super.info_page();
             }
         }
         __decorate([
@@ -37204,7 +38296,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/builderui/theme.css", "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');\n\n:root {\n\t--bog_builderui_font_body: 'Inter', system-ui, sans-serif;\n\t--bog_builderui_font_head: 'Inter', system-ui, sans-serif;\n\t--bog_builderui_radius: 0.5rem;\n}\n\n/* ============================================================\n   RADIUS PRESETS\n   ============================================================ */\n[bog_builderui_radius=\"none\"] { --bog_builderui_radius: 0; }\n[bog_builderui_radius=\"small\"] { --bog_builderui_radius: 0.25rem; }\n[bog_builderui_radius=\"medium\"] { --bog_builderui_radius: 0.5rem; }\n[bog_builderui_radius=\"large\"] { --bog_builderui_radius: 1rem; }\n\n/* ============================================================\n   BODY FONT\n   ============================================================ */\n[bog_builderui_font_body=\"inter\"] { --bog_builderui_font_body: 'Inter', system-ui, sans-serif; }\n[bog_builderui_font_body=\"manrope\"] { --bog_builderui_font_body: 'Manrope', system-ui, sans-serif; }\n[bog_builderui_font_body=\"dm-sans\"] { --bog_builderui_font_body: 'DM Sans', system-ui, sans-serif; }\n[bog_builderui_font_body=\"eb-garamond\"] { --bog_builderui_font_body: 'EB Garamond', Georgia, serif; }\n\n/* ============================================================\n   HEADING FONT\n   ============================================================ */\n[bog_builderui_font_head=\"inter\"] { --bog_builderui_font_head: 'Inter', system-ui, sans-serif; }\n[bog_builderui_font_head=\"manrope\"] { --bog_builderui_font_head: 'Manrope', system-ui, sans-serif; }\n[bog_builderui_font_head=\"dm-sans\"] { --bog_builderui_font_head: 'DM Sans', system-ui, sans-serif; }\n[bog_builderui_font_head=\"eb-garamond\"] { --bog_builderui_font_head: 'EB Garamond', Georgia, serif; }\n\n/* ============================================================\n   BASE COLORS (neutral palette)\n   Vars: back, card, field, text, shade, line, hover\n   ============================================================ */\n\n/* === Slate (default) === */\n:root,\n[bog_builderui_base=\"slate\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"slate\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #020817;\n\t--bog_builderui_card: #0f172a;\n\t--bog_builderui_field: #1e293b;\n\t--bog_builderui_text: #f8fafc;\n\t--bog_builderui_shade: #94a3b8;\n\t--bog_builderui_line: #1e293b;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"slate\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #ffffff;\n\t--bog_builderui_card: #f8fafc;\n\t--bog_builderui_field: #f1f5f9;\n\t--bog_builderui_text: #0f172a;\n\t--bog_builderui_shade: #64748b;\n\t--bog_builderui_line: #e2e8f0;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* === Stone === */\n[bog_builderui_base=\"stone\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"stone\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #0c0a09;\n\t--bog_builderui_card: #1c1917;\n\t--bog_builderui_field: #292524;\n\t--bog_builderui_text: #fafaf9;\n\t--bog_builderui_shade: #a8a29e;\n\t--bog_builderui_line: #292524;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"stone\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #fafaf9;\n\t--bog_builderui_card: #ffffff;\n\t--bog_builderui_field: #f5f5f4;\n\t--bog_builderui_text: #0c0a09;\n\t--bog_builderui_shade: #78716c;\n\t--bog_builderui_line: #e7e5e4;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* === Zinc === */\n[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #09090b;\n\t--bog_builderui_card: #18181b;\n\t--bog_builderui_field: #27272a;\n\t--bog_builderui_text: #fafafa;\n\t--bog_builderui_shade: #a1a1aa;\n\t--bog_builderui_line: #27272a;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #ffffff;\n\t--bog_builderui_card: #fafafa;\n\t--bog_builderui_field: #f4f4f5;\n\t--bog_builderui_text: #09090b;\n\t--bog_builderui_shade: #71717a;\n\t--bog_builderui_line: #e4e4e7;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* === Gray === */\n[bog_builderui_base=\"gray\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"gray\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #030712;\n\t--bog_builderui_card: #111827;\n\t--bog_builderui_field: #1f2937;\n\t--bog_builderui_text: #f9fafb;\n\t--bog_builderui_shade: #9ca3af;\n\t--bog_builderui_line: #1f2937;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"gray\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #ffffff;\n\t--bog_builderui_card: #f9fafb;\n\t--bog_builderui_field: #f3f4f6;\n\t--bog_builderui_text: #030712;\n\t--bog_builderui_shade: #6b7280;\n\t--bog_builderui_line: #e5e7eb;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* ============================================================\n   SYSTEM MODE — the reader has picked no theme, so the OS decides.\n\n   Without this, a page can only be light or dark once JavaScript has\n   run and set `lights`. A prerendered page therefore ships whatever\n   the snapshot was taken in, and a reader whose system is dark gets a\n   bright flash on every cold load. With `lights=\"system\"` in the\n   markup, CSS alone paints the first frame correctly.\n\n   The rules above already give system mode the dark palette; this\n   block flips it to light when the OS asks for light. An explicit\n   `lights=\"light\"` / `lights=\"dark\"` carries the same specificity and\n   a different attribute value, so a deliberate choice is untouched.\n   ============================================================ */\n@media (prefers-color-scheme: light) {\n\t[bog_builderui_base=\"slate\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #ffffff;\n\t\t--bog_builderui_card: #f8fafc;\n\t\t--bog_builderui_field: #f1f5f9;\n\t\t--bog_builderui_text: #0f172a;\n\t\t--bog_builderui_shade: #64748b;\n\t\t--bog_builderui_line: #e2e8f0;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n\t[bog_builderui_base=\"stone\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #fafaf9;\n\t\t--bog_builderui_card: #ffffff;\n\t\t--bog_builderui_field: #f5f5f4;\n\t\t--bog_builderui_text: #0c0a09;\n\t\t--bog_builderui_shade: #78716c;\n\t\t--bog_builderui_line: #e7e5e4;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n\t[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #ffffff;\n\t\t--bog_builderui_card: #fafafa;\n\t\t--bog_builderui_field: #f4f4f5;\n\t\t--bog_builderui_text: #09090b;\n\t\t--bog_builderui_shade: #71717a;\n\t\t--bog_builderui_line: #e4e4e7;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n\t[bog_builderui_base=\"gray\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #ffffff;\n\t\t--bog_builderui_card: #f9fafb;\n\t\t--bog_builderui_field: #f3f4f6;\n\t\t--bog_builderui_text: #030712;\n\t\t--bog_builderui_shade: #6b7280;\n\t\t--bog_builderui_line: #e5e7eb;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n}\n\n/* ============================================================\n   ACCENT THEMES (vars: control, focus, current, special)\n   ============================================================ */\n\n:root,\n[bog_builderui_theme=\"sky\"] {\n\t--bog_builderui_control: #0ea5e9;\n\t--bog_builderui_focus: #38bdf8;\n\t--bog_builderui_current: #06b6d4;\n\t--bog_builderui_special: #6366f1;\n}\n[bog_builderui_theme=\"rose\"] {\n\t--bog_builderui_control: #f43f5e;\n\t--bog_builderui_focus: #fb7185;\n\t--bog_builderui_current: #ec4899;\n\t--bog_builderui_special: #f97316;\n}\n[bog_builderui_theme=\"violet\"] {\n\t--bog_builderui_control: #8b5cf6;\n\t--bog_builderui_focus: #a78bfa;\n\t--bog_builderui_current: #6366f1;\n\t--bog_builderui_special: #d946ef;\n}\n[bog_builderui_theme=\"emerald\"] {\n\t--bog_builderui_control: #10b981;\n\t--bog_builderui_focus: #34d399;\n\t--bog_builderui_current: #14b8a6;\n\t--bog_builderui_special: #84cc16;\n}\n[bog_builderui_theme=\"amber\"] {\n\t--bog_builderui_control: #f59e0b;\n\t--bog_builderui_focus: #fbbf24;\n\t--bog_builderui_current: #f97316;\n\t--bog_builderui_special: #eab308;\n}\n\n/* ============================================================\n   Bridge to --mol_theme_* so stock $mol components ($mol_chart,\n   $mol_button, $mol_string) pick up our palette automatically.\n   ============================================================ */\n:where([bog_builderui_lights]) {\n\t--mol_theme_back: var(--bog_builderui_back);\n\t--mol_theme_card: var(--bog_builderui_card);\n\t--mol_theme_field: var(--bog_builderui_field);\n\t--mol_theme_hover: var(--bog_builderui_hover);\n\t--mol_theme_text: var(--bog_builderui_text);\n\t--mol_theme_shade: var(--bog_builderui_shade);\n\t--mol_theme_line: var(--bog_builderui_line);\n\t--mol_theme_focus: var(--bog_builderui_focus);\n\t--mol_theme_control: var(--bog_builderui_control);\n\t--mol_theme_current: var(--bog_builderui_current);\n\t--mol_theme_special: var(--bog_builderui_special);\n}\n\n/* ============================================================\n   CHART COLOR — independent accent for the chart bar/line\n   ============================================================ */\n:root,\n[bog_builderui_chart=\"blue\"] { --bog_builderui_chart: #3b82f6; }\n[bog_builderui_chart=\"green\"] { --bog_builderui_chart: #10b981; }\n[bog_builderui_chart=\"red\"] { --bog_builderui_chart: #ef4444; }\n[bog_builderui_chart=\"yellow\"] { --bog_builderui_chart: #eab308; }\n[bog_builderui_chart=\"purple\"] { --bog_builderui_chart: #a855f7; }\n\n/* ============================================================\n   Popover for $bog_builderui_select (style the $mol_pop bubble\n   when it sits inside our scope or carries our marker)\n   ============================================================ */\n[bog_builderui_lights] [mol_pop_bubble],\n[bog_builderui_pop] {\n\tbackground-color: var(--bog_builderui_card);\n\tborder: 1px solid var(--bog_builderui_line);\n\tborder-radius: var(--bog_builderui_radius);\n\tbox-shadow: 0 10px 30px #00000059;\n\tpadding: 0.375rem;\n\tgap: 0.125rem;\n\tmin-width: 14rem;\n\toverflow: hidden;\n}\n\n[bog_builderui_lights] [mol_select_filter] {\n\tdisplay: none;\n}\n\n[bog_builderui_lights] [mol_select_option_row] {\n\tborder-radius: calc(var(--bog_builderui_radius) - 2px);\n\tpadding: 0.5rem 0.75rem;\n\tcolor: var(--bog_builderui_text);\n\tfont-family: var(--bog_builderui_font_body);\n\tfont-size: 0.9rem;\n\tbackground-color: transparent;\n}\n\n[bog_builderui_lights] [mol_select_option_row]:hover {\n\tbackground-color: var(--bog_builderui_hover);\n}\n\n[bog_builderui_lights] [mol_select_option_label] {\n\tpadding: 0;\n\tcolor: inherit;\n}\n\n[bog_builderui_lights] [mol_select_no_options] {\n\tcolor: var(--bog_builderui_shade);\n\tpadding: 0.5rem 0.75rem;\n}\n\n[bog_builderui_lights] [bog_builderui_select] [mol_select_trigger] {\n\tgap: 0.5rem;\n\tpadding: 0 0.25rem 0 0;\n}\n[bog_builderui_lights] [bog_builderui_select] [mol_select_trigger] > * {\n\tmargin-right: 0;\n}\n\n/* ============================================================\n   Skeleton — any $mol_view in pending state gets a pulsing surface\n   ============================================================ */\n@keyframes bog_builderui_skeleton_pulse {\n\t0%, 100% { opacity: 1; }\n\t50% { opacity: 0.5; }\n}\n\n[bog_builderui_lights] [mol_view][mol_view_error=\"Promise\"],\n[bog_builderui_lights] [mol_view][mol_view_error=\"$mol_promise_blocker\"] {\n\tborder-radius: var(--bog_builderui_radius);\n\tbackground-color: var(--bog_builderui_field);\n\tcolor: transparent;\n\tanimation: bog_builderui_skeleton_pulse 1.6s ease-in-out infinite;\n}\n\n/* ============================================================\n   Tooltip surface\n   ============================================================ */\n[bog_builderui_lights] [bog_builderui_tooltip] [mol_pop_bubble] {\n\tbackground-color: var(--bog_builderui_text);\n\tcolor: var(--bog_builderui_back);\n\tborder: none;\n\tborder-radius: calc(var(--bog_builderui_radius) - 2px);\n\tpadding: 0.375rem 0.625rem;\n\tfont-family: var(--bog_builderui_font_body);\n\tfont-size: 0.8rem;\n\tbox-shadow: 0 4px 12px #0000004d;\n\tmin-width: 0;\n}\n\n\n[bog_builderui_lights] input,\n[bog_builderui_lights] textarea,\n[bog_builderui_lights] select {\n\tfont-size: max( 16px, 1rem );\n}\n");
+    $mol_style_attach("bog/builderui/theme.css", "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');\n\n:root {\n\t--bog_builderui_font_body: 'Inter', system-ui, sans-serif;\n\t--bog_builderui_font_head: 'Inter', system-ui, sans-serif;\n\t--bog_builderui_radius: 0.5rem;\n}\n\n/* ============================================================\n   RADIUS PRESETS\n   ============================================================ */\n[bog_builderui_radius=\"none\"] { --bog_builderui_radius: 0; }\n[bog_builderui_radius=\"small\"] { --bog_builderui_radius: 0.25rem; }\n[bog_builderui_radius=\"medium\"] { --bog_builderui_radius: 0.5rem; }\n[bog_builderui_radius=\"large\"] { --bog_builderui_radius: 1rem; }\n\n/* ============================================================\n   BODY FONT\n   ============================================================ */\n[bog_builderui_font_body=\"inter\"] { --bog_builderui_font_body: 'Inter', system-ui, sans-serif; }\n[bog_builderui_font_body=\"manrope\"] { --bog_builderui_font_body: 'Manrope', system-ui, sans-serif; }\n[bog_builderui_font_body=\"dm-sans\"] { --bog_builderui_font_body: 'DM Sans', system-ui, sans-serif; }\n[bog_builderui_font_body=\"eb-garamond\"] { --bog_builderui_font_body: 'EB Garamond', Georgia, serif; }\n\n/* ============================================================\n   HEADING FONT\n   ============================================================ */\n[bog_builderui_font_head=\"inter\"] { --bog_builderui_font_head: 'Inter', system-ui, sans-serif; }\n[bog_builderui_font_head=\"manrope\"] { --bog_builderui_font_head: 'Manrope', system-ui, sans-serif; }\n[bog_builderui_font_head=\"dm-sans\"] { --bog_builderui_font_head: 'DM Sans', system-ui, sans-serif; }\n[bog_builderui_font_head=\"eb-garamond\"] { --bog_builderui_font_head: 'EB Garamond', Georgia, serif; }\n\n/* ============================================================\n   BASE COLORS (neutral palette)\n   Vars: back, card, field, text, shade, line, hover\n   ============================================================ */\n\n/* === Slate (default) === */\n:root,\n[bog_builderui_base=\"slate\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"slate\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #020817;\n\t--bog_builderui_card: #0f172a;\n\t--bog_builderui_field: #1e293b;\n\t--bog_builderui_text: #f8fafc;\n\t--bog_builderui_shade: #94a3b8;\n\t--bog_builderui_line: #1e293b;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"slate\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #ffffff;\n\t--bog_builderui_card: #f8fafc;\n\t--bog_builderui_field: #f1f5f9;\n\t--bog_builderui_text: #0f172a;\n\t--bog_builderui_shade: #64748b;\n\t--bog_builderui_line: #e2e8f0;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* === Stone === */\n[bog_builderui_base=\"stone\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"stone\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #0c0a09;\n\t--bog_builderui_card: #1c1917;\n\t--bog_builderui_field: #292524;\n\t--bog_builderui_text: #fafaf9;\n\t--bog_builderui_shade: #a8a29e;\n\t--bog_builderui_line: #292524;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"stone\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #fafaf9;\n\t--bog_builderui_card: #ffffff;\n\t--bog_builderui_field: #f5f5f4;\n\t--bog_builderui_text: #0c0a09;\n\t--bog_builderui_shade: #78716c;\n\t--bog_builderui_line: #e7e5e4;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* === Zinc === */\n[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #09090b;\n\t--bog_builderui_card: #18181b;\n\t--bog_builderui_field: #27272a;\n\t--bog_builderui_text: #fafafa;\n\t--bog_builderui_shade: #a1a1aa;\n\t--bog_builderui_line: #27272a;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #ffffff;\n\t--bog_builderui_card: #fafafa;\n\t--bog_builderui_field: #f4f4f5;\n\t--bog_builderui_text: #09090b;\n\t--bog_builderui_shade: #71717a;\n\t--bog_builderui_line: #e4e4e7;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* === Gray === */\n[bog_builderui_base=\"gray\"][bog_builderui_lights=\"dark\"],\n[bog_builderui_base=\"gray\"][bog_builderui_lights=\"system\"] {\n\t--bog_builderui_back: #030712;\n\t--bog_builderui_card: #111827;\n\t--bog_builderui_field: #1f2937;\n\t--bog_builderui_text: #f9fafb;\n\t--bog_builderui_shade: #9ca3af;\n\t--bog_builderui_line: #1f2937;\n\t--bog_builderui_hover: #ffffff0d;\n}\n[bog_builderui_base=\"gray\"][bog_builderui_lights=\"light\"] {\n\t--bog_builderui_back: #ffffff;\n\t--bog_builderui_card: #f9fafb;\n\t--bog_builderui_field: #f3f4f6;\n\t--bog_builderui_text: #030712;\n\t--bog_builderui_shade: #6b7280;\n\t--bog_builderui_line: #e5e7eb;\n\t--bog_builderui_hover: #0000000a;\n}\n\n/* ============================================================\n   SYSTEM MODE — the reader has picked no theme, so the OS decides.\n\n   Without this, a page can only be light or dark once JavaScript has\n   run and set `lights`. A prerendered page therefore ships whatever\n   the snapshot was taken in, and a reader whose system is dark gets a\n   bright flash on every cold load. With `lights=\"system\"` in the\n   markup, CSS alone paints the first frame correctly.\n\n   The rules above already give system mode the dark palette; this\n   block flips it to light when the OS asks for light. An explicit\n   `lights=\"light\"` / `lights=\"dark\"` carries the same specificity and\n   a different attribute value, so a deliberate choice is untouched.\n   ============================================================ */\n@media (prefers-color-scheme: light) {\n\t[bog_builderui_base=\"slate\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #ffffff;\n\t\t--bog_builderui_card: #f8fafc;\n\t\t--bog_builderui_field: #f1f5f9;\n\t\t--bog_builderui_text: #0f172a;\n\t\t--bog_builderui_shade: #64748b;\n\t\t--bog_builderui_line: #e2e8f0;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n\t[bog_builderui_base=\"stone\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #fafaf9;\n\t\t--bog_builderui_card: #ffffff;\n\t\t--bog_builderui_field: #f5f5f4;\n\t\t--bog_builderui_text: #0c0a09;\n\t\t--bog_builderui_shade: #78716c;\n\t\t--bog_builderui_line: #e7e5e4;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n\t[bog_builderui_base=\"zinc\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #ffffff;\n\t\t--bog_builderui_card: #fafafa;\n\t\t--bog_builderui_field: #f4f4f5;\n\t\t--bog_builderui_text: #09090b;\n\t\t--bog_builderui_shade: #71717a;\n\t\t--bog_builderui_line: #e4e4e7;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n\t[bog_builderui_base=\"gray\"][bog_builderui_lights=\"system\"] {\n\t\t--bog_builderui_back: #ffffff;\n\t\t--bog_builderui_card: #f9fafb;\n\t\t--bog_builderui_field: #f3f4f6;\n\t\t--bog_builderui_text: #030712;\n\t\t--bog_builderui_shade: #6b7280;\n\t\t--bog_builderui_line: #e5e7eb;\n\t\t--bog_builderui_hover: #0000000a;\n\t}\n}\n\n/* ============================================================\n   ACCENT THEMES (vars: control, focus, current, special)\n   ============================================================ */\n\n:root,\n[bog_builderui_theme=\"sky\"] {\n\t--bog_builderui_control: #0ea5e9;\n\t--bog_builderui_focus: #38bdf8;\n\t--bog_builderui_current: #06b6d4;\n\t--bog_builderui_special: #6366f1;\n}\n[bog_builderui_theme=\"rose\"] {\n\t--bog_builderui_control: #f43f5e;\n\t--bog_builderui_focus: #fb7185;\n\t--bog_builderui_current: #ec4899;\n\t--bog_builderui_special: #f97316;\n}\n[bog_builderui_theme=\"violet\"] {\n\t--bog_builderui_control: #8b5cf6;\n\t--bog_builderui_focus: #a78bfa;\n\t--bog_builderui_current: #6366f1;\n\t--bog_builderui_special: #d946ef;\n}\n[bog_builderui_theme=\"emerald\"] {\n\t--bog_builderui_control: #10b981;\n\t--bog_builderui_focus: #34d399;\n\t--bog_builderui_current: #14b8a6;\n\t--bog_builderui_special: #84cc16;\n}\n[bog_builderui_theme=\"amber\"] {\n\t--bog_builderui_control: #f59e0b;\n\t--bog_builderui_focus: #fbbf24;\n\t--bog_builderui_current: #f97316;\n\t--bog_builderui_special: #eab308;\n}\n\n/* ============================================================\n   Bridge to --mol_theme_* so stock $mol components ($mol_chart,\n   $mol_button, $mol_string) pick up our palette automatically.\n   ============================================================ */\n:where([bog_builderui_lights]) {\n\t--mol_theme_back: var(--bog_builderui_back);\n\t--mol_theme_card: var(--bog_builderui_card);\n\t--mol_theme_field: var(--bog_builderui_field);\n\t--mol_theme_hover: var(--bog_builderui_hover);\n\t--mol_theme_text: var(--bog_builderui_text);\n\t--mol_theme_shade: var(--bog_builderui_shade);\n\t--mol_theme_line: var(--bog_builderui_line);\n\t--mol_theme_focus: var(--bog_builderui_focus);\n\t--mol_theme_control: var(--bog_builderui_control);\n\t--mol_theme_current: var(--bog_builderui_current);\n\t--mol_theme_special: var(--bog_builderui_special);\n}\n\n/* ============================================================\n   CHART COLOR — independent accent for the chart bar/line\n   ============================================================ */\n:root,\n[bog_builderui_chart=\"blue\"] { --bog_builderui_chart: #3b82f6; }\n[bog_builderui_chart=\"green\"] { --bog_builderui_chart: #10b981; }\n[bog_builderui_chart=\"red\"] { --bog_builderui_chart: #ef4444; }\n[bog_builderui_chart=\"yellow\"] { --bog_builderui_chart: #eab308; }\n[bog_builderui_chart=\"purple\"] { --bog_builderui_chart: #a855f7; }\n\n/* ============================================================\n   Popover for $bog_builderui_select (style the $mol_pop bubble\n   when it sits inside our scope or carries our marker)\n   ============================================================ */\n[bog_builderui_lights] [mol_pop_bubble],\n[bog_builderui_pop] {\n\tbackground-color: var(--bog_builderui_card);\n\tborder: 1px solid var(--bog_builderui_line);\n\tborder-radius: var(--bog_builderui_radius);\n\tbox-shadow: 0 10px 30px #00000059;\n\tpadding: 0.375rem;\n\tgap: 0.125rem;\n\tmin-width: 14rem;\n\toverflow: hidden;\n}\n\n[bog_builderui_lights] [mol_select_bubble_pane][mol_scroll] {\n\tmax-height: none;\n}\n\n[bog_builderui_lights] [mol_select_filter] {\n\tdisplay: none;\n}\n\n[bog_builderui_lights] [mol_select_option_row] {\n\tborder-radius: calc(var(--bog_builderui_radius) - 2px);\n\tpadding: 0.5rem 0.75rem;\n\tcolor: var(--bog_builderui_text);\n\tfont-family: var(--bog_builderui_font_body);\n\tfont-size: 0.9rem;\n\tbackground-color: transparent;\n}\n\n[bog_builderui_lights] [mol_select_option_row]:hover {\n\tbackground-color: var(--bog_builderui_hover);\n}\n\n[bog_builderui_lights] [mol_select_option_label] {\n\tpadding: 0;\n\tcolor: inherit;\n}\n\n[bog_builderui_lights] [mol_select_no_options] {\n\tcolor: var(--bog_builderui_shade);\n\tpadding: 0.5rem 0.75rem;\n}\n\n[bog_builderui_lights] [bog_builderui_select] [mol_select_trigger] {\n\tgap: 0.5rem;\n\tpadding: 0 0.25rem 0 0;\n}\n[bog_builderui_lights] [bog_builderui_select] [mol_select_trigger] > * {\n\tmargin-right: 0;\n}\n\n/* ============================================================\n   Skeleton — any $mol_view in pending state gets a pulsing surface\n   ============================================================ */\n@keyframes bog_builderui_skeleton_pulse {\n\t0%, 100% { opacity: 1; }\n\t50% { opacity: 0.5; }\n}\n\n[bog_builderui_lights] [mol_view][mol_view_error=\"Promise\"],\n[bog_builderui_lights] [mol_view][mol_view_error=\"$mol_promise_blocker\"] {\n\tborder-radius: var(--bog_builderui_radius);\n\tbackground-color: var(--bog_builderui_field);\n\tcolor: transparent;\n\tanimation: bog_builderui_skeleton_pulse 1.6s ease-in-out infinite;\n}\n\n/* ============================================================\n   Tooltip surface\n   ============================================================ */\n[bog_builderui_lights] [bog_builderui_tooltip] [mol_pop_bubble] {\n\tbackground-color: var(--bog_builderui_text);\n\tcolor: var(--bog_builderui_back);\n\tborder: none;\n\tborder-radius: calc(var(--bog_builderui_radius) - 2px);\n\tpadding: 0.375rem 0.625rem;\n\tfont-family: var(--bog_builderui_font_body);\n\tfont-size: 0.8rem;\n\tbox-shadow: 0 4px 12px #0000004d;\n\tmin-width: 0;\n}\n\n\n[bog_builderui_lights] input,\n[bog_builderui_lights] textarea,\n[bog_builderui_lights] select {\n\tfont-size: max( 16px, 1rem );\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -37464,3248 +38556,187 @@ var $;
 })($ || ($ = {}));
 
 ;
-	($.$mol_svg_line) = class $mol_svg_line extends ($.$mol_svg) {
-		from(){
-			return [];
-		}
-		to(){
-			return [];
-		}
-		from_x(){
-			return "";
-		}
-		from_y(){
-			return "";
-		}
-		to_x(){
-			return "";
-		}
-		to_y(){
-			return "";
-		}
-		dom_name(){
-			return "line";
-		}
-		pos(){
-			return [(this.from()), (this.to())];
-		}
-		attr(){
-			return {
-				...(super.attr()), 
-				"x1": (this.from_x()), 
-				"y1": (this.from_y()), 
-				"x2": (this.to_x()), 
-				"y2": (this.to_y())
-			};
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $mol_svg_line extends $.$mol_svg_line {
-            from() {
-                return this.pos()[0];
-            }
-            from_x() {
-                return this.from()[0];
-            }
-            from_y() {
-                return this.from()[1];
-            }
-            to() {
-                return this.pos()[1];
-            }
-            to_x() {
-                return this.to()[0];
-            }
-            to_y() {
-                return this.to()[1];
-            }
-        }
-        $$.$mol_svg_line = $mol_svg_line;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$mol_svg_circle) = class $mol_svg_circle extends ($.$mol_svg) {
-		radius(){
-			return ".5%";
-		}
-		pos_x(){
-			return "";
-		}
-		pos_y(){
-			return "";
-		}
-		dom_name(){
-			return "circle";
-		}
-		pos(){
-			return [];
-		}
-		attr(){
-			return {
-				...(super.attr()), 
-				"r": (this.radius()), 
-				"cx": (this.pos_x()), 
-				"cy": (this.pos_y())
-			};
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $mol_svg_circle extends $.$mol_svg_circle {
-            pos_x() {
-                return this.pos()[0];
-            }
-            pos_y() {
-                return this.pos()[1];
-            }
-        }
-        $$.$mol_svg_circle = $mol_svg_circle;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$raggu_web_front_explorer_forcegraph) = class $raggu_web_front_explorer_forcegraph extends ($.$mol_svg_root) {
-		computed_view_box(){
-			return "-300 -300 600 600";
-		}
-		dim_active(){
-			return false;
-		}
-		wheel(next){
+	($.$bog_demo_nozoom) = class $bog_demo_nozoom extends ($.$mol_example_large) {
+		size(next){
 			if(next !== undefined) return next;
-			return null;
+			return "14";
 		}
-		pan_start(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		pan_move(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		pan_end(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		bg_click(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		edge_x1(id){
-			return "";
-		}
-		edge_y1(id){
-			return "";
-		}
-		edge_x2(id){
-			return "";
-		}
-		edge_y2(id){
-			return "";
-		}
-		edge_id(id){
-			return "";
-		}
-		edge_color(id){
-			return "#7a7672";
-		}
-		edge_width(id){
-			return "1";
-		}
-		edge_opacity(id){
-			return "0.55";
-		}
-		edge_click(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		edge_hover_enter(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		edge_hover_leave(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Edge(id){
-			const obj = new this.$.$mol_svg_line();
-			(obj.from_x) = () => ((this.edge_x1(id)));
-			(obj.from_y) = () => ((this.edge_y1(id)));
-			(obj.to_x) = () => ((this.edge_x2(id)));
-			(obj.to_y) = () => ((this.edge_y2(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_line.prototype.attr.call(obj)), 
-				"data-edge-id": (this.edge_id(id)), 
-				"stroke": (this.edge_color(id)), 
-				"stroke-width": (this.edge_width(id)), 
-				"stroke-opacity": (this.edge_opacity(id)), 
-				"cursor": "pointer"
-			});
-			(obj.event) = () => ({
-				...(this.$.$mol_svg_line.prototype.event.call(obj)), 
-				"click": (next) => (this.edge_click(id, next)), 
-				"pointerenter": (next) => (this.edge_hover_enter(id, next)), 
-				"pointerleave": (next) => (this.edge_hover_leave(id, next))
+		Size(){
+			const obj = new this.$.$mol_switch();
+			(obj.value) = (next) => ((this.size(next)));
+			(obj.options) = () => ({
+				"12": "12px", 
+				"14": "14px", 
+				"16": "16px", 
+				"20": "20px"
 			});
 			return obj;
 		}
-		edge_views(){
-			return [(this.Edge(id))];
-		}
-		G_edges(){
-			const obj = new this.$.$mol_svg_group();
-			(obj.attr) = () => ({...(this.$.$mol_svg_group.prototype.attr.call(obj)), "data-forcegraph-base": ""});
-			(obj.sub) = () => ((this.edge_views()));
+		Plain(){
+			const obj = new this.$.$bog_demo_nozoom_set();
+			(obj.title) = () => ("Как в $mol");
+			(obj.size) = () => ((this.size()));
 			return obj;
 		}
-		edge_label_x(id){
-			return "";
-		}
-		edge_label_y(id){
-			return "";
-		}
-		edge_label_text(id){
-			return "";
-		}
-		edge_label_font_size(){
-			return "8";
-		}
-		edge_label_opacity(id){
-			return "0.75";
-		}
-		Edge_label(id){
-			const obj = new this.$.$mol_svg_text();
-			(obj.pos_x) = () => ((this.edge_label_x(id)));
-			(obj.pos_y) = () => ((this.edge_label_y(id)));
-			(obj.align) = () => ("middle");
-			(obj.align_vert) = () => ("middle");
-			(obj.text) = () => ((this.edge_label_text(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_text.prototype.attr.call(obj)), 
-				"data-edge-id": (this.edge_id(id)), 
-				"data-forcegraph-edge-label": "", 
-				"font-size": (this.edge_label_font_size()), 
-				"fill-opacity": (this.edge_label_opacity(id)), 
-				"cursor": "pointer"
-			});
-			(obj.event) = () => ({
-				...(this.$.$mol_svg_text.prototype.event.call(obj)), 
-				"click": (next) => (this.edge_click(id, next)), 
-				"pointerenter": (next) => (this.edge_hover_enter(id, next)), 
-				"pointerleave": (next) => (this.edge_hover_leave(id, next))
-			});
-			return obj;
-		}
-		edge_label_views(){
-			return [(this.Edge_label(id))];
-		}
-		G_edge_labels(){
-			const obj = new this.$.$mol_svg_group();
-			(obj.attr) = () => ({...(this.$.$mol_svg_group.prototype.attr.call(obj)), "data-forcegraph-base": ""});
-			(obj.sub) = () => ((this.edge_label_views()));
-			return obj;
-		}
-		node_x(id){
-			return "";
-		}
-		node_y(id){
-			return "";
-		}
-		node_radius(id){
-			return "6";
-		}
-		node_id(id){
-			return "";
-		}
-		node_color(id){
-			return "#7c6ce0";
-		}
-		node_opacity(id){
-			return "1";
-		}
-		click(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		hover_enter(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		hover_leave(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Node(id){
-			const obj = new this.$.$mol_svg_circle();
-			(obj.pos_x) = () => ((this.node_x(id)));
-			(obj.pos_y) = () => ((this.node_y(id)));
-			(obj.radius) = () => ((this.node_radius(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_circle.prototype.attr.call(obj)), 
-				"data-node-id": (this.node_id(id)), 
-				"fill": (this.node_color(id)), 
-				"fill-opacity": (this.node_opacity(id)), 
-				"cursor": "pointer"
-			});
-			(obj.event) = () => ({
-				...(this.$.$mol_svg_circle.prototype.event.call(obj)), 
-				"click": (next) => (this.click(id, next)), 
-				"pointerenter": (next) => (this.hover_enter(id, next)), 
-				"pointerleave": (next) => (this.hover_leave(id, next))
-			});
-			return obj;
-		}
-		node_views(){
-			return [(this.Node(id))];
-		}
-		G_nodes(){
-			const obj = new this.$.$mol_svg_group();
-			(obj.attr) = () => ({...(this.$.$mol_svg_group.prototype.attr.call(obj)), "data-forcegraph-base": ""});
-			(obj.sub) = () => ((this.node_views()));
-			return obj;
-		}
-		node_label_x(id){
-			return "";
-		}
-		node_label_y(id){
-			return "";
-		}
-		node_label_text(id){
-			return "";
-		}
-		node_label_font_size(){
-			return "10";
-		}
-		node_label_opacity(id){
-			return "1";
-		}
-		Node_label(id){
-			const obj = new this.$.$mol_svg_text();
-			(obj.pos_x) = () => ((this.node_label_x(id)));
-			(obj.pos_y) = () => ((this.node_label_y(id)));
-			(obj.align) = () => ("middle");
-			(obj.text) = () => ((this.node_label_text(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_text.prototype.attr.call(obj)), 
-				"data-forcegraph-node-label": "", 
-				"font-size": (this.node_label_font_size()), 
-				"fill-opacity": (this.node_label_opacity(id))
-			});
-			return obj;
-		}
-		node_label_views(){
-			return [(this.Node_label(id))];
-		}
-		G_node_labels(){
-			const obj = new this.$.$mol_svg_group();
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_group.prototype.attr.call(obj)), 
-				"pointer-events": "none", 
-				"data-forcegraph-base": ""
-			});
-			(obj.sub) = () => ((this.node_label_views()));
-			return obj;
-		}
-		overlay_edge_width(id){
-			return "2";
-		}
-		Overlay_edge(id){
-			const obj = new this.$.$mol_svg_line();
-			(obj.from_x) = () => ((this.edge_x1(id)));
-			(obj.from_y) = () => ((this.edge_y1(id)));
-			(obj.to_x) = () => ((this.edge_x2(id)));
-			(obj.to_y) = () => ((this.edge_y2(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_line.prototype.attr.call(obj)), 
-				"stroke-width": (this.overlay_edge_width(id)), 
-				"stroke-opacity": "0.95"
-			});
-			return obj;
-		}
-		overlay_node_stroke_width(id){
-			return "1.5";
-		}
-		Overlay_node(id){
-			const obj = new this.$.$mol_svg_circle();
-			(obj.pos_x) = () => ((this.node_x(id)));
-			(obj.pos_y) = () => ((this.node_y(id)));
-			(obj.radius) = () => ((this.node_radius(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_circle.prototype.attr.call(obj)), 
-				"fill": (this.node_color(id)), 
-				"stroke-width": (this.overlay_node_stroke_width(id))
-			});
-			return obj;
-		}
-		overlay_label_text(id){
-			return "";
-		}
-		Overlay_label(id){
-			const obj = new this.$.$mol_svg_text();
-			(obj.pos_x) = () => ((this.node_label_x(id)));
-			(obj.pos_y) = () => ((this.node_label_y(id)));
-			(obj.align) = () => ("middle");
-			(obj.text) = () => ((this.overlay_label_text(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_text.prototype.attr.call(obj)), 
-				"data-forcegraph-node-label": "", 
-				"font-size": (this.node_label_font_size())
-			});
-			return obj;
-		}
-		overlay_edge_label_text(id){
-			return "";
-		}
-		Overlay_edge_label(id){
-			const obj = new this.$.$mol_svg_text();
-			(obj.pos_x) = () => ((this.edge_label_x(id)));
-			(obj.pos_y) = () => ((this.edge_label_y(id)));
-			(obj.align) = () => ("middle");
-			(obj.align_vert) = () => ("middle");
-			(obj.text) = () => ((this.overlay_edge_label_text(id)));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_text.prototype.attr.call(obj)), 
-				"data-forcegraph-edge-label": "", 
-				"font-size": (this.edge_label_font_size())
-			});
-			return obj;
-		}
-		overlay_views(){
-			return [
-				(this.Overlay_edge(id)), 
-				(this.Overlay_node(id)), 
-				(this.Overlay_label(id)), 
-				(this.Overlay_edge_label(id))
-			];
-		}
-		G_overlay(){
-			const obj = new this.$.$mol_svg_group();
-			(obj.attr) = () => ({...(this.$.$mol_svg_group.prototype.attr.call(obj)), "pointer-events": "none"});
-			(obj.sub) = () => ((this.overlay_views()));
-			return obj;
-		}
-		tooltip_bg_x(){
-			return "0";
-		}
-		tooltip_bg_y(){
-			return "0";
-		}
-		tooltip_bg_w(){
-			return "0";
-		}
-		tooltip_bg_h(){
-			return "0";
-		}
-		Tooltip_bg(){
-			const obj = new this.$.$mol_svg_rect();
-			(obj.pos_x) = () => ((this.tooltip_bg_x()));
-			(obj.pos_y) = () => ((this.tooltip_bg_y()));
-			(obj.width) = () => ((this.tooltip_bg_w()));
-			(obj.height) = () => ((this.tooltip_bg_h()));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_rect.prototype.attr.call(obj)), 
-				"rx": "3", 
-				"ry": "3", 
-				"stroke-width": "1", 
-				"data-forcegraph-tooltip-bg": ""
-			});
-			return obj;
-		}
-		tooltip_x(){
-			return "0";
-		}
-		tooltip_y(){
-			return "0";
-		}
-		tooltip_text(){
-			return "";
-		}
-		tooltip_font_size(){
-			return "11";
-		}
-		Tooltip_text(){
-			const obj = new this.$.$mol_svg_text();
-			(obj.pos_x) = () => ((this.tooltip_x()));
-			(obj.pos_y) = () => ((this.tooltip_y()));
-			(obj.align) = () => ("middle");
-			(obj.align_vert) = () => ("middle");
-			(obj.text) = () => ((this.tooltip_text()));
-			(obj.attr) = () => ({
-				...(this.$.$mol_svg_text.prototype.attr.call(obj)), 
-				"font-size": (this.tooltip_font_size()), 
-				"font-weight": "600", 
-				"data-forcegraph-tooltip-text": ""
-			});
-			return obj;
-		}
-		tooltip_sub(){
-			return [(this.Tooltip_bg()), (this.Tooltip_text())];
-		}
-		Tooltip(){
-			const obj = new this.$.$mol_svg_group();
-			(obj.attr) = () => ({...(this.$.$mol_svg_group.prototype.attr.call(obj)), "pointer-events": "none"});
-			(obj.sub) = () => ((this.tooltip_sub()));
-			return obj;
-		}
-		view_box(){
-			return (this.computed_view_box());
-		}
-		aspect(){
-			return "xMidYMid meet";
-		}
-		select(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		selected_id(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		hovered_id(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		selected_edge_id(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		hovered_edge_id(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		drag_id(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		search(){
-			return "";
-		}
-		filter_type(){
-			return "";
-		}
-		filter_relation(){
-			return "";
-		}
-		filter_comms(){
-			return [];
-		}
-		comm_colors(){
-			return {};
-		}
-		graph_key(){
-			return "";
-		}
-		nodes(){
-			return [];
-		}
-		edges(){
-			return [];
-		}
-		pan_x(next){
-			if(next !== undefined) return next;
-			return +0;
-		}
-		pan_y(next){
-			if(next !== undefined) return next;
-			return +0;
-		}
-		zoom(next){
-			if(next !== undefined) return next;
-			return +1;
-		}
-		positions(next){
-			if(next !== undefined) return next;
-			return {};
-		}
-		gravity(){
-			return +0.03;
-		}
-		force_scale(){
-			return +0.06;
-		}
-		spring(){
-			return +0.2;
-		}
-		damping(){
-			return +0.82;
-		}
-		min_move(){
-			return +0.15;
-		}
-		max_speed(){
-			return +12;
-		}
-		node_size_base(){
-			return +4;
-		}
-		node_size_growth(){
-			return +1.5;
-		}
-		attr(){
-			return {...(super.attr()), "data-forcegraph-dim": (this.dim_active())};
-		}
-		event(){
-			return {
-				...(super.event()), 
-				"wheel": (next) => (this.wheel(next)), 
-				"pointerdown": (next) => (this.pan_start(next)), 
-				"pointermove": (next) => (this.pan_move(next)), 
-				"pointerup": (next) => (this.pan_end(next)), 
-				"pointercancel": (next) => (this.pan_end(next)), 
-				"click": (next) => (this.bg_click(next))
-			};
-		}
-		sub(){
-			return [
-				(this.G_edges()), 
-				(this.G_edge_labels()), 
-				(this.G_nodes()), 
-				(this.G_node_labels()), 
-				(this.G_overlay()), 
-				(this.Tooltip())
-			];
-		}
-	};
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "wheel"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "pan_start"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "pan_move"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "pan_end"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "bg_click"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "edge_click"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "edge_hover_enter"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "edge_hover_leave"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Edge"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "G_edges"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Edge_label"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "G_edge_labels"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "click"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "hover_enter"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "hover_leave"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Node"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "G_nodes"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Node_label"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "G_node_labels"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Overlay_edge"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Overlay_node"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Overlay_label"));
-	($mol_mem_key(($.$raggu_web_front_explorer_forcegraph.prototype), "Overlay_edge_label"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "G_overlay"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "Tooltip_bg"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "Tooltip_text"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "Tooltip"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "select"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "selected_id"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "hovered_id"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "selected_edge_id"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "hovered_edge_id"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "drag_id"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "pan_x"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "pan_y"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "zoom"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph.prototype), "positions"));
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    // Distinct, theme-agnostic categorical palette. Assigned to types
-    // deterministically so the same type always gets the same color.
-    const $raggu_web_front_explorer_forcegraph_palette = [
-        '#e0524f', '#4f8ee0', '#3fb56b', '#d97ad9', '#e0a73f',
-        '#7c6ce0', '#3fb8b8', '#e07a4f', '#7ab54f', '#4f6ce0',
-        '#d94f7a', '#b8873f', '#4fb8a0', '#a04fe0', '#8ea04f',
-    ];
-    // Fixed colors for well-known NEREL buckets — keeps the mock graph's
-    // legend stable. Unknown types fall through to the hashed palette.
-    const $raggu_web_front_explorer_forcegraph_known_color = {
-        PERSON: '#e0524f',
-        ORG: '#4f8ee0',
-        LOC: '#3fb56b',
-        EVENT: '#d97ad9',
-        DATE: '#e0a73f',
-        WORK: '#7c6ce0',
-        LAW: '#3fb8b8',
-    };
-    /** Цвет по порядковому номеру — для сообществ: каждому свой из палитры. */
-    function $raggu_web_front_explorer_forcegraph_index_color(i) {
-        const palette = $raggu_web_front_explorer_forcegraph_palette;
-        return palette[((i % palette.length) + palette.length) % palette.length];
-    }
-    $.$raggu_web_front_explorer_forcegraph_index_color = $raggu_web_front_explorer_forcegraph_index_color;
-    /** Deterministic color for any entity_type string. */
-    function $raggu_web_front_explorer_forcegraph_type_color(type) {
-        if (!type)
-            return '#8a8a8a';
-        const known = $raggu_web_front_explorer_forcegraph_known_color[type];
-        if (known)
-            return known;
-        let hash = 0;
-        for (let i = 0; i < type.length; i++) {
-            hash = (hash * 31 + type.charCodeAt(i)) | 0;
-        }
-        const palette = $raggu_web_front_explorer_forcegraph_palette;
-        return palette[Math.abs(hash) % palette.length];
-    }
-    $.$raggu_web_front_explorer_forcegraph_type_color = $raggu_web_front_explorer_forcegraph_type_color;
-    // --- Mock generator (kept exported: used by demo playground and stress-tests) ---
-    const RELATIONS = [
-        'MENTIONS', 'CITES', 'WORKS_AT', 'LOCATED_IN', 'INVOLVES',
-        'DATED', 'AUTHORED', 'PART_OF', 'REFERS_TO', 'CONTAINS',
-    ];
-    const TYPES = ['PERSON', 'ORG', 'LOC', 'EVENT', 'DATE', 'WORK', 'LAW'];
-    // Deterministic PRNG for stable mock graph between renders.
-    function rand(seed) {
-        let s = seed;
-        return () => {
-            s = (s * 9301 + 49297) % 233280;
-            return s / 233280;
-        };
-    }
-    function $raggu_web_front_explorer_forcegraph_build_mock(seed = 42, n_nodes = 80, n_edges = 130) {
-        const r = rand(seed);
-        const nodes = [];
-        // Сообщества назначаем блоками по индексу (без PRNG — не сдвигает
-        // последовательность и не ломает детерминированные тесты).
-        const n_comms = Math.max(1, Math.min(6, Math.floor(n_nodes / 12)));
-        for (let i = 0; i < n_nodes; i++) {
-            const type = TYPES[Math.floor(r() * TYPES.length)];
-            nodes.push({
-                id: `n${i}`,
-                label: `${type} ${i}`,
-                type,
-                degree: 0,
-                x: (r() - 0.5) * 400,
-                y: (r() - 0.5) * 400,
-                community: `c${i % n_comms}`,
-            });
-        }
-        const edges = [];
-        const seen = new Set();
-        for (let i = 0; i < n_edges; i++) {
-            let a, b, key;
-            do {
-                a = Math.floor(r() * n_nodes);
-                b = Math.floor(r() * n_nodes);
-                key = a < b ? `${a}-${b}` : `${b}-${a}`;
-            } while (a === b || seen.has(key));
-            seen.add(key);
-            edges.push({
-                id: `e${i}`,
-                source: `n${a}`,
-                target: `n${b}`,
-                strength: 0.3 + r() * 0.7,
-                relation: RELATIONS[Math.floor(r() * RELATIONS.length)],
-            });
-            nodes[a].degree++;
-            nodes[b].degree++;
-        }
-        return { nodes, edges };
-    }
-    $.$raggu_web_front_explorer_forcegraph_build_mock = $raggu_web_front_explorer_forcegraph_build_mock;
-    const FORCE_K = 60;
-    const THETA = 0.3; // Barnes-Hut opening angle. Smaller = more accurate, slower
-    const THETA2 = THETA * THETA;
-    // Один жёсткий проход разрешения коллизий: каждую пересекающуюся пару
-    // раздвигаем до касания (по половине перекрытия каждому). Пары ищем через
-    // spatial grid с ячейкой в максимальный диаметр — O(N × соседи), не O(N²).
-    // Мутирует positions на месте; возвращает максимальный сдвиг за проход —
-    // 0 означает «перекрытий не осталось».
-    function $raggu_web_front_explorer_forcegraph_collide_pass(nodes, positions, radii, pinned_id, mobile) {
-        // Неподвижный узел (pinned или вне mobile-подмножества) не двигаем —
-        // вся поправка достаётся его подвижному соседу
-        const frozen = (id) => id === pinned_id || (mobile ? !mobile.has(id) : false);
-        const pad = 1.5;
-        let max_r = 0;
-        for (const n of nodes) {
-            const r = radii[n.id] ?? 0;
-            if (r > max_r)
-                max_r = r;
-        }
-        const cell = Math.max(1, max_r * 2 + pad);
-        // Числовые ключи ячеек: строковая конкатенация на десятках тысяч
-        // lookup'ов за тик была главной статьёй расходов коллизий
-        const grid = new Map();
-        const key_of = (gx, gy) => (gx + 2048) * 65536 + (gy + 2048);
-        for (const n of nodes) {
-            const p = positions[n.id];
-            const key = key_of(Math.floor(p.x / cell), Math.floor(p.y / cell));
-            const list = grid.get(key);
-            if (list)
-                list.push(n.id);
-            else
-                grid.set(key, [n.id]);
-        }
-        let peak = 0;
-        // Локальная симуляция: пары перебираем только вокруг подвижных узлов —
-        // замороженные пары не могут разрешиться, незачем их и смотреть
-        const subjects = mobile ? nodes.filter(n => mobile.has(n.id)) : nodes;
-        for (const n of subjects) {
-            const p = positions[n.id];
-            const r1 = radii[n.id] ?? 0;
-            const cx = Math.floor(p.x / cell);
-            const cy = Math.floor(p.y / cell);
-            for (let gx = cx - 1; gx <= cx + 1; gx++)
-                for (let gy = cy - 1; gy <= cy + 1; gy++) {
-                    const list = grid.get(key_of(gx, gy));
-                    if (!list)
-                        continue;
-                    for (const other of list) {
-                        if (other === n.id)
-                            continue;
-                        // Пару из двух подвижных встречаем дважды — считаем один раз;
-                        // пара с замороженным соседом встречается лишь однажды
-                        if ((!mobile || mobile.has(other)) && other <= n.id)
-                            continue;
-                        const a_frozen = frozen(n.id);
-                        const b_frozen = frozen(other);
-                        if (a_frozen && b_frozen)
-                            continue;
-                        const q = positions[other];
-                        const min_d = r1 + (radii[other] ?? 0) + pad;
-                        let dx = q.x - p.x;
-                        let dy = q.y - p.y;
-                        const d2 = dx * dx + dy * dy;
-                        if (d2 >= min_d * min_d)
-                            continue;
-                        let d = Math.sqrt(d2);
-                        if (d < 0.01) {
-                            dx = min_d;
-                            dy = 0;
-                            d = min_d;
-                        } // совпали — разводим по x
-                        const push = (min_d - d) / d * 0.5;
-                        const fx = dx * push;
-                        const fy = dy * push;
-                        const move = Math.sqrt(fx * fx + fy * fy);
-                        if (move > peak)
-                            peak = move;
-                        if (a_frozen) {
-                            q.x += fx * 2;
-                            q.y += fy * 2;
-                        }
-                        else if (b_frozen) {
-                            p.x -= fx * 2;
-                            p.y -= fy * 2;
-                        }
-                        else {
-                            p.x -= fx;
-                            p.y -= fy;
-                            q.x += fx;
-                            q.y += fy;
-                        }
-                    }
-                }
-        }
-        return peak;
-    }
-    function make_cell(x0, y0, size) {
-        return { x0, y0, size, com_x: 0, com_y: 0, count: 0 };
-    }
-    function insert(cell, node, depth) {
-        cell.com_x += node.x;
-        cell.com_y += node.y;
-        cell.count++;
-        if (depth > 20)
-            return; // guard against coincident points
-        if (!cell.kids && !cell.node) {
-            cell.node = node;
-            return;
-        }
-        if (cell.node) {
-            // Was a leaf — split, push old node down, then insert new
-            const old = cell.node;
-            cell.node = undefined;
-            const h = cell.size / 2;
-            cell.kids = [
-                make_cell(cell.x0, cell.y0, h),
-                make_cell(cell.x0 + h, cell.y0, h),
-                make_cell(cell.x0, cell.y0 + h, h),
-                make_cell(cell.x0 + h, cell.y0 + h, h),
-            ];
-            insert_child(cell, old, depth + 1);
-        }
-        insert_child(cell, node, depth + 1);
-    }
-    function insert_child(cell, node, depth) {
-        const mx = cell.x0 + cell.size / 2;
-        const my = cell.y0 + cell.size / 2;
-        const idx = (node.x >= mx ? 1 : 0) + (node.y >= my ? 2 : 0);
-        insert(cell.kids[idx], node, depth);
-    }
-    function accumulate_repulsion(cell, id, x, y, k2, out) {
-        if (cell.count === 0)
-            return;
-        if (cell.node && cell.node.id === id)
-            return;
-        const cx = cell.com_x / cell.count;
-        const cy = cell.com_y / cell.count;
-        const dx = x - cx;
-        const dy = y - cy;
-        const d2 = dx * dx + dy * dy || 0.01;
-        // Barnes-Hut criterion: if cell size² is small enough vs distance², treat as one aggregate mass
-        if (!cell.kids || cell.size * cell.size < THETA2 * d2) {
-            const force = (k2 * cell.count) / d2;
-            out.dx += dx * force;
-            out.dy += dy * force;
-            return;
-        }
-        for (const kid of cell.kids)
-            accumulate_repulsion(kid, id, x, y, k2, out);
-    }
-    // Hermite smoothstep — C¹ continuous ramp from 0 at `a` to 1 at `b`.
-    function smoothstep(a, b, x) {
-        if (x <= a)
-            return 0;
-        if (x >= b)
-            return 1;
-        const t = (x - a) / (b - a);
-        return t * t * (3 - 2 * t);
-    }
-    /**
-     * Velocity-Verlet sim tick — d3-force / ForceAtlas2 style.
-     *   v[i] = ( v[i] + acceleration[i] ) * damping     ← momentum with friction
-     *   p[i] += v[i] * smoothstep_gate                  ← smooth freeze at low speed
-     * Repulsion via Barnes-Hut quadtree ( O(N log N) instead of naive O(N²) ).
-     */
-    function $raggu_web_front_explorer_forcegraph_tick_layout(nodes, edges, positions, velocities, pinned_id, params) {
-        const { gravity, force_scale, damping, min_move, max_speed } = params;
-        const k = FORCE_K * (params.k_scale ?? 1);
-        const k2 = k * k;
-        const dispX = {};
-        const dispY = {};
-        // Bounds for quadtree — encompass all current node positions
-        let min_x = Infinity, min_y = Infinity, max_x = -Infinity, max_y = -Infinity;
-        for (const n of nodes) {
-            const p = positions[n.id];
-            if (p.x < min_x)
-                min_x = p.x;
-            if (p.y < min_y)
-                min_y = p.y;
-            if (p.x > max_x)
-                max_x = p.x;
-            if (p.y > max_y)
-                max_y = p.y;
-        }
-        const size = Math.max(max_x - min_x, max_y - min_y) + 1;
-        const cx = (min_x + max_x) / 2;
-        const cy = (min_y + max_y) / 2;
-        const root = make_cell(cx - size / 2, cy - size / 2, size);
-        for (const n of nodes) {
-            const p = positions[n.id];
-            insert(root, { id: n.id, x: p.x, y: p.y }, 0);
-        }
-        // Локальная симуляция: двигаем только mobile-узлы, остальные заморожены
-        // (но участвуют в отталкивании и коллизиях как препятствия)
-        const mobile = params.mobile ?? null;
-        const is_mobile = (id) => !mobile || mobile.has(id);
-        // Repulsion — Barnes-Hut walk per node (только для подвижных)
-        for (const n of nodes) {
-            dispX[n.id] = 0;
-            dispY[n.id] = 0;
-            if (!is_mobile(n.id))
-                continue;
-            const p = positions[n.id];
-            const out = { dx: 0, dy: 0 };
-            accumulate_repulsion(root, n.id, p.x, p.y, k2, out);
-            dispX[n.id] = out.dx;
-            dispY[n.id] = out.dy;
-        }
-        // Attraction — exact, O(E). Пружину ослабляют параметр spring и степень
-        // хабов («dissuade hubs» из ForceAtlas2): у хаба десятки рёбер, их
-        // суммарная тяга без нормализации сминает соседей в плотный ком.
-        const spring = params.spring ?? 1;
-        const degree = {};
-        for (const n of nodes)
-            degree[n.id] = n.degree;
-        for (const e of edges) {
-            if (mobile && !mobile.has(e.source) && !mobile.has(e.target))
-                continue;
-            const dx = positions[e.source].x - positions[e.target].x;
-            const dy = positions[e.source].y - positions[e.target].y;
-            const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
-            const hub_norm = Math.sqrt(Math.max(degree[e.source] ?? 0, degree[e.target] ?? 0) + 1);
-            const force = (dist * dist) / k * e.strength * spring / hub_norm;
-            const fx = (dx / dist) * force;
-            const fy = (dy / dist) * force;
-            if (is_mobile(e.source)) {
-                dispX[e.source] -= fx;
-                dispY[e.source] -= fy;
-            }
-            if (is_mobile(e.target)) {
-                dispX[e.target] += fx;
-                dispY[e.target] += fy;
-            }
-        }
-        // Gravity — soft radial pull toward origin
-        for (const n of nodes) {
-            if (!is_mobile(n.id))
-                continue;
-            const p = positions[n.id];
-            dispX[n.id] -= p.x * gravity * k;
-            dispY[n.id] -= p.y * gravity * k;
-        }
-        // Integrate: velocities accumulate + damp; position moves via smooth freeze gate.
-        const next_pos = {};
-        const next_vel = {};
-        for (const n of nodes) {
-            if (n.id === pinned_id || !is_mobile(n.id)) {
-                next_pos[n.id] = positions[n.id];
-                next_vel[n.id] = { vx: 0, vy: 0 };
-                continue;
-            }
-            const prev = velocities[n.id] || { vx: 0, vy: 0 };
-            const step = force_scale * (params.heat ?? 1);
-            let vx = (prev.vx + dispX[n.id] * step) * damping;
-            let vy = (prev.vy + dispY[n.id] * step) * damping;
-            const speed = Math.sqrt(vx * vx + vy * vy);
-            // Soft speed cap: tanh saturation.
-            if (speed > 0) {
-                const cap_scale = max_speed * Math.tanh(speed / max_speed) / speed;
-                vx *= cap_scale;
-                vy *= cap_scale;
-            }
-            // Soft freeze gate.
-            const gate = smoothstep(min_move * 0.3, min_move * 1.5, speed);
-            next_pos[n.id] = { x: positions[n.id].x + vx * gate, y: positions[n.id].y + vy * gate };
-            next_vel[n.id] = { vx, vy };
-        }
-        // Коллизии: жёстко продавливаем непересечение. Один проход раздвигает
-        // пары до касания, цепочки (раздвинули пару — наехали на третьего)
-        // дожимаются повторными проходами. Пружины не успевают слепить узлы
-        // обратно — на экран каждый тик уходит уже разрешённое состояние.
-        let collide_peak = 0;
-        if (params.radii) {
-            collide_peak = $raggu_web_front_explorer_forcegraph_collide_pass(nodes, next_pos, params.radii, pinned_id, mobile);
-            for (let i = 0; i < 2; i++) {
-                if ($raggu_web_front_explorer_forcegraph_collide_pass(nodes, next_pos, params.radii, pinned_id, mobile) < 0.05)
-                    break;
-            }
-        }
-        return { positions: next_pos, velocities: next_vel, collide_peak };
-    }
-    $.$raggu_web_front_explorer_forcegraph_tick_layout = $raggu_web_front_explorer_forcegraph_tick_layout;
-    // Initial positions from mock coords — no synchronous FR pre-compute.
-    // The view auto-starts a live sim that visibly settles the graph
-    // ( Obsidian-style spring-in ).
-    // Бэковые раскладки приходят в произвольном масштабе (у medical — тысячи
-    // юнитов), а камера и гравитация живут в мире 600×600 вокруг нуля —
-    // нормализуем: центрируем bbox в ноль и вписываем в ~520 юнитов.
-    function $raggu_web_front_explorer_forcegraph_initial_positions(nodes, radii) {
-        let min_x = Infinity, min_y = Infinity, max_x = -Infinity, max_y = -Infinity;
-        for (const n of nodes) {
-            if (n.x < min_x)
-                min_x = n.x;
-            if (n.y < min_y)
-                min_y = n.y;
-            if (n.x > max_x)
-                max_x = n.x;
-            if (n.y > max_y)
-                max_y = n.y;
-        }
-        const cx = (min_x + max_x) / 2;
-        const cy = (min_y + max_y) / 2;
-        const span = Math.max(max_x - min_x, max_y - min_y);
-        // Площадь мира растёт с числом узлов (span ∝ √N): иначе 5000 узлов,
-        // втиснутые в те же 520 юнитов, после расталкивания коллизий дают
-        // плотный круг-«упаковку» вместо разреженного графа
-        const target = 520 * Math.max(1, Math.sqrt(nodes.length / 500));
-        const scale = span > 1 ? target / span : 1;
-        const positions = {};
-        for (const n of nodes)
-            positions[n.id] = { x: (n.x - cx) * scale, y: (n.y - cy) * scale };
-        // Продавливаем коллизии ещё до первого кадра — граф ни на миг
-        // не рисуется слипшимся.
-        if (radii)
-            for (let i = 0; i < 40; i++) {
-                if ($raggu_web_front_explorer_forcegraph_collide_pass(nodes, positions, radii, '') < 0.05)
-                    break;
-            }
-        return positions;
-    }
-    $.$raggu_web_front_explorer_forcegraph_initial_positions = $raggu_web_front_explorer_forcegraph_initial_positions;
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        // Module-scoped layout cache keyed by graph_key (dataset_id). Survives
-        // component remount so returning to the graph shows the settled layout
-        // instantly instead of replaying the spring-in from scratch every time.
-        const $raggu_web_front_explorer_forcegraph_layout_cache = new Map();
-        class $raggu_web_front_explorer_forcegraph extends $.$raggu_web_front_explorer_forcegraph {
-            // Typed accessors over view.tree's `nodes /` and `edges /` — parents
-            // (explorer / demo) feed them via `nodes <= ...` bindings.
-            nodes() {
-                return super.nodes();
-            }
-            edges() {
-                return super.edges();
-            }
-            // Plain non-reactive field overriding the auto-gen @$mol_mem drag_id.
-            // The mem-cell version got invalidated between event-handler fibers
-            // (wire_async destroys previous fiber on each event, which appears to
-            // reset the subscribed cell back to its declared default '').
-            // Plain field persists across calls without wire interference.
-            drag_id_raw = '';
-            drag_id(next) {
-                if (next !== undefined)
-                    this.drag_id_raw = next;
-                return this.drag_id_raw;
-            }
-            // Размер мира: bbox стартовой раскладки (растёт с числом узлов).
-            // Камера при zoom=1 вмещает его целиком независимо от размера графа.
-            world_size() {
-                const pos = this.initial_positions();
-                let min_x = Infinity, min_y = Infinity, max_x = -Infinity, max_y = -Infinity;
-                for (const id in pos) {
-                    const p = pos[id];
-                    if (p.x < min_x)
-                        min_x = p.x;
-                    if (p.y < min_y)
-                        min_y = p.y;
-                    if (p.x > max_x)
-                        max_x = p.x;
-                    if (p.y > max_y)
-                        max_y = p.y;
-                }
-                const span = Math.max(max_x - min_x, max_y - min_y);
-                return Number.isFinite(span) ? Math.max(600, span * 1.15) : 600;
-            }
-            // Экранных пикселей на svg-юнит (приблизительно, при вьюпорте ~600px) —
-            // для эвристик видимости подписей
-            screen_scale() {
-                return this.zoom() * 600 / this.world_size();
-            }
-            // Pan/zoom state — fold into reactive view_box
-            computed_view_box() {
-                const z = Math.max(0.2, Math.min(5, this.zoom()));
-                const size = this.world_size() / z;
-                const x = -size / 2 + this.pan_x();
-                const y = -size / 2 + this.pan_y();
-                return `${x} ${y} ${size} ${size}`;
-            }
-            // Wheel / trackpad-pinch zoom.
-            // Uses exp( -deltaY × sensitivity ) so many small deltaY events (trackpad
-            // pinch) compose smoothly instead of stacking as 10% discrete jumps.
-            wheel(event) {
-                if (!event)
-                    return;
-                event.preventDefault();
-                const factor = Math.exp(-event.deltaY * 0.005);
-                this.zoom(this.zoom() * factor);
-            }
-            // Last pointer position (in client/screen pixels). Used by BOTH pan and node-drag
-            // as the anchor for computing pixel-delta on each pointermove.
-            dragging = false;
-            last_x = 0;
-            last_y = 0;
-            // Total movement during the current pointer-down session, in screen pixels.
-            // Below DRAG_THRESHOLD it's a click, above it's a real drag (suppresses click).
-            moved_px = 0;
-            // Where the pointer landed at pointerdown — for total-distance computation.
-            start_x = 0;
-            start_y = 0;
-            // Minimum pixel distance to treat pointer interaction as drag (vs click).
-            // Matches the $mol_touch convention of `>= 4`.
-            DRAG_THRESHOLD = 4;
-            pan_start(event) {
-                if (!event)
-                    return;
-                const target = event.target;
-                const node_id = target.getAttribute('data-node-id');
-                this.last_x = event.clientX;
-                this.last_y = event.clientY;
-                this.start_x = event.clientX;
-                this.start_y = event.clientY;
-                this.moved_px = 0;
-                this.just_dragged = '';
-                // Capture on the EVENT TARGET (the circle for node-drag, svg for pan).
-                // Pointer events keep targeting that element until release — preserves
-                // click dispatch on the circle and survives cursor leaving its bounds.
-                try {
-                    target.setPointerCapture(event.pointerId);
-                }
-                catch { }
-                if (node_id) {
-                    this.drag_id(node_id);
-                    // Локальная симуляция: на крупном графе физика двигает только
-                    // таскаемый узел и его соседей — стоимость drag не зависит от
-                    // размера графа. Остальные узлы — неподвижные препятствия.
-                    this.drag_mobile = this.big_graph()
-                        ? new Set([node_id, ...(this.adjacency()[node_id] ?? [])])
-                        : null;
-                    // Ensure initial positions are seeded before drag starts
-                    this.ensure_positions();
-                    // Don't start simulation here — wait until pan_move crosses threshold,
-                    // so a pure click doesn't trigger force-sim "shaking".
-                    return;
-                }
-                this.dragging = true;
-            }
-            // Returns svg-units per screen-pixel ratio for x/y. 1 if CTM missing.
-            svg_scale() {
-                const svg = this.dom_node();
-                const ctm = svg?.getScreenCTM?.();
-                if (!ctm || !ctm.a || !ctm.d)
-                    return { ax: 1, ay: 1 };
-                return { ax: 1 / ctm.a, ay: 1 / ctm.d };
-            }
-            pan_move(event) {
-                if (!event)
-                    return;
-                const dx_px = event.clientX - this.last_x;
-                const dy_px = event.clientY - this.last_y;
-                if (dx_px === 0 && dy_px === 0)
-                    return;
-                this.last_x = event.clientX;
-                this.last_y = event.clientY;
-                // Track total distance from pointerdown to differentiate click from drag
-                const total_dx = event.clientX - this.start_x;
-                const total_dy = event.clientY - this.start_y;
-                this.moved_px = Math.sqrt(total_dx * total_dx + total_dy * total_dy);
-                // Below threshold while pressing on a node — treat as pending click, don't move
-                if (this.drag_id() && this.moved_px < this.DRAG_THRESHOLD)
-                    return;
-                const { ax, ay } = this.svg_scale();
-                const dx = dx_px * ax;
-                const dy = dy_px * ay;
-                // Node drag: shift the dragged node by pointer delta. No boundary clamp —
-                // gravity in the sim brings released nodes back naturally.
-                if (this.drag_id()) {
-                    // Kick off continuous sim on first real drag movement (idempotent)
-                    this.start_sim();
-                    const id = this.drag_id();
-                    const cur = this.pos(id);
-                    const p = { x: cur.x + dx, y: cur.y + dy };
-                    // Точечная запись — двигается один узел, а не весь словарь
-                    this.positions_raw = { ...this.positions_raw, [id]: p };
-                    this.node_pos(id, p);
-                    return;
-                }
-                if (!this.dragging)
-                    return;
-                // Pan: opposite direction (world stays under pointer)
-                this.pan_x(this.pan_x() - dx);
-                this.pan_y(this.pan_y() - dy);
-            }
-            pan_end() {
-                this.dragging = false;
-                if (this.drag_id()) {
-                    if (this.moved_px >= this.DRAG_THRESHOLD) {
-                        this.just_dragged = this.drag_id();
-                    }
-                    this.drag_id('');
-                }
-            }
-            // Convert pointer client coords → svg userspace via native CTM.
-            // Handles viewBox + preserveAspectRatio + zoom/pan in one step.
-            client_to_svg(event) {
-                const svg = this.dom_node();
-                const ctm = svg.getScreenCTM();
-                if (!ctm)
-                    return { x: 0, y: 0 };
-                const pt = svg.createSVGPoint();
-                pt.x = event.clientX;
-                pt.y = event.clientY;
-                const local = pt.matrixTransform(ctm.inverse());
-                return { x: local.x, y: local.y };
-            }
-            // Lazily-computed initial FR layout — memoized so first render already shows
-            // nodes settled into the circular bound, not the raw square mock coords.
-            initial_positions() {
-                return $raggu_web_front_explorer_forcegraph_initial_positions(this.nodes(), this.node_radii());
-            }
-            // Seed positions on first read, or re-seed when the node set changes
-            // (e.g. dataset switched, new fetch result arrived) — old cell may still
-            // hold coords for a different set of nodes.
-            ensure_positions() {
-                let p = this.positions();
-                const nodes = this.nodes();
-                if (Object.keys(p).length !== nodes.length) {
-                    // После ремоунта positions-ячейка пуста — восстанавливаем осевшую
-                    // раскладку из module-кэша, чтобы не переигрывать spring-in.
-                    const key = this.graph_key();
-                    const cached = key ? $raggu_web_front_explorer_forcegraph_layout_cache.get(key) : undefined;
-                    if (cached && Object.keys(cached).length === nodes.length) {
-                        p = { ...cached };
-                    }
-                    else {
-                        p = { ...this.initial_positions() };
-                    }
-                    this.velocities = {};
-                    this.positions(p);
-                }
-                return p;
-            }
-            // Per-node velocity — the state that makes drags ripple through edges
-            // then die via damping instead of shaking the whole graph each frame.
-            velocities = {};
-            // Позиции живут в ДВУХ видах: плоский нереактивный словарь для физики
-            // (positions_raw) и гранулярные keyed-мемы для рендера (node_pos).
-            // Запись позиции одного узла инвалидирует только его координаты —
-            // а не все 20k+ элементов, как это делал единый мем-объект.
-            positions_raw = {};
-            node_pos(id, next) {
-                return next ?? null;
-            }
-            // Совместимость со старым интерфейсом (тесты пишут сюда целиком)
-            positions(next) {
-                if (next !== undefined) {
-                    this.positions_raw = next;
-                    for (const id in next)
-                        this.node_pos(id, next[id]);
-                }
-                return this.positions_raw;
-            }
-            // Подвижное подмножество текущего drag (узел + соседи). Живёт до
-            // остановки симуляции — хвост после отпускания тоже локальный.
-            drag_mobile = null;
-            adjacency() {
-                const m = {};
-                for (const e of this.edges()) {
-                    (m[e.source] ??= []).push(e.target);
-                    (m[e.target] ??= []).push(e.source);
-                }
-                return m;
-            }
-            // Bundle the tunable params ( declared as view.tree props with defaults ).
-            layout_params() {
-                return {
-                    gravity: this.gravity(),
-                    force_scale: this.force_scale(),
-                    damping: this.damping(),
-                    min_move: this.min_move(),
-                    // Рыхлость как в Obsidian: слабые пружины, хабы не сжимают соседей
-                    spring: this.spring(),
-                    // Крупный граф двигаем медленнее — drag не разгоняет всю кучу
-                    max_speed: this.max_speed() * this.size_scale(),
-                    // …и с короткими пружинами, чтобы раскладка не расползалась за вьюпорт
-                    k_scale: this.size_scale(),
-                    // Затухание: силы гаснут со временем симуляции, дребезг умирает
-                    heat: this.sim_alpha,
-                    // Радиусы для расталкивания — кружки не наезжают друг на друга
-                    radii: this.node_radii(),
-                    // Локальная симуляция во время/после drag на крупном графе
-                    mobile: this.drag_mobile,
-                };
-            }
-            // One sim tick.
-            tick() {
-                const positions = this.ensure_positions();
-                const next = $raggu_web_front_explorer_forcegraph_tick_layout(this.nodes(), this.edges(), positions, this.velocities, this.drag_id(), this.layout_params());
-                this.velocities = next.velocities;
-                // Пиковая скорость по узлам — сигнал «граф осел» для ранней остановки
-                let peak = 0;
-                for (const id in next.velocities) {
-                    const v = next.velocities[id];
-                    const speed = Math.sqrt(v.vx * v.vx + v.vy * v.vy);
-                    if (speed > peak)
-                        peak = speed;
-                }
-                this.peak_speed = peak;
-                this.collide_peak = next.collide_peak;
-                // Точечные записи: инвалидируем координаты только реально
-                // сдвинувшихся узлов — замороженные не трогают DOM вовсе
-                const prev = this.positions_raw;
-                this.positions_raw = next.positions;
-                for (const id in next.positions) {
-                    const a = prev[id];
-                    const b = next.positions[id];
-                    if (!a || Math.abs(a.x - b.x) > 1e-4 || Math.abs(a.y - b.y) > 1e-4) {
-                        this.node_pos(id, b);
-                    }
-                }
-                // Кэшируем осевшую раскладку по dataset_id — переживёт ремоунт вкладки.
-                const key = this.graph_key();
-                if (key)
-                    $raggu_web_front_explorer_forcegraph_layout_cache.set(key, next.positions);
-            }
-            // Continuous simulation loop driven by requestAnimationFrame.
-            // Runs until frame budget exhausted AND no drag is active. While the
-            // user is dragging, budget is re-armed each frame so neighbors keep
-            // settling smoothly around the moved node.
-            sim_running = false;
-            sim_frames_left = 0;
-            sim_ticks = 0;
-            peak_speed = Infinity;
-            collide_peak = 0;
-            frame_flip = false;
-            SIM_INITIAL_FRAMES = 260;
-            SIM_DRAG_FRAMES = 60;
-            // Alpha-cooling (как в d3-force): множитель сил, тает каждый тик.
-            // Осцилляции вокруг равновесия гаснут вместе с ним — вместо дребезга
-            // до конца бюджета кадров граф плавно замирает за секунду-полторы.
-            sim_alpha = 1;
-            ALPHA_DECAY = 0.97;
-            ALPHA_MIN = 0.03;
-            ALPHA_REHEAT = 0.3;
-            ALPHA_DRAG = 0.5;
-            // Хвост симуляции после отпускания узла — на крупном графе короче
-            drag_frames() {
-                return this.big_graph() ? 45 : this.SIM_DRAG_FRAMES;
-            }
-            start_sim(frames = this.drag_frames(), heat = this.ALPHA_REHEAT) {
-                this.sim_frames_left = Math.max(this.sim_frames_left, frames);
-                if (this.sim_running) {
-                    this.sim_alpha = Math.max(this.sim_alpha, heat);
-                    return;
-                }
-                if (typeof window === 'undefined')
-                    return;
-                this.sim_running = true;
-                this.sim_ticks = 0;
-                this.sim_alpha = heat;
-                this.peak_speed = Infinity;
-                this.collide_peak = Infinity;
-                const loop = () => {
-                    if (!this.sim_running)
-                        return;
-                    // Во время drag на крупном графе тик через кадр: DOM не успевает
-                    // обновлять сотни узлов на каждый RAF, полукадровая частота
-                    // оставляет бюджет самому перетаскиванию
-                    this.frame_flip = !this.frame_flip;
-                    if (this.big_graph() && this.drag_id() && this.frame_flip) {
-                        requestAnimationFrame(loop);
-                        return;
-                    }
-                    // Пока данные с бэка грузятся, tick кидает wire-promise. Такие
-                    // кадры не считаем ни тиками, ни затуханием — иначе симуляция
-                    // «остывает» и глохнет до прихода данных, оставив наезды узлов.
-                    let ok = true;
-                    try {
-                        this.tick();
-                    }
-                    catch {
-                        ok = false;
-                    }
-                    if (ok) {
-                        this.sim_ticks++;
-                        this.sim_alpha = Math.max(0, this.sim_alpha * this.ALPHA_DECAY);
-                    }
-                    if (this.drag_id()) {
-                        this.sim_frames_left = Math.max(this.sim_frames_left, this.drag_frames());
-                        this.sim_alpha = Math.max(this.sim_alpha, this.ALPHA_DRAG);
-                    }
-                    this.sim_frames_left--;
-                    // Граф осел (всё ниже порога заморозки) либо остыл (alpha на нуле) —
-                    // дожигать бюджет кадров незачем. Но пока коллизии заметно
-                    // раздвигают узлы, не глохнем — иначе останутся перекрытия.
-                    const settled = ok && this.sim_ticks > 15
-                        && (this.peak_speed < this.min_move() || this.sim_alpha < this.ALPHA_MIN)
-                        && this.collide_peak < 0.4;
-                    if ((this.sim_frames_left <= 0 || settled) && !this.drag_id()) {
-                        this.sim_running = false;
-                        this.drag_mobile = null;
-                        return;
-                    }
-                    requestAnimationFrame(loop);
-                };
-                requestAnimationFrame(loop);
-            }
-            // Reactive kick — reading every tunable param here means the mem cell
-            // invalidates whenever any of them changes. dom_tree reads it below,
-            // so slider tweaks (and dataset switches) restart the sim automatically.
-            params_kick() {
-                // Register deps on all sim inputs
-                this.gravity();
-                this.force_scale();
-                this.spring();
-                this.damping();
-                this.min_move();
-                this.max_speed();
-                this.nodes(); // rebuild sim on new graph
-                // Idempotent: re-arms frame budget; starts loop if it was stopped
-                if (!this.huge_graph())
-                    this.start_sim(this.drag_frames());
-                return null;
-            }
-            // Kick off the initial spring-in exactly once, on first mount.
-            initial_sim_started = false;
-            dom_tree() {
-                this.params_kick();
-                const tree = super.dom_tree();
-                if (!this.initial_sim_started) {
-                    this.initial_sim_started = true;
-                    // Бэковая раскладка + стартовое расталкивание уже дают картинку —
-                    // на огромном графе симуляция включится только при drag.
-                    if (!this.huge_graph()) {
-                        // Уже раскладывали этот граф — берём осевшие позиции из кэша и
-                        // гоняем лишь короткую стабилизацию вместо полного spring-in.
-                        const key = this.graph_key();
-                        const cached = key && $raggu_web_front_explorer_forcegraph_layout_cache.has(key);
-                        this.start_sim(cached ? this.drag_frames() : this.SIM_INITIAL_FRAMES, cached ? this.ALPHA_REHEAT : 1);
-                    }
-                }
-                return tree;
-            }
-            // --- крупные графы: масштаб визуала и физики от числа узлов ---
-            // Плавный коэффициент 1 → 0.45: на сотнях узлов кружки, рёбра и
-            // скорость движения ужимаются, иначе граф сливается в кашу.
-            size_scale() {
-                const n = this.nodes().length;
-                return Math.max(0.45, Math.min(1, Math.sqrt(220 / Math.max(1, n))));
-            }
-            // Порог «крупного» графа — дальше экономим на подписях и кадрах симуляции
-            big_graph() {
-                return this.nodes().length > 300;
-            }
-            // «Огромный» граф: тик стоит ~100мс+, авто-симуляцию не гоняем вовсе —
-            // физика включается только на время перетаскивания узла
-            huge_graph() {
-                return this.nodes().length > 2000;
-            }
-            // Плотность рёбер: полупрозрачные линии при наложении складываются и
-            // жирнеют, поэтому чем рёбер больше, тем тоньше и бледнее фоновые.
-            edge_scale() {
-                const e = this.edges().length;
-                return Math.max(0.35, Math.min(1, Math.sqrt(150 / Math.max(1, e))));
-            }
-            node_by_id() {
-                const m = {};
-                for (const n of this.nodes())
-                    m[n.id] = n;
-                return m;
-            }
-            node_views() {
-                return this.nodes().map(n => this.Node(n.id));
-            }
-            edge_views() {
-                return this.edges().map(e => this.Edge(e.id));
-            }
-            // Effective node position: live keyed cell (drag/sim output) first,
-            // then the memoized initial FR layout, then raw mock as last resort.
-            pos(id) {
-                const live = this.node_pos(id);
-                if (live)
-                    return live;
-                return this.initial_positions()[id] ?? this.node_by_id()[id];
-            }
-            // Used in view.tree as `data-node-id` attr so pan_start can identify node-target.
-            node_id(id) { return id; }
-            // Node accessors (keyed) — return strings, SVG attrs expect string
-            node_x(id) { return String(this.pos(id).x); }
-            node_y(id) { return String(this.pos(id).y); }
-            // radius = base + growth * degree. Linear scale — hubs visually dominate,
-            // which is what we want for a demo graph where the whole point is spotting
-            // the well-connected nodes at a glance.
-            // Radius scales with sqrt(degree), not degree — real graphs have hubs with
-            // degree in the hundreds, and a linear scale blows them up to cover the
-            // whole canvas. Capped so even a 500-degree hub stays readable.
-            node_radius_num(id) {
-                const n = this.node_by_id()[id];
-                const s = this.size_scale();
-                const r = (this.node_size_base() + this.node_size_growth() * Math.sqrt(n.degree)) * s;
-                return Math.min(r, 22 * s);
-            }
-            node_radius(id) {
-                return String(this.node_radius_num(id));
-            }
-            // Карта радиусов для коллизий в симуляции — в svg-юнитах, как позиции
-            node_radii() {
-                const m = {};
-                for (const n of this.nodes())
-                    m[n.id] = this.node_radius_num(n.id);
-                return m;
-            }
-            node_color(id) {
-                // При активном фильтре сообществ узлы выбранных красим в цвет сообщества
-                const cs = this.comm_set();
-                if (cs.size) {
-                    const comm = this.node_comm(id);
-                    if (cs.has(comm))
-                        return this.comm_color(comm) || $raggu_web_front_explorer_forcegraph_type_color(this.node_by_id()[id].type);
-                }
-                return $raggu_web_front_explorer_forcegraph_type_color(this.node_by_id()[id].type);
-            }
-            // Фильтры подсветки: поиск по label, тип узла и/или тип связи из легенд.
-            // Непустой фильтр приглушает узлы и рёбра, которые не матчатся.
-            search_lc() {
-                return this.search().trim().toLowerCase();
-            }
-            // Выбранные в выпадашке сообщества — Set для O(1) проверок
-            comm_set() {
-                return new Set(this.filter_comms());
-            }
-            node_comm(id) {
-                return this.node_by_id()[id]?.community ?? '';
-            }
-            comm_color(id) {
-                return this.comm_colors()[id] ?? '';
-            }
-            filter_active() {
-                return Boolean(this.search_lc() || this.filter_type() || this.filter_relation() || this.comm_set().size);
-            }
-            node_matches(id) {
-                const n = this.node_by_id()[id];
-                const t = this.filter_type();
-                if (t && n?.type !== t)
-                    return false;
-                const s = this.search_lc();
-                if (s && !(n?.label ?? '').toLowerCase().includes(s))
-                    return false;
-                // Фильтр по типу связи подсвечивает концы матчащихся рёбер
-                const r = this.filter_relation();
-                if (r && !this.node_has_relation(id, r))
-                    return false;
-                const cs = this.comm_set();
-                if (cs.size && !cs.has(n?.community ?? ''))
-                    return false;
-                return true;
-            }
-            relation_nodes() {
-                const m = {};
-                for (const e of this.edges()) {
-                    ;
-                    (m[e.relation] ??= new Set()).add(e.source);
-                    m[e.relation].add(e.target);
-                }
-                return m;
-            }
-            node_has_relation(id, rel) {
-                return this.relation_nodes()[rel]?.has(id) ?? false;
-            }
-            // Наведённое/выбранное ребро — его концы ведут себя как hovered-узлы.
-            active_edge() {
-                const id = this.hovered_edge_id() || this.selected_edge_id();
-                return id ? this.edge_by_id()[id] ?? null : null;
-            }
-            edge_endpoint(id) {
-                const e = this.active_edge();
-                return Boolean(e && (e.source === id || e.target === id));
-            }
-            // Наведённый/выбранный узел + его соседи. Остальное затемняем —
-            // симметрично эффекту наведения на ребро.
-            active_node_hood() {
-                const id = this.active_id();
-                if (!id)
-                    return null;
-                const hood = new Set([id]);
-                for (const e of this.edges()) {
-                    if (e.source === id)
-                        hood.add(e.target);
-                    if (e.target === id)
-                        hood.add(e.source);
-                }
-                return hood;
-            }
-            // Базовая непрозрачность узла зависит ТОЛЬКО от фильтров: ховер гасит
-            // базовые слои одним атрибутом на группу и рисует окрестность в overlay,
-            // поэтому наведение не инвалидирует тысячи элементов.
-            node_opacity(id) {
-                return this.node_matches(id) ? '1' : '0.12';
-            }
-            // Ховер срабатывает после паузы курсора (dwell): быстрое проведение
-            // по графу не дёргает подсветку. Снятие — мгновенное.
-            hover_timer = null;
-            HOVER_DWELL_MS = 200;
-            hover_after(fire) {
-                this.hover_cancel();
-                this.hover_timer = new this.$.$mol_after_timeout(this.HOVER_DWELL_MS, fire);
-            }
-            hover_cancel() {
-                this.hover_timer?.destructor();
-                this.hover_timer = null;
-            }
-            hover_enter(id) {
-                this.hover_after(() => this.hovered_id(id));
-                return null;
-            }
-            hover_leave() {
-                this.hover_cancel();
-                this.hovered_id('');
-                return null;
-            }
-            // Edge accessors (keyed)
-            edge_by_id() {
-                const m = {};
-                for (const e of this.edges())
-                    m[e.id] = e;
-                return m;
-            }
-            edge_x1(id) { return String(this.pos(this.edge_by_id()[id].source).x); }
-            edge_y1(id) { return String(this.pos(this.edge_by_id()[id].source).y); }
-            edge_x2(id) { return String(this.pos(this.edge_by_id()[id].target).x); }
-            edge_y2(id) { return String(this.pos(this.edge_by_id()[id].target).y); }
-            // Used in view.tree as `data-edge-id` attr — mirrors node_id.
-            edge_id(id) { return id; }
-            // Edge is "active" when hovered or selected directly (not via incident node).
-            edge_active(id) {
-                return this.hovered_edge_id() === id || this.selected_edge_id() === id;
-            }
-            edge_base_width(id) {
-                const e = this.edge_by_id()[id];
-                return (e.strength * 1.5 + 0.4) * this.size_scale() * this.edge_scale();
-            }
-            edge_width(id) {
-                return String(this.edge_base_width(id));
-            }
-            edge_matches(id) {
-                const e = this.edge_by_id()[id];
-                const r = this.filter_relation();
-                if (r && e.relation !== r)
-                    return false;
-                // Сообщества: подсвечиваем только ВНУТРЕННИЕ рёбра — оба конца
-                // в одном и том же выбранном сообществе
-                const cs = this.comm_set();
-                if (cs.size) {
-                    const ca = this.node_comm(e.source);
-                    if (ca !== this.node_comm(e.target) || !cs.has(ca))
-                        return false;
-                }
-                return this.node_matches(e.source) && this.node_matches(e.target);
-            }
-            // База без ховер-зависимостей: только фильтры и сообщества
-            edge_opacity(id) {
-                if (this.filter_active() && !this.edge_matches(id))
-                    return '0.08';
-                // Внутренние рёбра выбранных сообществ — ярче фона
-                if (this.comm_set().size && this.edge_matches(id))
-                    return '0.85';
-                // Фоновая яркость тает с числом рёбер — иначе серая сетка
-                return String(+(0.55 * this.edge_scale()).toFixed(2));
-            }
-            edge_color(id) {
-                const e = this.edge_by_id()[id];
-                // Внутреннее ребро выбранного сообщества — в его цвет
-                const cs = this.comm_set();
-                if (cs.size && this.edge_matches(id)) {
-                    const c = this.comm_color(this.node_comm(e.source));
-                    if (c)
-                        return c;
-                }
-                return '#7a7672';
-            }
-            edge_hover_enter(id) {
-                this.hover_after(() => this.hovered_edge_id(id));
-                return null;
-            }
-            edge_hover_leave() {
-                this.hover_cancel();
-                this.hovered_edge_id('');
-                return null;
-            }
-            // Клик по ребру (линии или подписи) выбирает связь и снимает выбор узла —
-            // aside показывает либо карточку сущности, либо карточку связи.
-            edge_click(id) {
-                if (this.moved_px >= this.DRAG_THRESHOLD)
-                    return null;
-                this.selected_edge_id(id);
-                this.selected_id('');
-                return null;
-            }
-            selected_edge() {
-                const id = this.selected_edge_id();
-                return id ? this.edge_by_id()[id] ?? null : null;
-            }
-            // ---- always-on labels ----
-            // Пустые подписи не рендерим вовсе: на крупном графе тысячи холостых
-            // <text> с пересчётом координат каждый тик — главный источник лагов.
-            node_label_views() {
-                return this.nodes()
-                    .filter(n => this.node_label_text(n.id) !== '')
-                    .map(n => this.Node_label(n.id));
-            }
-            edge_label_views() {
-                return this.edges()
-                    .filter(e => this.edge_label_text(e.id) !== '')
-                    .map(e => this.Edge_label(e.id));
-            }
-            // Font sizes live in svg units, so they shrink on zoom-out. sqrt easing
-            // (same as tooltip) keeps labels from ballooning when zoomed in close.
-            node_label_font_size() {
-                const s = Math.max(0.7, this.size_scale());
-                return String(Math.max(4, Math.min(14, 10 * s / Math.sqrt(this.screen_scale()))));
-            }
-            edge_label_font_size() {
-                return String(Math.max(3, Math.min(11, 8 / Math.sqrt(this.screen_scale()))));
-            }
-            node_label_x(id) { return String(this.pos(id).x); }
-            node_label_y(id) {
-                const fs = parseFloat(this.node_label_font_size());
-                return String(this.pos(id).y + this.node_radius_num(id) + fs + 2);
-            }
-            // «Когда места хватает»: подпись растёт из видимого размера узла на экране
-            // (радиус × zoom) — мелкие узлы при отдалении остаются без подписей.
-            node_label_vis(id) {
-                const r_px = this.node_radius_num(id) * this.screen_scale();
-                // На крупном графе подписи только у заметных хабов, иначе каша;
-                // приближение растит r_px — подписи проявляются по мере зума
-                const min_px = this.big_graph() ? 11 : 7;
-                return Math.max(0, Math.min(1, (r_px - min_px) / 3));
-            }
-            // База: подписи хабов по зуму и фильтрам. Подписи окрестности ховера
-            // рисует overlay — база от наведения не зависит.
-            node_label_text(id) {
-                if (!this.node_matches(id))
-                    return '';
-                // Порог повыше нуля: у самого порога подпись была бы почти прозрачной
-                if (this.node_label_vis(id) <= 0.3)
-                    return '';
-                return this.node_by_id()[id]?.label ?? '';
-            }
-            node_label_opacity(id) {
-                // Быстрый разгон до непрозрачности — долгий fade читался как баг
-                return String(Math.min(1, 0.75 + this.node_label_vis(id) * 0.25));
-            }
-            edge_label_mid(id) {
-                const e = this.edge_by_id()[id];
-                const a = this.pos(e.source);
-                const b = this.pos(e.target);
-                return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-            }
-            edge_label_x(id) { return String(this.edge_label_mid(id).x); }
-            edge_label_y(id) { return String(this.edge_label_mid(id).y); }
-            // Подпись влезает в свободную длину ребра (за вычетом кружков узлов)
-            // и читаема на экране?
-            edge_label_fits(id) {
-                const e = this.edge_by_id()[id];
-                const rel = e?.relation ?? '';
-                if (!rel)
-                    return false;
-                const fs = parseFloat(this.edge_label_font_size());
-                if (fs * this.screen_scale() < 4)
-                    return false; // нечитаемая пыль
-                const a = this.pos(e.source);
-                const b = this.pos(e.target);
-                const len = Math.hypot(b.x - a.x, b.y - a.y)
-                    - this.node_radius_num(e.source) - this.node_radius_num(e.target);
-                const need = rel.length * fs * 0.62 + fs * 2;
-                return len >= need;
-            }
-            // База: на крупном графе фоновые подписи рёбер — серая пыль, их рисует
-            // только overlay при ховере. От наведения база не зависит.
-            edge_label_text(id) {
-                if (this.big_graph())
-                    return '';
-                if (this.filter_active() && !this.edge_matches(id))
-                    return '';
-                return this.edge_label_fits(id) ? this.edge_by_id()[id]?.relation ?? '' : '';
-            }
-            edge_label_opacity(id) {
-                return '0.85';
-            }
-            // Suppress click that fires right after node-drag (drag_id was just released)
-            just_dragged = '';
-            click(id) {
-                if (this.just_dragged === id) {
-                    this.just_dragged = '';
-                    return null;
-                }
-                this.selected_id(id);
-                this.selected_edge_id('');
-                this.select(id);
-                return null;
-            }
-            // Background click (anywhere not on a node circle or an edge) → deselect
-            bg_click(event) {
-                if (!event)
-                    return;
-                const target = event.target;
-                if (target.getAttribute('data-node-id'))
-                    return;
-                if (target.getAttribute('data-edge-id'))
-                    return;
-                this.selected_id('');
-                this.selected_edge_id('');
-                this.select('');
-                return null;
-            }
-            // ---- overlay-слой подсветки ----
-            // База при активном узле/ребре гасится одним атрибутом на группу
-            // (см. data-forcegraph-dim), а сюда рендерится только окрестность —
-            // ховер стоит десятки элементов вместо тысяч.
-            dim_active() {
-                return Boolean(this.active_id() || this.active_edge());
-            }
-            overlay_views() {
-                const edge = this.active_edge();
-                if (edge) {
-                    return [
-                        this.Overlay_edge(edge.id),
-                        this.Overlay_node(edge.source),
-                        this.Overlay_node(edge.target),
-                        this.Overlay_label(edge.source),
-                        this.Overlay_label(edge.target),
-                        this.Overlay_edge_label(edge.id),
-                    ];
-                }
-                const id = this.active_id();
-                if (!id)
-                    return [];
-                const hood = this.active_node_hood();
-                const views = [];
-                for (const e of this.edges()) {
-                    if (e.source !== id && e.target !== id)
-                        continue;
-                    views.push(this.Overlay_edge(e.id));
-                    if (this.overlay_edge_label_text(e.id))
-                        views.push(this.Overlay_edge_label(e.id));
-                }
-                const label_all = hood.size <= 22;
-                for (const nid of hood) {
-                    views.push(this.Overlay_node(nid));
-                    // Имя активного узла показывает tooltip, соседей подписываем
-                    // пока их разумно мало
-                    if (nid !== id && label_all)
-                        views.push(this.Overlay_label(nid));
-                }
-                return views;
-            }
-            overlay_label_text(id) {
-                return this.node_by_id()[id]?.label ?? '';
-            }
-            overlay_node_stroke_width(id) {
-                return id === this.active_id() ? '2.5' : '1.5';
-            }
-            overlay_edge_width(id) {
-                const base = this.edge_base_width(id);
-                return String(this.edge_active(id)
-                    ? Math.max(base * 2.5, 1.2)
-                    : Math.max(base * 2, 1));
-            }
-            // Тип связи: у активного ребра всегда, у рёбер окрестности — если влезает
-            overlay_edge_label_text(id) {
-                const rel = this.edge_by_id()[id]?.relation ?? '';
-                if (!rel)
-                    return '';
-                if (this.edge_active(id))
-                    return rel;
-                return this.edge_label_fits(id) ? rel : '';
-            }
-            // Tooltip — single floating label above hovered-OR-selected node
-            active_id() { return this.hovered_id() || this.selected_id(); }
-            // Conditional sub-list — render bg+text only when an active node exists
-            tooltip_sub() {
-                return this.active_id()
-                    ? [this.Tooltip_bg(), this.Tooltip_text()]
-                    : [];
-            }
-            tooltip_text() {
-                const id = this.active_id();
-                return id ? this.node_by_id()[id]?.label ?? '' : '';
-            }
-            tooltip_font_size() {
-                return String(Math.max(6, Math.min(12, 11 / Math.sqrt(this.screen_scale()))));
-            }
-            // Position tooltip above the active node, in svg space
-            tooltip_anchor() {
-                const id = this.active_id();
-                if (!id)
-                    return { x: 0, y: 0, r: 0 };
-                return { x: this.pos(id).x, y: this.pos(id).y, r: this.node_radius_num(id) };
-            }
-            tooltip_x() {
-                return String(this.tooltip_anchor().x);
-            }
-            // Text baseline is the middle of the bg box; sits above circle with padding
-            tooltip_y() {
-                const a = this.tooltip_anchor();
-                const fs = parseFloat(this.tooltip_font_size());
-                return String(a.y - a.r - 6 - fs * 0.7);
-            }
-            // Bg sized roughly by char-count × char-width
-            tooltip_bg_w() {
-                const text = this.tooltip_text();
-                const fs = parseFloat(this.tooltip_font_size());
-                return String(text.length * fs * 0.6 + 10);
-            }
-            tooltip_bg_h() {
-                return String(parseFloat(this.tooltip_font_size()) + 8);
-            }
-            tooltip_bg_x() {
-                return String(this.tooltip_anchor().x - parseFloat(this.tooltip_bg_w()) / 2);
-            }
-            tooltip_bg_y() {
-                const a = this.tooltip_anchor();
-                return String(a.y - a.r - 6 - parseFloat(this.tooltip_bg_h()));
-            }
-            // Selected-node helpers consumed by Aside
-            selected_node() {
-                const id = this.selected_id();
-                return id ? this.node_by_id()[id] ?? null : null;
-            }
-            selected_color() {
-                const n = this.selected_node();
-                return $raggu_web_front_explorer_forcegraph_type_color(n?.type ?? '');
-            }
-            // Edges incident to selected node, with the OTHER node's label
-            selected_relations() {
-                const id = this.selected_id();
-                if (!id)
-                    return [];
-                const idx = this.node_by_id();
-                return this.edges()
-                    .filter(e => e.source === id || e.target === id)
-                    .map(e => {
-                    const other_id = e.source === id ? e.target : e.source;
-                    return { relation: e.relation, target_label: idx[other_id]?.label ?? other_id };
-                });
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "world_size", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "computed_view_box", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "wheel", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "pan_start", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "pan_move", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "pan_end", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "initial_positions", null);
-        __decorate([
-            $mol_mem_key
-        ], $raggu_web_front_explorer_forcegraph.prototype, "node_pos", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "adjacency", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "tick", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "params_kick", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "dom_tree", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "size_scale", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "edge_scale", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "node_by_id", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "node_radii", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "comm_set", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "relation_nodes", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "active_node_hood", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "hover_enter", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "hover_leave", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph.prototype, "edge_by_id", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "edge_hover_enter", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "edge_hover_leave", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "edge_click", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "click", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph.prototype, "bg_click", null);
-        $$.$raggu_web_front_explorer_forcegraph = $raggu_web_front_explorer_forcegraph;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-/** @see $bog_builderui_tokens */
-var $;
-(function ($) {
-    $mol_style_define($raggu_web_front_explorer_forcegraph, {
-        width: '100%',
-        height: '100%',
-        display: 'block',
-        // Disable browser default drag actions during pointer-capture:
-        // - text selection on drag
-        // - touch scroll/zoom gestures
-        // - native image drag
-        userSelect: 'none',
-        touchAction: 'none',
-    });
-    // SVG stroke/fill don't accept $mol_style_func in the typed-prop schema,
-    // so wire tokens through raw CSS via style_attach — same trick mol_svg uses
-    // for its own text-box background. Selectors match by data-* set on the
-    // tooltip elements in view.tree.
-    $mol_style_attach('raggu/web/front/explorer/forcegraph/forcegraph.view.css', '[data-forcegraph-tooltip-bg] {\n'
-        + '\tfill: var(--bog_builderui_card);\n'
-        + '\tstroke: var(--bog_builderui_line);\n'
-        + '}\n'
-        + '[data-forcegraph-tooltip-text] {\n'
-        + '\tfill: var(--bog_builderui_text);\n'
-        + '}\n'
-        // Halo (paint-order: stroke) отделяет подписи от линий графа под ними.
-        + '[data-forcegraph-node-label] {\n'
-        + '\tfill: var(--bog_builderui_text);\n'
-        + '\tpaint-order: stroke;\n'
-        + '\tstroke: var(--bog_builderui_back);\n'
-        + '\tstroke-width: 2px;\n'
-        + '\tstroke-opacity: 0.7;\n'
-        + '}\n'
-        + '[data-forcegraph-edge-label] {\n'
-        + '\tfill: var(--bog_builderui_shade);\n'
-        + '\tpaint-order: stroke;\n'
-        + '\tstroke: var(--bog_builderui_back);\n'
-        + '\tstroke-width: 2px;\n'
-        + '\tstroke-opacity: 0.6;\n'
-        + '}\n'
-        // Ховер гасит базовые слои ОДНИМ свойством на группу — вместо
-        // пересчёта opacity у тысяч элементов. Подсветка живёт в G_overlay.
-        + '[data-forcegraph-base] {\n'
-        + '\ttransition: opacity 0.15s ease;\n'
-        + '}\n'
-        + '[data-forcegraph-dim="true"] [data-forcegraph-base] {\n'
-        + '\topacity: 0.22;\n'
-        + '}\n'
-        // Обводка/линии оверлея — темозависимые: белое на светлой теме
-        // поверх приглушённой базы было невидимым
-        + '[raggu_web_front_explorer_forcegraph_overlay_edge] {\n'
-        + '\tstroke: var(--bog_builderui_text);\n'
-        + '}\n'
-        + '[raggu_web_front_explorer_forcegraph_overlay_node] {\n'
-        + '\tstroke: var(--bog_builderui_text);\n'
-        + '}\n');
-})($ || ($ = {}));
-
-;
-	($.$raggu_web_front_explorer_forcegraph_demo) = class $raggu_web_front_explorer_forcegraph_demo extends ($.$mol_example_small) {
-		Theme(){
-			const obj = new this.$.$mol_theme_auto();
-			return obj;
-		}
-		graph_nodes(){
-			return [];
-		}
-		graph_edges(){
-			return [];
-		}
-		Graph(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph();
-			(obj.nodes) = () => ((this.graph_nodes()));
-			(obj.edges) = () => ((this.graph_edges()));
-			(obj.gravity) = () => ((this.gravity()));
-			(obj.force_scale) = () => ((this.force_scale()));
-			(obj.damping) = () => ((this.damping()));
-			(obj.min_move) = () => ((this.min_move()));
-			(obj.max_speed) = () => ((this.max_speed()));
-			(obj.node_size_base) = () => ((this.node_size_base()));
-			(obj.node_size_growth) = () => ((this.node_size_growth()));
-			return obj;
-		}
-		Canvas(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.Graph())]);
-			return obj;
-		}
-		Panel_title(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => (["Physics playground"]);
-			return obj;
-		}
-		Row_n(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("nodes");
-			(obj.info) = () => ("graph size (rebuild on change)");
-			(obj.step) = () => (+10);
-			(obj.value_min) = () => (+10);
-			(obj.value_max) = () => (+2000);
-			(obj.value) = (next) => ((this.graph_n(next)));
-			return obj;
-		}
-		Row_gravity(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("gravity");
-			(obj.info) = () => ("radial pull toward center");
-			(obj.step) = () => (+0.005);
-			(obj.value_min) = () => (+0);
-			(obj.value_max) = () => (+0.3);
-			(obj.value) = (next) => ((this.gravity(next)));
-			return obj;
-		}
-		Row_force(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("force_scale");
-			(obj.info) = () => ("how sharply force becomes velocity");
-			(obj.step) = () => (+0.005);
-			(obj.value_min) = () => (+0);
-			(obj.value_max) = () => (+0.3);
-			(obj.value) = (next) => ((this.force_scale(next)));
-			return obj;
-		}
-		Row_damping(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("damping");
-			(obj.info) = () => ("momentum bleed (higher = springier)");
-			(obj.step) = () => (+0.01);
-			(obj.value_min) = () => (+0.4);
-			(obj.value_max) = () => (+0.98);
-			(obj.value) = (next) => ((this.damping(next)));
-			return obj;
-		}
-		Row_min_move(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("min_move");
-			(obj.info) = () => ("soft freeze gate midpoint");
-			(obj.step) = () => (+0.01);
-			(obj.value_min) = () => (+0);
-			(obj.value_max) = () => (+1);
-			(obj.value) = (next) => ((this.min_move(next)));
-			return obj;
-		}
-		Row_max_speed(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("max_speed");
-			(obj.info) = () => ("tanh-saturated velocity ceiling");
-			(obj.step) = () => (+1);
-			(obj.value_min) = () => (+1);
-			(obj.value_max) = () => (+60);
-			(obj.value) = (next) => ((this.max_speed(next)));
-			return obj;
-		}
-		Row_size_base(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("node_size_base");
-			(obj.info) = () => ("base radius (px), 0 degree");
-			(obj.step) = () => (+0.5);
-			(obj.value_min) = () => (+1);
-			(obj.value_max) = () => (+20);
-			(obj.value) = (next) => ((this.node_size_base(next)));
-			return obj;
-		}
-		Row_size_growth(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph_demo_row();
-			(obj.label) = () => ("node_size_growth");
-			(obj.info) = () => ("radius added per connection");
-			(obj.step) = () => (+0.1);
-			(obj.value_min) = () => (+0);
-			(obj.value_max) = () => (+5);
-			(obj.value) = (next) => ((this.node_size_growth(next)));
-			return obj;
-		}
-		reset(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Reset(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.sub) = () => (["reset defaults"]);
-			(obj.click) = (next) => ((this.reset(next)));
-			return obj;
-		}
-		Panel(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([
-				(this.Panel_title()), 
-				(this.Row_n()), 
-				(this.Row_gravity()), 
-				(this.Row_force()), 
-				(this.Row_damping()), 
-				(this.Row_min_move()), 
-				(this.Row_max_speed()), 
-				(this.Row_size_base()), 
-				(this.Row_size_growth()), 
-				(this.Reset())
-			]);
+		Fixed(){
+			const obj = new this.$.$bog_demo_nozoom_set();
+			(obj.title) = () => ("С фиксом");
+			(obj.fixed) = () => (true);
+			(obj.size) = () => ((this.size()));
 			return obj;
 		}
 		title(){
-			return "Forcegraph physics playground";
-		}
-		plugins(){
-			return [(this.Theme())];
-		}
-		graph_n(next){
-			if(next !== undefined) return next;
-			return +80;
-		}
-		gravity(next){
-			if(next !== undefined) return next;
-			return +0.09;
-		}
-		force_scale(next){
-			if(next !== undefined) return next;
-			return +0.06;
-		}
-		damping(next){
-			if(next !== undefined) return next;
-			return +0.82;
-		}
-		min_move(next){
-			if(next !== undefined) return next;
-			return +0.15;
-		}
-		max_speed(next){
-			if(next !== undefined) return next;
-			return +12;
-		}
-		node_size_base(next){
-			if(next !== undefined) return next;
-			return +4;
-		}
-		node_size_growth(next){
-			if(next !== undefined) return next;
-			return +0.7;
+			return "Поля без зума в Safari";
 		}
 		sub(){
-			return [(this.Canvas()), (this.Panel())];
+			return [
+				(this.Size()), 
+				(this.Plain()), 
+				(this.Fixed())
+			];
 		}
 		tags(){
 			return [
-				"graph", 
-				"force-layout", 
-				"physics"
+				"input", 
+				"zoom", 
+				"safari", 
+				"ios"
 			];
 		}
 		aspects(){
-			return ["Widget/Graph"];
+			return ["Widget/Control"];
 		}
 	};
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Theme"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Graph"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Canvas"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Panel_title"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_n"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_gravity"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_force"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_damping"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_min_move"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_max_speed"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_size_base"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Row_size_growth"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "reset"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Reset"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "Panel"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "graph_n"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "gravity"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "force_scale"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "damping"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "min_move"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "max_speed"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "node_size_base"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo.prototype), "node_size_growth"));
-	($.$raggu_web_front_explorer_forcegraph_demo_row) = class $raggu_web_front_explorer_forcegraph_demo_row extends ($.$mol_view) {
-		Label(){
+	($mol_mem(($.$bog_demo_nozoom.prototype), "size"));
+	($mol_mem(($.$bog_demo_nozoom.prototype), "Size"));
+	($mol_mem(($.$bog_demo_nozoom.prototype), "Plain"));
+	($mol_mem(($.$bog_demo_nozoom.prototype), "Fixed"));
+	($.$bog_demo_nozoom_set) = class $bog_demo_nozoom_set extends ($.$mol_list) {
+		font_size(){
+			return "14px";
+		}
+		Title(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.label())]);
+			(obj.sub) = () => ([(this.title())]);
 			return obj;
 		}
-		Slider(){
-			const obj = new this.$.$mol_number();
-			(obj.value) = (next) => ((this.value(next)));
-			(obj.hint) = () => ((this.label()));
-			(obj.precision) = () => ((this.step()));
-			(obj.value_min) = () => ((this.value_min()));
-			(obj.value_max) = () => ((this.value_max()));
-			return obj;
-		}
-		Row_top(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.Label()), (this.Slider())]);
-			return obj;
-		}
-		Info(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.info())]);
-			return obj;
-		}
-		label(){
-			return "";
-		}
-		info(){
-			return "";
-		}
-		step(){
-			return +1;
-		}
-		value_min(){
-			return +0;
-		}
-		value_max(){
-			return +100;
-		}
-		value(next){
+		string(next){
 			if(next !== undefined) return next;
-			return +0;
-		}
-		sub(){
-			return [(this.Row_top()), (this.Info())];
-		}
-	};
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo_row.prototype), "Label"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo_row.prototype), "Slider"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo_row.prototype), "Row_top"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo_row.prototype), "Info"));
-	($mol_mem(($.$raggu_web_front_explorer_forcegraph_demo_row.prototype), "value"));
-
-
-;
-	($.$raggu_web_front_explorer) = class $raggu_web_front_explorer extends ($.$bog_builderui_div) {
-		outside_click(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		graph_key(){
 			return "";
 		}
-		graph_nodes(){
-			return [];
-		}
-		graph_edges(){
-			return [];
-		}
-		comms_checked(){
-			return [];
-		}
-		comm_color_map(){
-			return {};
-		}
-		Graph(){
-			const obj = new this.$.$raggu_web_front_explorer_forcegraph();
-			(obj.graph_key) = () => ((this.graph_key()));
-			(obj.nodes) = () => ((this.graph_nodes()));
-			(obj.edges) = () => ((this.graph_edges()));
-			(obj.selected_id) = (next) => ((this.selected_id(next)));
-			(obj.selected_edge_id) = (next) => ((this.selected_edge_id(next)));
-			(obj.search) = () => ((this.search()));
-			(obj.filter_type) = () => ((this.type_filter()));
-			(obj.filter_relation) = () => ((this.rel_filter()));
-			(obj.filter_comms) = () => ((this.comms_checked()));
-			(obj.comm_colors) = () => ((this.comm_color_map()));
-			return obj;
-		}
-		Canvas_bg(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Graph())]);
-			return obj;
-		}
-		Filter_search(){
+		String(){
 			const obj = new this.$.$mol_string();
-			(obj.hint) = () => ((this.filter_search_text()));
-			(obj.value) = (next) => ((this.search(next)));
+			(obj.hint) = () => ("Строка");
+			(obj.value) = (next) => ((this.string(next)));
 			return obj;
 		}
-		comms_closed(){
-			return true;
+		String_field(){
+			const obj = new this.$.$mol_form_field();
+			(obj.name) = () => ("$mol_string");
+			(obj.Content) = () => ((this.String()));
+			return obj;
 		}
-		comms_toggle(next){
+		number(next){
 			if(next !== undefined) return next;
-			return null;
+			return +NaN;
 		}
-		comms_btn_label(){
-			return "";
-		}
-		Comms_btn(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.comms_toggle(next))});
-			(obj.sub) = () => ([(this.comms_btn_label())]);
+		Number(){
+			const obj = new this.$.$mol_number();
+			(obj.value) = (next) => ((this.number(next)));
 			return obj;
 		}
-		has_comms_selection(){
-			return false;
-		}
-		comms_clear(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Comms_clear(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_clear_showed": (this.has_comms_selection())});
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.comms_clear(next))});
-			(obj.sub) = () => ([(this.comms_clear_text())]);
+		Number_field(){
+			const obj = new this.$.$mol_form_field();
+			(obj.name) = () => ("$mol_number");
+			(obj.Content) = () => ((this.Number()));
 			return obj;
-		}
-		comm_active(id){
-			return false;
-		}
-		comm_click(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		comm_mark(id){
-			return "";
-		}
-		Comm_mark(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.comm_mark(id))]);
-			return obj;
-		}
-		Comm_dot(id){
-			const obj = new this.$.$bog_builderui_div();
-			return obj;
-		}
-		comm_label(id){
-			return "";
-		}
-		Comm_label(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.comm_label(id))]);
-			return obj;
-		}
-		comm_count(id){
-			return "";
-		}
-		Comm_count(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.comm_count(id))]);
-			return obj;
-		}
-		Comm_row(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_legend_on": (this.comm_active(id))});
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.comm_click(id, next))});
-			(obj.sub) = () => ([
-				(this.Comm_mark(id)), 
-				(this.Comm_dot(id)), 
-				(this.Comm_label(id)), 
-				(this.Comm_count(id))
-			]);
-			return obj;
-		}
-		comm_rows(){
-			return [(this.Comm_row(id))];
-		}
-		Comms_rows(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ((this.comm_rows()));
-			return obj;
-		}
-		Comms_list(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Comms_clear()), (this.Comms_rows())]);
-			return obj;
-		}
-		Comms(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_panel_collapsed": (this.comms_closed())});
-			(obj.sub) = () => ([(this.Comms_btn()), (this.Comms_list())]);
-			return obj;
-		}
-		Filters(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Filter_search()), (this.Comms())]);
-			return obj;
-		}
-		legend_toggle(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Legend_title(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.legend_title_text())]);
-			return obj;
-		}
-		legend_caret(){
-			return "▾";
-		}
-		Legend_caret(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.legend_caret())]);
-			return obj;
-		}
-		Legend_head(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.legend_toggle(next))});
-			(obj.sub) = () => ([(this.Legend_title()), (this.Legend_caret())]);
-			return obj;
-		}
-		legend_active(id){
-			return false;
-		}
-		legend_click(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Legend_dot(id){
-			const obj = new this.$.$bog_builderui_div();
-			return obj;
-		}
-		legend_label(id){
-			return "";
-		}
-		Legend_label(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.legend_label(id))]);
-			return obj;
-		}
-		legend_count(id){
-			return "";
-		}
-		Legend_count(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.legend_count(id))]);
-			return obj;
-		}
-		Legend_row(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_legend_on": (this.legend_active(id))});
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.legend_click(id, next))});
-			(obj.sub) = () => ([
-				(this.Legend_dot(id)), 
-				(this.Legend_label(id)), 
-				(this.Legend_count(id))
-			]);
-			return obj;
-		}
-		legend_rows(){
-			return [(this.Legend_row(id))];
-		}
-		Legend_list(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ((this.legend_rows()));
-			return obj;
-		}
-		Legend(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_panel_collapsed": (this.legend_collapsed())});
-			(obj.sub) = () => ([(this.Legend_head()), (this.Legend_list())]);
-			return obj;
-		}
-		rels_toggle(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Rels_title(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.rels_title_text())]);
-			return obj;
-		}
-		rels_caret(){
-			return "▾";
-		}
-		Rels_caret(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.rels_caret())]);
-			return obj;
-		}
-		Rels_head(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.rels_toggle(next))});
-			(obj.sub) = () => ([(this.Rels_title()), (this.Rels_caret())]);
-			return obj;
-		}
-		rel_legend_active(id){
-			return false;
-		}
-		rel_legend_click(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		rel_legend_label(id){
-			return "";
-		}
-		Rel_row_label(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.rel_legend_label(id))]);
-			return obj;
-		}
-		rel_legend_count(id){
-			return "";
-		}
-		Rel_row_count(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.rel_legend_count(id))]);
-			return obj;
-		}
-		Rel_row(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_legend_on": (this.rel_legend_active(id))});
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.rel_legend_click(id, next))});
-			(obj.sub) = () => ([(this.Rel_row_label(id)), (this.Rel_row_count(id))]);
-			return obj;
-		}
-		rel_legend_rows(){
-			return [(this.Rel_row(id))];
-		}
-		Rels_list(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ((this.rel_legend_rows()));
-			return obj;
-		}
-		Rels(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_panel_collapsed": (this.rels_collapsed())});
-			(obj.sub) = () => ([(this.Rels_head()), (this.Rels_list())]);
-			return obj;
-		}
-		Legends(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Legend()), (this.Rels())]);
-			return obj;
-		}
-		is_mock(){
-			return false;
-		}
-		Mock_badge(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_mock_badge_showed": (this.is_mock())});
-			(obj.sub) = () => ([(this.mock_badge_text())]);
-			return obj;
-		}
-		is_limited(){
-			return false;
-		}
-		limit_text(){
-			return "";
-		}
-		Limit_text(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.limit_text())]);
-			return obj;
-		}
-		can_show_more(){
-			return false;
-		}
-		limit_more(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Limit_more(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_limit_more_showed": (this.can_show_more())});
-			(obj.event) = () => ({...(this.$.$bog_builderui_div.prototype.event.call(obj)), "click": (next) => (this.limit_more(next))});
-			(obj.sub) = () => ([(this.limit_more_text())]);
-			return obj;
-		}
-		Limit_badge(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_limit_badge_showed": (this.is_limited())});
-			(obj.sub) = () => ([(this.Limit_text()), (this.Limit_more())]);
-			return obj;
-		}
-		Canvas(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([
-				(this.Canvas_bg()), 
-				(this.Filters()), 
-				(this.Legends()), 
-				(this.Mock_badge()), 
-				(this.Limit_badge())
-			]);
-			return obj;
-		}
-		aside_toggle(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		aside_caret(){
-			return "⟩";
-		}
-		Aside_toggle(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.event) = () => ({"click": (next) => (this.aside_toggle(next))});
-			(obj.sub) = () => ([(this.aside_caret())]);
-			return obj;
-		}
-		aside_title(){
-			return "";
-		}
-		Aside_title(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.aside_title())]);
-			return obj;
-		}
-		Aside_head(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Aside_toggle()), (this.Aside_title())]);
-			return obj;
-		}
-		Entity_dot(){
-			const obj = new this.$.$bog_builderui_div();
-			return obj;
-		}
-		entity_name(){
-			return "";
-		}
-		Entity_name(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.entity_name())]);
-			return obj;
-		}
-		Entity_head(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Entity_dot()), (this.Entity_name())]);
-			return obj;
-		}
-		entity_type(){
-			return "";
-		}
-		Entity_type(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.entity_type())]);
-			return obj;
-		}
-		entity_desc(){
-			return "";
-		}
-		Entity_desc(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.entity_desc())]);
-			return obj;
-		}
-		relations_title(){
-			return "";
-		}
-		Relations_title(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.relations_title())]);
-			return obj;
-		}
-		rel_type(id){
-			return "";
-		}
-		Rel_type(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.rel_type(id))]);
-			return obj;
-		}
-		rel_target(id){
-			return "";
-		}
-		Rel_target(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.rel_target(id))]);
-			return obj;
-		}
-		Rel(id){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.Rel_type(id)), (this.Rel_target(id))]);
-			return obj;
-		}
-		rel_rows(){
-			return [(this.Rel(id))];
-		}
-		Relations_list(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ((this.rel_rows()));
-			return obj;
-		}
-		ask_click(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Ask_btn(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([(this.ask_btn_text())]);
-			(obj.event) = () => ({"click": (next) => (this.ask_click(next))});
-			return obj;
-		}
-		Aside_body(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.sub) = () => ([
-				(this.Entity_head()), 
-				(this.Entity_type()), 
-				(this.Entity_desc()), 
-				(this.Relations_title()), 
-				(this.Relations_list()), 
-				(this.Ask_btn())
-			]);
-			return obj;
-		}
-		Aside(){
-			const obj = new this.$.$bog_builderui_div();
-			(obj.attr) = () => ({...(this.$.$bog_builderui_div.prototype.attr.call(obj)), "raggu_web_front_explorer_aside_collapsed": (this.aside_collapsed())});
-			(obj.sub) = () => ([(this.Aside_head()), (this.Aside_body())]);
-			return obj;
-		}
-		dataset_id(){
-			return "";
-		}
-		selected_id(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		selected_edge_id(next){
-			if(next !== undefined) return next;
-			return "";
 		}
 		search(next){
 			if(next !== undefined) return next;
 			return "";
 		}
-		type_filter(next){
+		Search(){
+			const obj = new this.$.$mol_search();
+			(obj.query) = (next) => ((this.search(next)));
+			return obj;
+		}
+		Search_field(){
+			const obj = new this.$.$mol_form_field();
+			(obj.name) = () => ("$mol_search");
+			(obj.Content) = () => ((this.Search()));
+			return obj;
+		}
+		text(next){
 			if(next !== undefined) return next;
 			return "";
 		}
-		rel_filter(next){
-			if(next !== undefined) return next;
-			return "";
+		Textarea(){
+			const obj = new this.$.$mol_textarea();
+			(obj.hint) = () => ("Текст в несколько строк");
+			(obj.value) = (next) => ((this.text(next)));
+			return obj;
 		}
-		legend_collapsed(next){
-			if(next !== undefined) return next;
-			return false;
+		Textarea_field(){
+			const obj = new this.$.$mol_form_field();
+			(obj.name) = () => ("$mol_textarea");
+			(obj.Content) = () => ((this.Textarea()));
+			return obj;
 		}
-		rels_collapsed(next){
-			if(next !== undefined) return next;
-			return false;
+		tap_title(){
+			return "Тапни дважды";
 		}
-		aside_collapsed(next){
+		tap(next){
 			if(next !== undefined) return next;
-			return false;
-		}
-		selected(){
 			return null;
 		}
-		selected_edge(){
-			return null;
+		Tap(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.title) = () => ((this.tap_title()));
+			(obj.click) = (next) => ((this.tap(next)));
+			return obj;
 		}
-		node_label(id){
+		title(){
 			return "";
 		}
-		filter_search_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_filter_search_text"));
+		size(){
+			return "14";
 		}
-		aside_title_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_aside_title_text"));
-		}
-		aside_relation_title_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_aside_relation_title_text"));
-		}
-		aside_empty_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_aside_empty_text"));
-		}
-		relations_title_template(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_relations_title_template"));
-		}
-		ask_btn_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_ask_btn_text"));
-		}
-		legend_title_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_legend_title_text"));
-		}
-		rels_title_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_rels_title_text"));
-		}
-		comms_open(next){
-			if(next !== undefined) return next;
+		fixed(){
 			return false;
 		}
-		comms_btn_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_comms_btn_text"));
+		attr(){
+			return {"bog_demo_nozoom_fixed": (this.fixed())};
 		}
-		comms_clear_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_comms_clear_text"));
+		style(){
+			return {"fontSize": (this.font_size())};
 		}
-		limit_template(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_limit_template"));
-		}
-		limit_more_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_limit_more_text"));
-		}
-		mock_badge_text(){
-			return (this.$.$mol_locale.text("$raggu_web_front_explorer_mock_badge_text"));
-		}
-		event(){
-			return {...(super.event()), "click": (next) => (this.outside_click(next))};
-		}
-		sub(){
-			return [(this.Canvas()), (this.Aside())];
+		rows(){
+			return [
+				(this.Title()), 
+				(this.String_field()), 
+				(this.Number_field()), 
+				(this.Search_field()), 
+				(this.Textarea_field()), 
+				(this.Tap())
+			];
 		}
 	};
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "outside_click"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Graph"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Canvas_bg"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Filter_search"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "comms_toggle"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Comms_btn"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "comms_clear"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Comms_clear"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "comm_click"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Comm_mark"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Comm_dot"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Comm_label"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Comm_count"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Comm_row"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Comms_rows"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Comms_list"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Comms"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Filters"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "legend_toggle"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Legend_title"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Legend_caret"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Legend_head"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "legend_click"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Legend_dot"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Legend_label"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Legend_count"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Legend_row"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Legend_list"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Legend"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "rels_toggle"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Rels_title"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Rels_caret"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Rels_head"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "rel_legend_click"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Rel_row_label"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Rel_row_count"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Rel_row"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Rels_list"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Rels"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Legends"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Mock_badge"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Limit_text"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "limit_more"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Limit_more"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Limit_badge"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Canvas"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "aside_toggle"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Aside_toggle"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Aside_title"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Aside_head"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Entity_dot"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Entity_name"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Entity_head"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Entity_type"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Entity_desc"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Relations_title"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Rel_type"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Rel_target"));
-	($mol_mem_key(($.$raggu_web_front_explorer.prototype), "Rel"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Relations_list"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "ask_click"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Ask_btn"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Aside_body"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "Aside"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "selected_id"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "selected_edge_id"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "search"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "type_filter"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "rel_filter"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "legend_collapsed"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "rels_collapsed"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "aside_collapsed"));
-	($mol_mem(($.$raggu_web_front_explorer.prototype), "comms_open"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Title"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "string"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "String"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "String_field"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "number"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Number"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Number_field"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "search"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Search"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Search_field"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "text"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Textarea"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Textarea_field"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "tap"));
+	($mol_mem(($.$bog_demo_nozoom_set.prototype), "Tap"));
 
-
-;
-"use strict";
-var $;
-(function ($) {
-    $.$raggu_web_front_api_ragu_health = {
-        method: "GET",
-        route: "/api/v1/health",
-        params: undefined,
-        query: undefined,
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_capabilities = {
-        method: "GET",
-        route: "/api/v1/capabilities",
-        params: undefined,
-        query: undefined,
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_list_datasets = {
-        method: "GET",
-        route: "/api/v1/datasets",
-        params: undefined,
-        query: {},
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_get_dataset = {
-        method: "GET",
-        route: "/api/v1/datasets/{dataset_id}",
-        params: {},
-        query: {},
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_get_graph = {
-        method: "GET",
-        route: "/api/v1/datasets/{dataset_id}/graph",
-        params: {},
-        query: {},
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_get_node = {
-        method: "GET",
-        route: "/api/v1/datasets/{dataset_id}/graph/nodes/{node_id}",
-        params: {},
-        query: undefined,
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_get_node_neighbors = {
-        method: "GET",
-        route: "/api/v1/datasets/{dataset_id}/graph/nodes/{node_id}/neighbors",
-        params: {},
-        query: {},
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_get_communities = {
-        method: "GET",
-        route: "/api/v1/datasets/{dataset_id}/graph/communities",
-        params: {},
-        query: undefined,
-        body: undefined,
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_create_agent_message = {
-        method: "POST",
-        route: "/api/v1/datasets/{dataset_id}/agent/messages",
-        params: {},
-        query: undefined,
-        body: {},
-        out: {},
-    };
-    $.$raggu_web_front_api_ragu_get_agent_suggestions = {
-        method: "GET",
-        route: "/api/v1/datasets/{dataset_id}/agent/suggestions",
-        params: {},
-        query: {},
-        body: undefined,
-        out: {},
-    };
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    /** Build final URL: substitute `{placeholders}` in route, append querystring. */
-    function $raggu_web_front_api_url(endpoint, route, params, query) {
-        let path = route;
-        if (params) {
-            for (const key in params) {
-                path = path.replace(`{${key}}`, encodeURIComponent(String(params[key])));
-            }
-        }
-        const qs = [];
-        if (query) {
-            for (const key in query) {
-                const val = query[key];
-                if (val === undefined || val === null)
-                    continue;
-                if (Array.isArray(val)) {
-                    for (const item of val)
-                        qs.push(`${encodeURIComponent(key)}=${encodeURIComponent(String(item))}`);
-                }
-                else {
-                    qs.push(`${encodeURIComponent(key)}=${encodeURIComponent(String(val))}`);
-                }
-            }
-        }
-        const suffix = qs.length ? `?${qs.join('&')}` : '';
-        return `${endpoint}${path}${suffix}`;
-    }
-    /**
-     * Backend base URL — the ONE line to change when the backend is deployed.
-     * No path suffix here: operation `route`s already carry `/api/v1/...`
-     * from FastAPI's OpenAPI dump.
-     */
-    $.$raggu_web_front_api_endpoint_default = 'https://ragu-back.duckdns.org';
-    /**
-     * Effective endpoint: the `?api=<url>` app argument overrides the default,
-     * so a freshly deployed backend can be pointed at WITHOUT a rebuild —
-     * e.g. `...test.html#!api=https%3A%2F%2Fback.example.com`.
-     * Reactive: reads propagate via $mol_state_arg, so changing the arg refetches.
-     */
-    function $raggu_web_front_api_endpoint() {
-        return $mol_state_arg.value('api') || $.$raggu_web_front_api_endpoint_default;
-    }
-    $.$raggu_web_front_api_endpoint = $raggu_web_front_api_endpoint;
-    /**
-     * Локаль для бэкенда: RAGU принимает только `ru` | `en`, а $mol_locale.lang()
-     * отдаёт что угодно из navigator.language. Всё, что не русское, считаем
-     * английским — тексты view.tree по умолчанию тоже английские.
-     * Реактивно: смена языка в сайдбаре перефетчивает карточки и подсказки.
-     */
-    function $raggu_web_front_api_locale() {
-        return $mol_locale.lang() === 'ru' ? 'ru' : 'en';
-    }
-    $.$raggu_web_front_api_locale = $raggu_web_front_api_locale;
-    /**
-     * Детали ребра — симметрично get_node. На бэке ручки ПОКА НЕТ, дескриптор
-     * написан руками под согласованный контракт. Когда бэк добавит её в
-     * openapi.json, генератор создаст одноимённую константу в ragu.openapi.ts —
-     * тогда эту удалить (билд сам напомнит конфликтом имён). Фронт до тех пор
-     * фолбэчится на данные из get_graph.
-     */
-    $.$raggu_web_front_api_ragu_get_edge = {
-        method: 'get',
-        route: '/api/v1/datasets/{dataset_id}/graph/edges/{edge_id}',
-        params: {},
-        query: {},
-        body: undefined,
-        out: {},
-    };
-    /**
-     * Typed REST client factory for OpenAPI-generated operation descriptors.
-     *
-     * Returns a callable that takes an operation constant plus options and
-     * synchronously (via wire) returns the parsed JSON body. Any network
-     * error propagates as an exception so `$mol_view` shows an error plate.
-     */
-    $.$raggu_web_front_api = (() => {
-        const init = {
-            credentials: 'omit',
-            cache: 'no-cache',
-        };
-        return function call(op, opts = {}) {
-            const url = $raggu_web_front_api_url($raggu_web_front_api_endpoint(), op.route, opts.params, opts.query);
-            const req = { ...init, method: op.method };
-            if (opts.body !== undefined) {
-                req.headers = { ...(init.headers ?? {}), 'content-type': 'application/json' };
-                req.body = JSON.stringify(opts.body);
-            }
-            return $mol_fetch.json(url, req);
-        };
-    })();
-})($ || ($ = {}));
 
 ;
 "use strict";
@@ -40717,1105 +38748,24 @@ var $;
 (function ($) {
     var $$;
     (function ($$) {
-        // Default page size for the graph endpoint.
-        const GRAPH_LIMIT = 500;
-        // Module-scoped cache keyed by dataset_id. Survives component remount:
-        // switching tabs drops the @$mol_mem cell's subscribers and resets it, so
-        // without this every return to the graph re-fetches and re-runs the layout.
-        const $raggu_web_front_explorer_graph_cache = new Map();
-        // Потолок бэка: get_graph валидирует limit <= 5000 и отвечает 422 выше.
-        // Кнопка «показать больше» упирается в него; URL-арг `limit` — нет,
-        // чтобы можно было проверить поднятый лимит без пересборки фронта.
-        const GRAPH_LIMIT_MAX = 5000;
-        class $raggu_web_front_explorer extends $.$raggu_web_front_explorer {
-            // URL flag `?mock=1` forces the built-in PRNG mock — used for offline demo
-            // and jsdom tests where no live backend is available.
-            mock_flag() {
-                return this.$.$mol_state_arg.value('mock') === '1';
+        class $bog_demo_nozoom_set extends $.$bog_demo_nozoom_set {
+            font_size() {
+                return this.size() + 'px';
             }
-            // Размер выборки графа — URL-арг `limit` (например #!limit=5000).
-            // По умолчанию 500: SVG на тысячах узлов заметно тяжелеет.
-            // Пишется кнопкой «показать больше» на плашке лимита; при значении
-            // по умолчанию арг убирается из URL, чтобы ссылка оставалась чистой.
-            // Чтение сверху НЕ ограничиваем: сейчас бэк режет на 5000 (422), но лимит
-            // там собираются поднимать — фронт должен позволять это проверить.
-            graph_limit(next) {
-                const arg = this.$.$mol_state_arg;
-                if (next !== undefined) {
-                    arg.value('limit', next === GRAPH_LIMIT ? null : String(next));
-                    return next;
-                }
-                const raw = Number(arg.value('limit') ?? '');
-                if (!Number.isFinite(raw) || raw <= 0)
-                    return GRAPH_LIMIT;
-                return Math.round(raw);
+            taps(next) {
+                return next ?? 0;
             }
-            // Ключ кэшей графа и раскладки: датасет + лимит выборки
-            graph_key() {
-                return `${this.dataset_id()}:${this.graph_limit()}`;
+            tap() {
+                this.taps(this.taps() + 1);
             }
-            // Reactive live fetch. While loading, the wire promise is rethrown as
-            // usual; a real transport error falls back to the built-in mock graph
-            // so the demo stays alive without the backend.
-            graph_remote() {
-                const id = this.dataset_id();
-                if (!id)
-                    return null;
-                if (this.mock_flag())
-                    return null;
-                // Возврат на вкладку не должен снова дёргать бэк — отдаём тот же объект,
-                // стабильная identity сохраняет раскладку графа.
-                const key = this.graph_key();
-                const cached = $raggu_web_front_explorer_graph_cache.get(key);
-                if (cached)
-                    return cached;
-                try {
-                    const res = this.$.$raggu_web_front_api($raggu_web_front_api_ragu_get_graph, { params: { dataset_id: id }, query: { limit: this.graph_limit() } });
-                    const nodes = res.nodes.map((n) => ({
-                        id: n.id,
-                        label: n.label,
-                        type: n.entity_type ?? '',
-                        degree: n.degree,
-                        x: n.x,
-                        y: n.y,
-                        community: n.community_id ?? '',
-                        description: n.description ?? '',
-                    }));
-                    const edges = res.edges.map((e) => ({
-                        id: e.id,
-                        source: e.source,
-                        target: e.target,
-                        strength: e.strength,
-                        relation: e.relation_type,
-                        description: e.description ?? '',
-                    }));
-                    const m = res.meta;
-                    const meta = m ? {
-                        total_nodes: m.total_nodes,
-                        returned_nodes: m.returned_nodes,
-                        limit: m.limit,
-                    } : null;
-                    const result = { nodes, edges, meta };
-                    $raggu_web_front_explorer_graph_cache.set(key, result);
-                    return result;
-                }
-                catch (error) {
-                    if ($mol_promise_like(error))
-                        $mol_fail_hidden(error);
-                    console.warn('Graph fetch failed, falling back to mock:', error);
-                    return null;
-                }
-            }
-            // Показываем юзеру плашку, что перед ним мок-граф, а не данные с бэка.
-            is_mock() {
-                return this.graph_remote() === null;
-            }
-            // Легенда строится из фактических типов графа (все, по убыванию),
-            // а не из фиксированного NEREL-набора — схемы разных доменов различаются.
-            legend_entries() {
-                const counts = {};
-                for (const n of this.graph_nodes()) {
-                    counts[n.type] = (counts[n.type] ?? 0) + 1;
-                }
-                return Object.entries(counts)
-                    .map(([type, count]) => ({ type, count }))
-                    .sort((a, b) => b.count - a.count);
-            }
-            legend_rows() {
-                return this.legend_entries().map((_, i) => this.Legend_row(i));
-            }
-            legend_label(i) {
-                return this.legend_entries()[i]?.type ?? '';
-            }
-            legend_count(i) {
-                return String(this.legend_entries()[i]?.count ?? '');
-            }
-            legend_active(i) {
-                return this.type_filter() === this.legend_entries()[i]?.type;
-            }
-            // Цвет точки легенды = цвет узлов этого типа. Style override, т.к. цвет
-            // вычисляется рантайм-функцией, не токеном.
-            Legend_dot(i) {
-                const dot = super.Legend_dot(i);
-                const type = this.legend_entries()[i]?.type ?? '';
-                dot.style = () => ({
-                    background: $raggu_web_front_explorer_forcegraph_type_color(type),
-                });
-                return dot;
-            }
-            // Клик по типу подсвечивает все узлы этого типа (как поиск).
-            // Повторный клик по активному типу снимает фильтр.
-            legend_click(i) {
-                const t = this.legend_entries()[i]?.type ?? '';
-                this.type_filter(this.type_filter() === t ? '' : t);
-                return null;
-            }
-            // Легенда типов связей — симметрична легенде сущностей, но по рёбрам.
-            rel_entries() {
-                const counts = {};
-                for (const e of this.graph_edges()) {
-                    counts[e.relation] = (counts[e.relation] ?? 0) + 1;
-                }
-                return Object.entries(counts)
-                    .map(([type, count]) => ({ type, count }))
-                    .sort((a, b) => b.count - a.count);
-            }
-            rel_legend_rows() {
-                return this.rel_entries().map((_, i) => this.Rel_row(i));
-            }
-            rel_legend_label(i) {
-                return this.rel_entries()[i]?.type ?? '';
-            }
-            rel_legend_count(i) {
-                return String(this.rel_entries()[i]?.count ?? '');
-            }
-            // Тип отношения наведённого/выбранного ребра — подсвечиваем его строку
-            active_relation() {
-                return this.graph_view().active_edge()?.relation ?? '';
-            }
-            rel_legend_active(i) {
-                const t = this.rel_entries()[i]?.type ?? '';
-                return this.rel_filter() === t || this.active_relation() === t;
-            }
-            rel_legend_click(i) {
-                const t = this.rel_entries()[i]?.type ?? '';
-                this.rel_filter(this.rel_filter() === t ? '' : t);
-                return null;
-            }
-            // --- Сообщества: выпадашка с чекбоксами возле поиска ---
-            // Список с бэка (get_communities); для мока/фолбэка группируем узлы
-            // по community. Иерархию Leiden режем до самого крупного уровня.
-            communities() {
-                const ds = this.dataset_id();
-                if (ds && !this.mock_flag()) {
-                    try {
-                        const res = this.$.$raggu_web_front_api($raggu_web_front_api_ragu_get_communities, { params: { dataset_id: ds } });
-                        const all = res.communities ?? [];
-                        if (all.length) {
-                            const top = Math.min(...all.map((c) => c.level ?? 0));
-                            return all
-                                .filter((c) => (c.level ?? 0) === top)
-                                .map((c) => ({ id: c.id, title: c.title || c.id, size: c.size ?? 0 }))
-                                .sort((a, b) => b.size - a.size);
-                        }
-                    }
-                    catch (error) {
-                        if ($mol_promise_like(error))
-                            $mol_fail_hidden(error);
-                    }
-                }
-                const counts = {};
-                for (const n of this.graph_nodes()) {
-                    const c = n.community ?? '';
-                    if (!c)
-                        continue;
-                    counts[c] = (counts[c] ?? 0) + 1;
-                }
-                return Object.entries(counts)
-                    .map(([id, size]) => ({ id, title: id, size }))
-                    .sort((a, b) => b.size - a.size);
-            }
-            // Каждому сообществу свой цвет — по порядку в списке
-            comm_color_map() {
-                const m = {};
-                this.communities().forEach((c, i) => {
-                    m[c.id] = $raggu_web_front_explorer_forcegraph_index_color(i);
-                });
-                return m;
-            }
-            comms_selected(next) {
-                return next ?? [];
-            }
-            // Пересечение выбора с текущим списком: смена датасета не тащит чужой
-            // выбор (id сообществ у датасетов разные — фильтр гасил бы весь граф)
-            comms_checked() {
-                const ids = new Set(this.communities().map(c => c.id));
-                return this.comms_selected().filter(id => ids.has(id));
-            }
-            comm_rows() {
-                return this.communities().map((_, i) => this.Comm_row(i));
-            }
-            comm_label(i) { return this.communities()[i]?.title ?? ''; }
-            // Сколько вершин сообщества реально попало в выборку графа (limit!)
-            comm_visible_counts() {
-                const m = {};
-                for (const n of this.graph_nodes()) {
-                    const c = n.community ?? '';
-                    if (!c)
-                        continue;
-                    m[c] = (m[c] ?? 0) + 1;
-                }
-                return m;
-            }
-            // «видимых / всего»: size с бэка — по всему датасету, а канва держит
-            // только limit-выборку, иначе число не сходится с подсветкой
-            comm_count(i) {
-                const c = this.communities()[i];
-                if (!c)
-                    return '';
-                const vis = this.comm_visible_counts()[c.id] ?? 0;
-                return vis === c.size ? String(c.size) : `${vis} / ${c.size}`;
-            }
-            comm_active(i) {
-                return this.comms_selected().includes(this.communities()[i]?.id ?? '');
-            }
-            comm_mark(i) { return this.comm_active(i) ? '✓' : ''; }
-            Comm_dot(i) {
-                const dot = super.Comm_dot(i);
-                dot.style = () => ({
-                    background: this.comm_color_map()[this.communities()[i]?.id ?? ''] ?? '',
-                });
-                return dot;
-            }
-            comm_click(i) {
-                const id = this.communities()[i]?.id;
-                if (!id)
-                    return null;
-                const cur = this.comms_selected();
-                this.comms_selected(cur.includes(id)
-                    ? cur.filter(c => c !== id)
-                    : [...cur, id]);
-                return null;
-            }
-            has_comms_selection() { return this.comms_checked().length > 0; }
-            comms_clear() {
-                this.comms_selected([]);
-                return null;
-            }
-            comms_toggle() {
-                this.comms_open(!this.comms_open());
-                return null;
-            }
-            comms_closed() { return !this.comms_open(); }
-            // Клик вне выпадашки закрывает её. Клики внутри (кнопка, строки)
-            // добегают сюда всплытием, но target лежит внутри Comms — пропускаем.
-            outside_click(event) {
-                if (!this.comms_open())
-                    return null;
-                const box = this.Comms().dom_node();
-                if (box && event?.target instanceof Node && box.contains(event.target))
-                    return null;
-                this.comms_open(false);
-                return null;
-            }
-            comms_btn_label() {
-                const n = this.comms_checked().length;
-                return `${this.comms_btn_text()}${n ? ` · ${n}` : ''} ${this.comms_open() ? '▴' : '▾'}`;
-            }
-            // Сворачивание легенд и правой панели — больше места графу
-            legend_caret() { return this.legend_collapsed() ? '▸' : '▾'; }
-            rels_caret() { return this.rels_collapsed() ? '▸' : '▾'; }
-            aside_caret() { return this.aside_collapsed() ? '⟨' : '⟩'; }
-            legend_toggle() {
-                this.legend_collapsed(!this.legend_collapsed());
-                return null;
-            }
-            rels_toggle() {
-                this.rels_collapsed(!this.rels_collapsed());
-                return null;
-            }
-            aside_toggle() {
-                this.aside_collapsed(!this.aside_collapsed());
-                return null;
-            }
-            graph_data() {
-                return this.graph_remote()
-                    ?? $raggu_web_front_explorer_forcegraph_build_mock(42, 80, 130);
-            }
-            // --- Плашка лимита: сколько вершин реально на канве против всего в корпусе ---
-            graph_meta() {
-                return this.graph_remote()?.meta ?? null;
-            }
-            // Показываем только когда выборка действительно урезана — на полном
-            // графе плашка была бы шумом.
-            is_limited() {
-                const m = this.graph_meta();
-                return !!m && m.returned_nodes < m.total_nodes;
-            }
-            limit_text() {
-                const m = this.graph_meta();
-                if (!m)
-                    return '';
-                return this.limit_template()
-                    .replace('%1', String(m.returned_nodes))
-                    .replace('%2', String(m.total_nodes));
-            }
-            can_show_more() {
-                return this.graph_limit() < GRAPH_LIMIT_MAX;
-            }
-            // Удваиваем выборку, но не выше потолка бэка и не выше размера корпуса.
-            limit_more() {
-                const m = this.graph_meta();
-                const total = m?.total_nodes ?? GRAPH_LIMIT_MAX;
-                const next = Math.min(this.graph_limit() * 2, total, GRAPH_LIMIT_MAX);
-                if (next > this.graph_limit())
-                    this.graph_limit(next);
-                return null;
-            }
-            graph_nodes() { return this.graph_data().nodes; }
-            graph_edges() { return this.graph_data().edges; }
-            // Cast to extended class to access TS-only methods (selected_node/selected_color/...)
-            graph_view() {
-                return this.Graph();
-            }
-            // Selected node, mirrors $raggu_web_front_explorer_forcegraph internals
-            selected() {
-                return this.graph_view().selected_node();
-            }
-            // Selected edge — aside shows a relation card instead of an entity card
-            selected_edge() {
-                return this.graph_view().selected_edge();
-            }
-            node_label(id) {
-                return this.graph_nodes().find(n => n.id === id)?.label ?? id;
-            }
-            aside_title() {
-                return this.selected_edge() ? this.aside_relation_title_text() : this.aside_title_text();
-            }
-            // Aside text — fall back to placeholder when nothing selected
-            entity_name() {
-                const edge = this.selected_edge();
-                if (edge)
-                    return edge.relation || '—';
-                return this.selected()?.label ?? this.aside_empty_text();
-            }
-            entity_type() {
-                const edge = this.selected_edge();
-                if (edge)
-                    return `${this.node_label(edge.source)} → ${this.node_label(edge.target)}`;
-                return this.selected()?.type ?? '';
-            }
-            // Описание ребра с бэка: ручки get_edge на бэке пока нет, поэтому любая
-            // ошибка (404 в т.ч.) тихо фолбэчится на description из get_graph.
-            edge_remote_desc() {
-                const edge = this.selected_edge();
-                const id = this.dataset_id();
-                if (!edge || !id || this.mock_flag())
-                    return null;
-                try {
-                    const res = this.$.$raggu_web_front_api($raggu_web_front_api_ragu_get_edge, { params: { dataset_id: id, edge_id: edge.id } });
-                    return res.description || null;
-                }
-                catch (error) {
-                    if ($mol_promise_like(error))
-                        $mol_fail_hidden(error);
-                    return null;
-                }
-            }
-            // Описание узла с бэка (get_node); ошибка тихо фолбэчится на
-            // description из get_graph — как у рёбер.
-            node_remote_desc() {
-                const n = this.selected();
-                const id = this.dataset_id();
-                if (!n || !id || this.mock_flag())
-                    return null;
-                try {
-                    const res = this.$.$raggu_web_front_api($raggu_web_front_api_ragu_get_node, { params: { dataset_id: id, node_id: n.id } });
-                    return res.node?.description || null;
-                }
-                catch (error) {
-                    if ($mol_promise_like(error))
-                        $mol_fail_hidden(error);
-                    return null;
-                }
-            }
-            entity_desc() {
-                const edge = this.selected_edge();
-                if (edge) {
-                    return this.edge_remote_desc()
-                        ?? (edge.description
-                            || `${this.node_label(edge.source)} — ${edge.relation} — ${this.node_label(edge.target)}`);
-                }
-                const n = this.selected();
-                if (!n)
-                    return '';
-                return this.node_remote_desc() ?? (n.description || '');
-            }
-            relations_title() {
-                const n = this.selected();
-                if (!n)
-                    return '';
-                return this.relations_title_template().replace('%s', String(n.degree));
-            }
-            rels() {
-                if (this.selected_edge())
-                    return [];
-                return this.graph_view().selected_relations().slice(0, 5);
-            }
-            rel_rows() {
-                return this.rels().map((_, i) => this.Rel(i));
-            }
-            rel_type(i) { return this.rels()[i]?.relation ?? ''; }
-            rel_target(i) { return this.rels()[i]?.target_label ?? ''; }
-            // Entity_dot color reflects type of selected node; neutral for an edge
-            Entity_dot() {
-                const dot = super.Entity_dot();
-                dot.style = () => ({
-                    background: this.selected_edge() ? '#7a7672' : this.graph_view().selected_color(),
-                });
-                return dot;
+            tap_title() {
+                return `${super.tap_title()}: ${this.taps()}`;
             }
         }
         __decorate([
             $mol_mem
-        ], $raggu_web_front_explorer.prototype, "graph_limit", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "graph_remote", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "legend_entries", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "legend_click", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "rel_entries", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "rel_legend_click", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "communities", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "comm_color_map", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "comms_selected", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "comms_checked", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "comm_visible_counts", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "comm_click", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "comms_clear", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "comms_toggle", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "outside_click", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "legend_toggle", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "rels_toggle", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "aside_toggle", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "graph_data", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer.prototype, "limit_more", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "edge_remote_desc", null);
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer.prototype, "node_remote_desc", null);
-        $$.$raggu_web_front_explorer = $raggu_web_front_explorer;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-/** @see $bog_builderui_tokens */
-var $;
-(function ($) {
-    const { radial_gradient } = $mol_style_func;
-    const dot_base = {
-        minWidth: '9px',
-        maxWidth: '9px',
-        height: '9px',
-        border: { radius: '50%' },
-    };
-    const legend_row = {
-        flex: { direction: 'row' },
-        align: { items: 'center' },
-        gap: '8px',
-        padding: {
-            top: '2px',
-            bottom: '2px',
-            left: '4px',
-            right: '4px',
-        },
-        cursor: 'pointer',
-        border: { radius: '5px' },
-        '@': {
-            raggu_web_front_explorer_legend_on: {
-                true: {
-                    background: { color: '#ffffff26' },
-                },
-            },
-        },
-    };
-    const legend_label = {
-        font: {
-            family: 'ui-monospace, monospace',
-            weight: 500,
-            size: '10px',
-        },
-        color: $bog_builderui_tokens.shade,
-    };
-    // Общий каркас панелек-легенд поверх канвы. Сворачивание: атрибут
-    // raggu_web_front_explorer_panel_collapsed прячет список, остаётся шапка.
-    const legend_panel = {
-        background: { color: '#1c1b1ae6' },
-        border: { width: '1px', style: 'solid', color: '#3a3937', radius: '8px' },
-        padding: {
-            top: '11px',
-            bottom: '11px',
-            left: '13px',
-            right: '13px',
-        },
-        flex: { direction: 'column', shrink: 1 },
-        minHeight: 0,
-    };
-    const legend_head = {
-        flex: { direction: 'row' },
-        align: { items: 'center' },
-        gap: '8px',
-        cursor: 'pointer',
-    };
-    const legend_title = {
-        font: {
-            family: 'ui-monospace, monospace',
-            weight: 700,
-            size: '10px',
-        },
-        color: $bog_builderui_tokens.line,
-        textTransform: 'uppercase',
-        letterSpacing: '0.6px',
-        flex: { grow: 1 },
-    };
-    const legend_caret = {
-        color: '#8a8a8a',
-        font: { size: '10px' },
-    };
-    // shrink+minHeight: без них flex не ужимает список и панель вылезает
-    // за экран вместо прокрутки. maxHeight делит вьюпорт между двумя
-    // легендами — иначе длинная (типы связей) выдавливает короткую в ноль.
-    const legend_list = {
-        flex: { direction: 'column', shrink: 1 },
-        minHeight: 0,
-        maxHeight: '34vh',
-        overflow: 'auto',
-        margin: { top: '8px' },
-    };
-    const relation_card = {
-        border: { width: '1px', style: 'solid', color: $bog_builderui_tokens.line, radius: '6px' },
-        padding: {
-            top: '8px',
-            bottom: '8px',
-            left: '10px',
-            right: '10px',
-        },
-        margin: { bottom: '6px' },
-        font: { size: '11px' },
-        flex: { direction: 'column' },
-    };
-    const relation_type = {
-        font: {
-            family: 'ui-monospace, monospace',
-            weight: 600,
-            size: '10px',
-        },
-        color: $bog_builderui_tokens.current,
-    };
-    const relation_target = {
-        color: $bog_builderui_tokens.shade,
-        margin: { top: '2px' },
-    };
-    $mol_style_define($raggu_web_front_explorer, {
-        flex: { direction: 'row', shrink: 1 },
-        minWidth: 0,
-        height: '100%',
-        Canvas: {
-            flex: { grow: 1, shrink: 1, direction: 'column' },
-            position: 'relative',
-            background: { color: $bog_builderui_tokens.back },
-            minWidth: 0,
-        },
-        Canvas_bg: {
-            position: 'absolute',
-            top: 0,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            align: { items: 'center' },
-            justify: { content: 'center' },
-            background: {
-                image: [
-                    [radial_gradient('circle at 35% 40%, #5b5bd62e, transparent 45%')],
-                    [radial_gradient('circle at 70% 65%, #d65b8c24, transparent 45%')],
-                ],
-            },
-        },
-        Filters: {
-            position: 'absolute',
-            top: '14px',
-            left: '14px',
-            flex: { direction: 'row' },
-            flexWrap: 'wrap',
-            gap: '8px',
-            maxWidth: '62%',
-        },
-        Filter_search: {
-            background: { color: $bog_builderui_tokens.field },
-            color: $bog_builderui_tokens.text,
-            border: { width: '1px', style: 'solid', color: $bog_builderui_tokens.line, radius: '7px' },
-            padding: {
-                top: '8px',
-                bottom: '8px',
-                left: '11px',
-                right: '11px',
-            },
-            font: { size: '11px', weight: 600 },
-            width: '200px',
-        },
-        // Выпадашка сообществ: кнопка в ряду фильтров, список поверх канвы
-        Comms: {
-            position: 'relative',
-            flex: { direction: 'column' },
-            '@': {
-                raggu_web_front_explorer_panel_collapsed: {
-                    true: {
-                        Comms_list: { display: 'none' },
-                    },
-                },
-            },
-        },
-        Comms_btn: {
-            background: { color: $bog_builderui_tokens.field },
-            color: $bog_builderui_tokens.text,
-            border: { width: '1px', style: 'solid', color: $bog_builderui_tokens.line, radius: '7px' },
-            padding: {
-                top: '8px',
-                bottom: '8px',
-                left: '11px',
-                right: '11px',
-            },
-            font: { size: '11px', weight: 600 },
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-        },
-        Comms_list: {
-            ...legend_panel,
-            position: 'absolute',
-            top: $mol_style_func.calc('100% + 6px'),
-            left: 0,
-            width: '250px',
-            maxHeight: '320px',
-            zIndex: 5,
-        },
-        // Кнопка «очистить выбор» приколочена к шапке выпадашки, скроллится
-        // только список сообществ под ней. Прячется, когда выбирать нечего.
-        Comms_clear: {
-            display: 'none',
-            align: { self: 'stretch', items: 'center' },
-            justify: { content: 'center' },
-            margin: { bottom: '8px' },
-            padding: {
-                top: '5px',
-                bottom: '5px',
-                left: '8px',
-                right: '8px',
-            },
-            border: { width: '1px', style: 'solid', color: $bog_builderui_tokens.line, radius: '6px' },
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '10px',
-            },
-            color: $bog_builderui_tokens.current,
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            '@': {
-                raggu_web_front_explorer_clear_showed: {
-                    true: { display: 'flex' },
-                },
-            },
-        },
-        Comms_rows: {
-            flex: { direction: 'column', shrink: 1 },
-            minHeight: 0,
-            overflow: 'auto',
-        },
-        Comm_row: legend_row,
-        Comm_mark: {
-            minWidth: '13px',
-            maxWidth: '13px',
-            color: $bog_builderui_tokens.current,
-            font: { size: '11px', weight: 700 },
-        },
-        Comm_dot: dot_base,
-        Comm_label: {
-            ...legend_label,
-            flex: { grow: 1 },
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis',
-        },
-        Comm_count: {
-            ...legend_label,
-            color: '#8a8a8a',
-        },
-        Legends: {
-            position: 'absolute',
-            top: '14px',
-            right: '14px',
-            width: '184px',
-            maxHeight: $mol_style_func.calc('100% - 28px'),
-            flex: { direction: 'column' },
-            gap: '8px',
-        },
-        Legend: {
-            ...legend_panel,
-            '@': {
-                raggu_web_front_explorer_panel_collapsed: {
-                    true: {
-                        Legend_list: { display: 'none' },
-                    },
-                },
-            },
-        },
-        Legend_head: legend_head,
-        Legend_title: legend_title,
-        Legend_caret: legend_caret,
-        Legend_list: legend_list,
-        Legend_row: legend_row,
-        Legend_dot: dot_base,
-        Legend_label: {
-            ...legend_label,
-            flex: { grow: 1 },
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis',
-        },
-        Legend_count: {
-            ...legend_label,
-            color: '#8a8a8a',
-        },
-        Rels: {
-            ...legend_panel,
-            '@': {
-                raggu_web_front_explorer_panel_collapsed: {
-                    true: {
-                        Rels_list: { display: 'none' },
-                    },
-                },
-            },
-        },
-        Rels_head: legend_head,
-        Rels_title: legend_title,
-        Rels_caret: legend_caret,
-        Rels_list: legend_list,
-        Rel_row: legend_row,
-        Rel_row_label: {
-            ...legend_label,
-            flex: { grow: 1 },
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis',
-        },
-        Rel_row_count: {
-            ...legend_label,
-            color: '#8a8a8a',
-        },
-        Mock_badge: {
-            display: 'none',
-            position: 'absolute',
-            bottom: '14px',
-            left: '14px',
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '11px',
-            },
-            color: '#8a6d1b',
-            background: { color: '#f5c84226' },
-            border: { width: '1px', style: 'solid', color: '#d9b23a66', radius: '6px' },
-            padding: {
-                top: '3px',
-                bottom: '3px',
-                left: '8px',
-                right: '8px',
-            },
-            '@': {
-                raggu_web_front_explorer_mock_badge_showed: {
-                    true: { display: 'flex' },
-                },
-            },
-        },
-        // Плашка выборки: сколько вершин на канве против размера корпуса.
-        // Живёт там же, где Mock_badge — они взаимоисключающие: meta приходит
-        // только с живого бэка, а мок-плашка только при его отсутствии.
-        Limit_badge: {
-            display: 'none',
-            position: 'absolute',
-            bottom: '14px',
-            left: '14px',
-            flex: { direction: 'row' },
-            align: { items: 'center' },
-            gap: '8px',
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '11px',
-            },
-            color: $bog_builderui_tokens.shade,
-            background: { color: '#1c1b1ae6' },
-            border: { width: '1px', style: 'solid', color: '#3a3937', radius: '6px' },
-            padding: {
-                top: '4px',
-                bottom: '4px',
-                left: '9px',
-                right: '9px',
-            },
-            maxWidth: $mol_style_func.calc('100% - 28px'),
-            '@': {
-                raggu_web_front_explorer_limit_badge_showed: {
-                    true: { display: 'flex' },
-                },
-            },
-        },
-        Limit_text: {
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis',
-        },
-        Limit_more: {
-            display: 'none',
-            color: $bog_builderui_tokens.current,
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            textDecoration: 'underline',
-            '@': {
-                raggu_web_front_explorer_limit_more_showed: {
-                    true: { display: 'flex' },
-                },
-            },
-        },
-        Aside: {
-            minWidth: '240px',
-            maxWidth: '240px',
-            background: { color: $bog_builderui_tokens.card },
-            border: {
-                left: { width: '1px', style: 'solid', color: $bog_builderui_tokens.line },
-            },
-            padding: {
-                top: '18px',
-                bottom: '18px',
-                left: '18px',
-                right: '18px',
-            },
-            overflow: 'auto',
-            flex: { direction: 'column' },
-            // Свёрнутая панель — узкая полоска с шевроном, граф забирает ширину
-            '@': {
-                raggu_web_front_explorer_aside_collapsed: {
-                    true: {
-                        minWidth: '34px',
-                        maxWidth: '34px',
-                        padding: {
-                            top: '10px',
-                            bottom: '10px',
-                            left: '4px',
-                            right: '4px',
-                        },
-                        Aside_title: { display: 'none' },
-                        Aside_body: { display: 'none' },
-                    },
-                },
-            },
-        },
-        Aside_head: {
-            flex: { direction: 'row' },
-            align: { items: 'center' },
-            gap: '8px',
-        },
-        Aside_toggle: {
-            cursor: 'pointer',
-            color: $bog_builderui_tokens.shade,
-            font: { size: '13px', weight: 600 },
-            padding: {
-                top: '2px',
-                bottom: '2px',
-                left: '8px',
-                right: '8px',
-            },
-            border: { radius: '5px' },
-            ':hover': {
-                background: { color: $bog_builderui_tokens.field },
-            },
-        },
-        Aside_body: {
-            flex: { direction: 'column' },
-        },
-        Aside_title: {
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '10px',
-            },
-            color: $bog_builderui_tokens.shade,
-            textTransform: 'uppercase',
-            letterSpacing: '0.7px',
-        },
-        Entity_head: {
-            flex: { direction: 'row' },
-            align: { items: 'center' },
-            gap: '8px',
-            margin: { top: '11px' },
-        },
-        Entity_dot: {
-            minWidth: '12px',
-            maxWidth: '12px',
-            height: '12px',
-            border: { radius: '50%' },
-            background: { color: '#7c6ce0' },
-        },
-        Entity_name: {
-            font: { weight: 700, size: '16px' },
-            // Длинные имена сущностей не должны вылезать за панель
-            minWidth: 0,
-            overflowWrap: 'anywhere',
-        },
-        Entity_type: {
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '10px',
-            },
-            color: $bog_builderui_tokens.current,
-            margin: { top: '6px' },
-            overflowWrap: 'anywhere',
-        },
-        Entity_desc: {
-            font: { size: '12px' },
-            color: $bog_builderui_tokens.shade,
-            lineHeight: '1.5',
-            margin: { top: '10px' },
-        },
-        Relations_title: {
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '10px',
-            },
-            color: $bog_builderui_tokens.shade,
-            textTransform: 'uppercase',
-            margin: { top: '18px', bottom: '8px' },
-        },
-        Relations_list: {
-            flex: { direction: 'column' },
-        },
-        Rel: relation_card,
-        Rel_type: relation_type,
-        Rel_target: relation_target,
-        Ask_btn: {
-            margin: { top: '16px' },
-            background: { color: $bog_builderui_tokens.current },
-            color: '#ffffff',
-            border: { radius: '7px' },
-            padding: {
-                top: '10px',
-                bottom: '10px',
-                left: '10px',
-                right: '10px',
-            },
-            textAlign: 'center',
-            font: { size: '12px', weight: 600 },
-            cursor: 'pointer',
-        },
-        '@media': {
-            '(max-width: 720px)': {
-                flex: { direction: 'column' },
-                overflow: 'auto',
-                Canvas: {
-                    minHeight: '55vh',
-                },
-                Aside: {
-                    minWidth: 0,
-                    maxWidth: '100%',
-                    border: {
-                        left: { width: 0 },
-                        top: { width: '1px', style: 'solid', color: $bog_builderui_tokens.line },
-                    },
-                    overflow: 'visible',
-                },
-                Filters: {
-                    maxWidth: $mol_style_func.calc('100% - 28px'),
-                },
-            },
-        },
-    });
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        // Kept in sync with defaults in demo.view.tree — needed for the reset button.
-        // There's no runtime hook in $mol to re-read a tree-declared default after
-        // state has been touched, so the values live in both places.
-        const DEFAULTS = {
-            graph_n: 80,
-            gravity: 0.09,
-            force_scale: 0.06,
-            damping: 0.82,
-            min_move: 0.15,
-            max_speed: 12,
-            node_size_base: 4,
-            node_size_growth: 0.7,
-        };
-        class $raggu_web_front_explorer_forcegraph_demo extends $.$raggu_web_front_explorer_forcegraph_demo {
-            // Playground data source — deterministic PRNG mock, rebuilt when the
-            // `graph_n` slider changes. Feeds forcegraph via nodes/edges bindings.
-            mock() {
-                const n = this.graph_n();
-                return $raggu_web_front_explorer_forcegraph_build_mock(42, n, Math.round(n * 1.6));
-            }
-            graph_nodes() {
-                return this.mock().nodes;
-            }
-            graph_edges() {
-                return this.mock().edges;
-            }
-            reset() {
-                this.graph_n(DEFAULTS.graph_n);
-                this.gravity(DEFAULTS.gravity);
-                this.force_scale(DEFAULTS.force_scale);
-                this.damping(DEFAULTS.damping);
-                this.min_move(DEFAULTS.min_move);
-                this.max_speed(DEFAULTS.max_speed);
-                this.node_size_base(DEFAULTS.node_size_base);
-                this.node_size_growth(DEFAULTS.node_size_growth);
-                return null;
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $raggu_web_front_explorer_forcegraph_demo.prototype, "mock", null);
-        __decorate([
-            $mol_action
-        ], $raggu_web_front_explorer_forcegraph_demo.prototype, "reset", null);
-        $$.$raggu_web_front_explorer_forcegraph_demo = $raggu_web_front_explorer_forcegraph_demo;
+        ], $bog_demo_nozoom_set.prototype, "taps", null);
+        $$.$bog_demo_nozoom_set = $bog_demo_nozoom_set;
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
 
@@ -41823,98 +38773,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_define($raggu_web_front_explorer_forcegraph_demo, {
-        flex: { direction: 'row' },
-        width: '100%',
-        height: '100vh',
-        background: { color: '#161514' },
-        color: '#ede7d8',
-        font: { family: 'ui-sans-serif, system-ui, sans-serif', size: '13px' },
-        Canvas: {
-            flex: { grow: 1, shrink: 1 },
-            minWidth: 0,
-            position: 'relative',
-        },
-        Panel: {
-            minWidth: '320px',
-            maxWidth: '320px',
-            overflow: 'auto',
-            padding: {
-                top: '18px', bottom: '18px', left: '18px', right: '18px',
-            },
-            background: { color: '#1c1b1a' },
-            border: {
-                left: { width: '1px', style: 'solid', color: '#3a3937' },
-            },
-            flex: { direction: 'column' },
-            gap: '14px',
-        },
-        Panel_title: {
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 700,
-                size: '11px',
-            },
-            color: '#8f8b83',
-            textTransform: 'uppercase',
-            letterSpacing: '0.8px',
-            margin: { bottom: '4px' },
-        },
-    });
-    $mol_style_define($raggu_web_front_explorer_forcegraph_demo_row, {
-        flex: { direction: 'column' },
-        gap: '4px',
-        padding: {
-            top: '8px', bottom: '8px', left: '10px', right: '10px',
-        },
-        border: {
-            width: '1px', style: 'solid', color: '#2a2927', radius: '6px',
-        },
-        background: { color: '#171614' },
-        Row_top: {
-            flex: { direction: 'row' },
-            align: { items: 'center' },
-            justify: { content: 'space-between' },
-            gap: '10px',
-        },
-        Label: {
-            font: {
-                family: 'ui-monospace, monospace',
-                weight: 600,
-                size: '11px',
-            },
-            color: '#ede7d8',
-        },
-        Info: {
-            font: { size: '10px' },
-            color: '#8f8b83',
-            lineHeight: '1.4',
-        },
-        // $mol_number renders as a container with Dec/String/Inc children.
-        // Give the whole widget a dark backdrop so the input field doesn't sit
-        // on the browser's default light color.
-        Slider: {
-            background: { color: '#0f0e0d' },
-            border: {
-                width: '1px', style: 'solid', color: '#2a2927', radius: '4px',
-            },
-            overflow: 'hidden',
-        },
-        // Descendant attribute selector — reaches into $mol_number's inner
-        // $mol_string input and styles the actual field.
-        '@': {
-            mol_number_string: {
-                '': {
-                    background: { color: 'transparent' },
-                    color: '#ede7d8',
-                    font: {
-                        family: 'ui-monospace, monospace',
-                        size: '11px',
-                    },
-                },
-            },
-        },
-    });
+    $mol_style_attach("bog/demo/nozoom/nozoom.view.css", "[bog_demo_nozoom_set] {\n\tpadding: var(--mol_gap_block);\n\tgap: var(--mol_gap_block);\n}\n\n[bog_demo_nozoom_set_title] {\n\tfont-weight: bold;\n}\n\n[bog_demo_nozoom_fixed=\"true\"] :is( [mol_string], [mol_textarea] ) {\n\tfont-size: max( 16px, 1em );\n}\n\n[bog_demo_nozoom_fixed=\"true\"] {\n\ttouch-action: manipulation;\n}\n");
 })($ || ($ = {}));
 
 ;

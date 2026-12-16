@@ -2718,6 +2718,18 @@ var $;
 var $;
 (function ($) {
     $mol_test({
+        async 'storage level'() {
+            // prevent async in tests
+            await $mol_wire_async($mol_storage).level();
+        }
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
         'local get set delete'() {
             var key = '$mol_state_local_test:' + Math.random();
             $mol_assert_equal($mol_state_local.value(key), null);
@@ -4028,31 +4040,32 @@ var $;
 (function ($) {
     $mol_test({
         async 'Sizes'() {
-            const secret = $mol_crypto_sacred.make();
-            const key = secret.asArray();
-            $mol_assert_equal(key.byteLength, $mol_crypto_sacred.size);
+            const secret = $mol_crypto2_secret.make();
+            $mol_assert_equal(secret.asArray().byteLength, $mol_crypto2_secret.size);
             const data = new Uint8Array([1, 2, 3]);
-            const salt = $mol_crypto_salt();
-            const closed = await secret.encrypt(data, salt);
-            $mol_assert_equal(closed.byteLength, $mol_crypto_sacred.size);
-            const self_closed = await secret.close(secret, salt);
-            $mol_assert_equal(self_closed.byteLength, $mol_crypto_sacred.size);
+            const nonce = $mol_crypto2_nonce();
+            const closed = await secret.encrypt(data, nonce);
+            $mol_assert_equal(closed.byteLength, data.byteLength);
+        },
+        'Wrong key size'() {
+            $mol_assert_fail(() => $mol_crypto2_secret.from(new Uint8Array(8)), 'Wrong key size');
         },
         async 'Decrypt self encrypted'() {
-            const secret = $mol_crypto_sacred.make();
+            const secret = $mol_crypto2_secret.make();
+            const nonce = $mol_crypto2_nonce();
             const data = new Uint8Array([1, 2, 3]);
-            const salt = $mol_crypto_salt();
-            const closed = await secret.encrypt(data, salt);
-            const opened = await secret.decrypt(closed, salt);
-            $mol_assert_equal(data, opened);
+            const closed = await secret.encrypt(data, nonce);
+            $mol_assert_equal(closed.byteLength, 3);
+            const opened = await secret.decrypt(closed, nonce);
+            $mol_assert_equal(opened, data);
         },
         async 'Decrypt encrypted with exported key'() {
             const data = new Uint8Array([1, 2, 3]);
-            const salt = $mol_crypto_salt();
-            const Alice = $mol_crypto_sacred.make();
-            const closed = await Alice.encrypt(data, salt);
-            const Bob = $mol_crypto_sacred.from(Alice.asArray());
-            const opened = await Bob.decrypt(closed, salt);
+            const nonce = $mol_crypto2_nonce();
+            const Alice = $mol_crypto2_secret.make();
+            const closed = await Alice.encrypt(data, nonce);
+            const Bob = $mol_crypto2_secret.from(Alice.asArray());
+            const opened = await Bob.decrypt(closed, nonce);
             $mol_assert_equal(data, opened);
         },
     });
@@ -5293,6 +5306,20 @@ var $;
             })();
             $mol_assert_equal(area.pass_rank(area.auth().pass()), $giper_baza_rank_rule);
             $mol_assert_equal(area.lord_rank($giper_baza_link.hole), $giper_baza_rank_post('just'));
+        },
+        async 'Gift to new Mate reaches Peer which knows Lord'($) {
+            const auth0 = $.$giper_baza_auth.grab();
+            const auth1 = $.$giper_baza_auth.grab();
+            const auth2 = $.$giper_baza_auth.grab();
+            const land0 = $giper_baza_land.make({ $, auth: () => auth0 });
+            const land1 = $giper_baza_land.make({ $, link: () => land0.link(), auth: () => auth1 });
+            land0.post($giper_baza_link.hole, $giper_baza_link.hole, new $giper_baza_link('AA111111'), new Uint8Array([1]));
+            await $mol_wire_async(land1).units_steal(land0);
+            const face = land1.faces.clone();
+            land0.give(auth2.pass(), $giper_baza_rank_post('just'));
+            const delta = await $mol_wire_async(land0).diff_units(face);
+            await $mol_wire_async(land1).diff_apply(delta);
+            $mol_assert_equal(land1.lord_rank(auth2.pass().lord()), $giper_baza_rank_post('just'));
         },
         // async 'Merge text changes'() {
         // 	const base = new $giper_baza_land( 1n, 1 )
@@ -6788,6 +6815,17 @@ var $;
                 $mol_assert_equal(new $mol_dom_point(div, 1), $mol_dom_point.near(span, -1), new $mol_dom_point(span, 1).jump(-1));
                 $mol_assert_equal(new $mol_dom_point(div, 2), $mol_dom_point.near(span, +1), new $mol_dom_point(span, 1).jump(+1));
             },
+            "Lift points to common parent"($) {
+                const div = $mol_jsx("div", null,
+                    "123",
+                    $mol_jsx("p", null,
+                        $mol_jsx("span", null, "one")),
+                    "456");
+                const para = div.firstChild.nextSibling;
+                const deep = para.firstChild.firstChild;
+                $mol_assert_equal($mol_dom_point.head(deep).lifted_to(div), para);
+                $mol_assert_equal($mol_dom_point.head(div.firstChild).lifted_to(div), div.firstChild);
+            },
             "move by steps to the end"($) {
                 const div = $mol_jsx("div", null,
                     "1",
@@ -6876,8 +6914,519 @@ var $;
                 const span = div.childNodes[1];
                 $mol_assert_equal($mol_dom_range.inside(span).expand(), $mol_dom_range.around(span));
             },
+            "Order range points"($) {
+                const div = $mol_jsx("div", null,
+                    $mol_jsx("span", null, "one"),
+                    $mol_jsx("span", null, "two"));
+                const one = $mol_dom_point.head(div.firstChild);
+                const two = $mol_dom_point.head(div.lastChild);
+                const forward = new $mol_dom_range(one, two);
+                const backward = new $mol_dom_range(two, one);
+                $mol_assert_equal(forward.ordered(), backward.ordered(), forward);
+            },
+            "Lift to common block parent"($) {
+                const quote = $mol_jsx("blockquote", null,
+                    "123",
+                    $mol_jsx("p", null,
+                        $mol_jsx("span", null, "foo")),
+                    $mol_jsx("p", null,
+                        $mol_jsx("span", null, "bar")),
+                    "456");
+                const foo = quote.firstChild.nextSibling;
+                const bar = quote.lastChild.previousSibling.firstChild.firstChild;
+                const lifted = new $mol_dom_range($mol_dom_point.head(foo), $mol_dom_point.foot(bar)).lifted();
+                const ideal = new $mol_dom_range($mol_dom_point.tail(quote.firstChild), $mol_dom_point.nose(quote.lastChild));
+                $mol_assert_equal(lifted, ideal);
+            },
         });
     })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function check(str, query) {
+        $mol_assert_like(str, $hyoo_harp_to_string(query));
+        $mol_assert_like(query, $hyoo_harp_from_string(str));
+    }
+    $mol_test({
+        'root'() {
+            check('', {});
+        },
+        'only field'() {
+            check('user%3D777', {
+                'user=777': {},
+            });
+        },
+        'primary key'() {
+            check('user=jin%2C777!=', {
+                user: {
+                    '=': [['jin,777!']],
+                },
+            });
+        },
+        'single fetch'() {
+            check('friend(age%24)', {
+                friend: {
+                    age$: {},
+                },
+            });
+        },
+        'fetch and primary key'() {
+            check('user=jin()=(friend)', {
+                'user': {
+                    '=': [['jin()']],
+                    friend: {},
+                },
+            });
+        },
+        'multiple fetch'() {
+            check('age;friend', {
+                age: {},
+                friend: {},
+            });
+        },
+        'common query string back compatible'() {
+            $mol_assert_like($hyoo_harp_from_string('user=jin&age=100500'), {
+                user: {
+                    '=': [['jin']],
+                },
+                age: {
+                    '=': [['100500']],
+                },
+            });
+        },
+        'common pathname back compatible'() {
+            $mol_assert_like($hyoo_harp_from_string('users/jin/comments'), {
+                users: {},
+                jin: {},
+                comments: {},
+            });
+        },
+        'deep fetch'() {
+            check('my(friend(age);name);stat', {
+                my: {
+                    friend: {
+                        age: {},
+                    },
+                    name: {},
+                },
+                stat: {},
+            });
+        },
+        'orders'() {
+            check('+age;-name', {
+                age: {
+                    '+': true
+                },
+                name: {
+                    '+': false
+                },
+            });
+        },
+        'filter types'() {
+            check('sex=female=;status!=married=', {
+                sex: {
+                    '=': [['female']],
+                },
+                status: {
+                    '!=': [['married']],
+                },
+            });
+        },
+        'filter ranges'() {
+            check('sex=female=;age=18@25=;weight=@50=;height=150@=;hobby=paint=singing=', {
+                sex: {
+                    '=': [['female']],
+                },
+                age: {
+                    '=': [['18', '25']],
+                },
+                weight: {
+                    '=': [['', '50']],
+                },
+                height: {
+                    '=': [['150', '']],
+                },
+                hobby: {
+                    '=': [['paint'], ['singing']],
+                },
+            });
+        },
+        'unescaped values'() {
+            $mol_assert_like($hyoo_harp_from_string('foo=jin=777=;bar=jin!=666='), {
+                foo: {
+                    '=': [['jin'], ['777']],
+                },
+                bar: {
+                    '=': [['jin!'], ['666']],
+                },
+            });
+        },
+        'slicing'() {
+            check('friend(_num=0@100=)', {
+                friend: {
+                    _num: { '=': [['0', '100']] },
+                },
+            });
+        },
+        'complex'() {
+            check('pullRequest(state=closed=merged=;+repository(name;private);-updateTime;_num=0@100=)', {
+                pullRequest: {
+                    state: {
+                        '=': [
+                            ['closed'],
+                            ['merged'],
+                        ]
+                    },
+                    repository: {
+                        '+': true,
+                        name: {},
+                        private: {},
+                    },
+                    updateTime: {
+                        '+': false,
+                    },
+                    _num: {
+                        '=': [['0', '100']],
+                    },
+                },
+            });
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is string'() {
+            $mol_data_string('');
+        },
+        'Is not string'() {
+            $mol_assert_fail(() => {
+                $mol_data_string(0);
+            }, '0 is not a string');
+        },
+        'Is object string'() {
+            $mol_assert_fail(() => {
+                $mol_data_string(new String('x'));
+            }, 'x is not a string');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is first'() {
+            $mol_data_variant($mol_data_number, $mol_data_string)(0);
+        },
+        'Is second'() {
+            $mol_data_variant($mol_data_number, $mol_data_string)('');
+        },
+        'Is false'() {
+            $mol_assert_fail(() => {
+                $mol_data_variant($mol_data_number, $mol_data_string)(false);
+            }, 'false is not any of variants');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const Age = $mol_data_optional($mol_data_number);
+    const Age_or_zero = $mol_data_optional($mol_data_number, () => 0);
+    $mol_test({
+        'Is not present'() {
+            $mol_assert_equal(Age(undefined), undefined);
+        },
+        'Is present'() {
+            $mol_assert_equal(Age(0), 0);
+        },
+        'Fallbacked'() {
+            $mol_assert_equal(Age_or_zero(undefined), 0);
+        },
+        'Is null'() {
+            $mol_assert_fail(() => Age(null), 'null is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Fit to record'() {
+            const User = $mol_data_record({ age: $mol_data_number });
+            User({ age: 0 });
+        },
+        'Extends record'() {
+            const User = $mol_data_record({ age: $mol_data_number });
+            User({ age: 0, name: 'Jin' });
+        },
+        // 'Recursive record' () {
+        // 	const User = $mol_data_record({
+        // 		name : $mol_data_string ,
+        // 		get kids() { return $mol_data_array( User ) } ,
+        // 	})
+        // 	User({
+        // 		name : 'Jin' ,
+        // 		kids : [
+        // 			{
+        // 				name : 'John' ,
+        // 				kids : [] ,
+        // 			}
+        // 		] ,
+        // 	})
+        // } ,
+        'Shrinks record'() {
+            $mol_assert_fail(() => {
+                const User = $mol_data_record({ age: $mol_data_number, name: $mol_data_string });
+                User({ age: 0 });
+            }, '["name"] undefined is not a string');
+        },
+        'Shrinks deep record'() {
+            $mol_assert_fail(() => {
+                const User = $mol_data_record({ wife: $mol_data_record({ age: $mol_data_number }) });
+                User({ wife: {} });
+            }, '["wife"] ["age"] undefined is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is empty array'() {
+            $mol_data_array($mol_data_number)([]);
+        },
+        'Is array'() {
+            $mol_data_array($mol_data_number)([1, 2]);
+        },
+        'Is not array'() {
+            $mol_assert_fail(() => {
+                $mol_data_array($mol_data_number)({ [0]: 1, length: 1, map: () => { } });
+            }, '[object Object] is not an array');
+        },
+        'Has wrong item'() {
+            $mol_assert_fail(() => {
+                $mol_data_array($mol_data_number)([1, '1']);
+            }, '[1] 1 is not a number');
+        },
+        'Has wrong deep item'() {
+            $mol_assert_fail(() => {
+                $mol_data_array($mol_data_array($mol_data_number))([[], [0, 0, false]]);
+            }, '[1] [2] false is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is boolean - true'() {
+            $mol_data_boolean(true);
+        },
+        'Is boolean - false'() {
+            $mol_data_boolean(false);
+        },
+        'Is not boolean'() {
+            $mol_assert_fail(() => {
+                $mol_data_boolean('x');
+            }, 'x is not a boolean');
+        },
+        'Is object boolean'() {
+            $mol_assert_fail(() => {
+                $mol_data_boolean(new Boolean(''));
+            }, 'false is not a boolean');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for value of given enum and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_enum_demo
+     */
+    function $mol_data_enum(name, dict) {
+        const index = {};
+        for (let key in dict) {
+            if (Number.isNaN(Number(key))) {
+                index[dict[key]] = key;
+            }
+        }
+        return $mol_data_setup((value) => {
+            if (typeof index[value] !== 'string') {
+                return $mol_fail(new $mol_data_error(`${value} is not value of ${name} enum`));
+            }
+            return value;
+        }, { name, dict });
+    }
+    $.$mol_data_enum = $mol_data_enum;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let sex;
+    (function (sex) {
+        sex[sex["male"] = 0] = "male";
+        sex[sex["female"] = 1] = "female";
+    })(sex || (sex = {}));
+    let gender;
+    (function (gender) {
+        gender["bisexual"] = "bisexual";
+        gender["trans"] = "transgender";
+    })(gender || (gender = {}));
+    // Test disabled due https://github.com/microsoft/TypeScript/issues/46112
+    // const Sex = $mol_data_enum( 'sex' , sex )
+    // type sex_value =  $mol_type_assert< typeof Sex.Value , sex >
+    $mol_test({
+        'config of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_like(Sex.config, {
+                name: 'sex',
+                dict: sex,
+            });
+        },
+        'name of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_equal(Sex.config.name, 'sex');
+        },
+        'Is right value of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_equal(Sex(0), sex.male);
+        },
+        'Is wrong value of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_fail(() => Sex(2), `2 is not value of sex enum`);
+        },
+        'Is name instead of value'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_fail(() => Sex('male'), `male is not value of sex enum`);
+        },
+        'Is common object field'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_fail(() => Sex('__proto__'), `__proto__ is not value of sex enum`);
+        },
+    });
+    // Test disabled due https://github.com/microsoft/TypeScript/issues/46112
+    // type gender_value =  $mol_type_assert< typeof Gender.Value , gender >
+    $mol_test({
+        'config of enum'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_like(Gender.config, {
+                name: 'gender',
+                dict: gender,
+            });
+        },
+        'Is right value of enum'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_equal(Gender('transgender'), gender.trans);
+        },
+        'Is wrong value of enum'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_fail(() => Gender('xxx'), `xxx is not value of gender enum`);
+        },
+        'Is name instead of value'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_fail(() => Gender('trans'), `trans is not value of gender enum`);
+        },
+        'Is common object field'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_fail(() => Gender('__proto__'), `__proto__ is not value of gender enum`);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'type safe build & parse'() {
+            let States;
+            (function (States) {
+                States["opened"] = "opened";
+                States["closed"] = "closed";
+            })(States || (States = {}));
+            const State = $hyoo_harp_scheme({}, $mol_data_enum('States', States));
+            const Str = $hyoo_harp_scheme({}, $mol_data_string);
+            const Bool = $hyoo_harp_scheme({}, $mol_data_boolean);
+            const Repository = $hyoo_harp_scheme({
+                name: $mol_data_optional(Str),
+                isPrivate: $mol_data_optional(Bool),
+                // pullRequests: PullRequest,
+            });
+            const PullRequest = $hyoo_harp_scheme({
+                state: $mol_data_optional(State),
+                updated_at: $mol_data_optional(Str),
+                repository: $mol_data_optional(Repository),
+            });
+            const Request = $hyoo_harp_scheme({
+                pullRequest: $mol_data_optional(PullRequest),
+            });
+            const uri = 'pullRequest(state=closed=;-updated_at;repository(name;isPrivate);_num=0@100=)';
+            let query = Request({
+                pullRequest: {
+                    state: { '=': [[States.closed]] }, // filter
+                    updated_at: { '+': false }, // order
+                    repository: {
+                        name: {},
+                        isPrivate: {},
+                    },
+                    _num: { '=': [[0, 100]] }, // slice
+                }
+            });
+            $mol_assert_like(uri, Request.build(query));
+            $mol_assert_like(query, Request.parse(uri));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test({
+        'save and load buffers'($) {
+            const land = $giper_baza_land.make({ $ });
+            const file = land.Data($giper_baza_file);
+            const source = new Uint8Array(2 ** 15 + 1);
+            source[2 ** 15] = 255;
+            file.buffer(source);
+            $mol_assert_equal(file.chunks().length, 2);
+            $mol_assert_equal(file.buffer(), source);
+        },
+        async 'save and load blobs'($) {
+            const land = $giper_baza_land.make({ $ });
+            const file = land.Data($giper_baza_file);
+            const source = new Uint8Array(2 ** 16 + 1);
+            source[2 ** 16 + 1] = 255;
+            await $mol_wire_async(file).blob(new $mol_blob([source], { type: 'test/test' }));
+            $mol_assert_equal('test/test', file.blob().type);
+            $mol_assert_equal(source, new Uint8Array(await file.blob().arrayBuffer()));
+        },
+    });
 })($ || ($ = {}));
 
 ;
@@ -7021,251 +7570,6 @@ var $;
                 host.dom_tree();
                 $mol_assert_equal(host.dom_node().getAttribute('bog_builderui_lights'), 'light');
                 host.destructor();
-            },
-        });
-    })($$ = $_1.$$ || ($_1.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($_1) {
-    var $$;
-    (function ($$) {
-        // jsdom doesn't implement SVGSVGElement.getScreenCTM/createSVGPoint.
-        // Stub with identity-like behavior so drag math runs as it would in a real browser
-        // where 1 screen-pixel == 1 svg-unit.
-        function stub_svg(g) {
-            const svg = g.dom_node();
-            svg.getScreenCTM = () => ({
-                a: 1, b: 0, c: 0, d: 1, e: 0, f: 0,
-                inverse() { return this; },
-            });
-            svg.createSVGPoint = () => {
-                const p = { x: 0, y: 0 };
-                p.matrixTransform = (m) => ({
-                    x: m.a * p.x + m.c * p.y + m.e,
-                    y: m.b * p.x + m.d * p.y + m.f,
-                });
-                return p;
-            };
-        }
-        function pe(x, y, target) {
-            return { clientX: x, clientY: y, pointerId: 1, target: target ?? null };
-        }
-        function node_target(id) {
-            return { getAttribute: (k) => k === 'data-node-id' ? id : null };
-        }
-        // Factory that seeds the forcegraph with a deterministic mock via its
-        // view.tree `nodes /` and `edges /` inputs — mirrors the parent-owned
-        // data-source pattern (explorer / demo do the same).
-        function make_graph($, n_nodes = 80, n_edges = 130) {
-            const g = $raggu_web_front_explorer_forcegraph.make({ $ });
-            const mock = $raggu_web_front_explorer_forcegraph_build_mock(42, n_nodes, n_edges);
-            g.nodes = () => mock.nodes;
-            g.edges = () => mock.edges;
-            return { g, mock };
-        }
-        $mol_test({
-            'pos(id): no override → normalized layout coords (bbox ~520 вокруг нуля, без перекрытий)'($) {
-                const { g } = make_graph($);
-                let min_x = Infinity, max_x = -Infinity, min_y = Infinity, max_y = -Infinity;
-                for (const n of g.nodes()) {
-                    const p = g.pos(n.id);
-                    min_x = Math.min(min_x, p.x);
-                    max_x = Math.max(max_x, p.x);
-                    min_y = Math.min(min_y, p.y);
-                    max_y = Math.max(max_y, p.y);
-                }
-                // Нормализация вписывает bbox в 520, стартовое расталкивание
-                // коллизий может слегка расширить его и сместить центр
-                const span = Math.max(max_x - min_x, max_y - min_y);
-                $mol_assert_equal(span >= 500 && span <= 720, true);
-                $mol_assert_equal(Math.abs(min_x + max_x) < 80, true);
-                $mol_assert_equal(Math.abs(min_y + max_y) < 80, true);
-                // Перекрытий нет уже на старте
-                const nodes = g.nodes();
-                for (let i = 0; i < nodes.length; i++)
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const a = g.pos(nodes[i].id);
-                        const b = g.pos(nodes[j].id);
-                        const d = Math.hypot(a.x - b.x, a.y - b.y);
-                        const min_d = g.node_radius_num(nodes[i].id) + g.node_radius_num(nodes[j].id);
-                        $mol_assert_equal(d >= min_d - 0.5, true);
-                    }
-            },
-            // THE bug from user: 1-pixel pointer move ⇒ node travels exactly 1 pixel.
-            'drag below threshold: node does NOT move (treated as pending click)'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                g.sim_running = true; // block start_sim's RAF loop from firing
-                const n = g.nodes()[7];
-                g.pan_start(pe(0, 0, node_target(n.id)));
-                // Pin to origin to avoid layout-seeded position interfering
-                g.positions({ ...g.positions(), [n.id]: { x: 0, y: 0 } });
-                g.pan_move(pe(0, 1)); // 1px < threshold
-                const p = g.pos(n.id);
-                $mol_assert_equal(p.x, 0);
-                $mol_assert_equal(p.y, 0);
-            },
-            'drag above threshold: node tracks pointer delta'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                g.sim_running = true;
-                const n = g.nodes()[3];
-                g.pan_start(pe(0, 0, node_target(n.id)));
-                // Pin to origin so (+50, -30) won't hit the circular clamp at radius 280
-                g.positions({ ...g.positions(), [n.id]: { x: 0, y: 0 } });
-                g.pan_move(pe(50, -30)); // 58px ≫ 4
-                const p = g.pos(n.id);
-                $mol_assert_equal(p.x, 50);
-                $mol_assert_equal(p.y, -30);
-            },
-            'drag multiple moves accumulate (above threshold)'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                g.sim_running = true;
-                const n = g.nodes()[2];
-                g.pan_start(pe(0, 0, node_target(n.id)));
-                g.positions({ ...g.positions(), [n.id]: { x: 0, y: 0 } });
-                g.pan_move(pe(10, 10)); // 14px > 4 — kicks in
-                g.pan_move(pe(25, 15));
-                g.pan_move(pe(25, 25));
-                const p = g.pos(n.id);
-                $mol_assert_equal(p.x, 25);
-                $mol_assert_equal(p.y, 25);
-            },
-            'click without prior drag: selects'($) {
-                const { g } = make_graph($);
-                g.click('n3');
-                $mol_assert_equal(g.selected_id(), 'n3');
-            },
-            // THE click-vs-drag boundary: tap that didn't move past threshold MUST select
-            'click after press-without-move (tiny drag): NOT suppressed → selects'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                const n = g.nodes()[0];
-                g.pan_start(pe(n.x, n.y, node_target(n.id)));
-                // User just clicked, didn't drag — pan_move never fires OR with delta < threshold
-                g.pan_move(pe(n.x + 1, n.y)); // 1 pixel < 4
-                g.pan_end();
-                $mol_assert_equal(g.just_dragged, ''); // no suppression
-                g.click(n.id);
-                $mol_assert_equal(g.selected_id(), n.id); // selects normally
-            },
-            'click after real drag (>threshold): IS suppressed'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                const n = g.nodes()[0];
-                g.pan_start(pe(n.x, n.y, node_target(n.id)));
-                g.pan_move(pe(n.x + 20, n.y + 20)); // 28px ≫ 4
-                g.pan_end();
-                $mol_assert_equal(g.just_dragged, n.id);
-                g.click(n.id);
-                $mol_assert_equal(g.selected_id(), '');
-            },
-            'bg_click on empty bg → deselect'($) {
-                const { g } = make_graph($);
-                g.selected_id('n3');
-                g.bg_click({ target: { getAttribute: () => null } });
-                $mol_assert_equal(g.selected_id(), '');
-            },
-            'bg_click on node circle → keep selection (per-node click handles it)'($) {
-                const { g } = make_graph($);
-                g.selected_id('n3');
-                g.bg_click({ target: { getAttribute: (k) => k === 'data-node-id' ? 'n7' : null } });
-                $mol_assert_equal(g.selected_id(), 'n3');
-            },
-            'pan (drag on bg): camera moves opposite to pointer'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                g.pan_start(pe(0, 0, { getAttribute: () => null }));
-                $mol_assert_equal(g.drag_id(), '');
-                g.pan_move(pe(50, 30));
-                $mol_assert_equal(g.pan_x(), -50);
-                $mol_assert_equal(g.pan_y(), -30);
-            },
-            'pan_move ignores no-move (same coords)'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                g.sim_running = true;
-                const n = g.nodes()[0];
-                g.pan_start(pe(10, 10, node_target(n.id)));
-                g.positions({ ...g.positions(), [n.id]: { x: 0, y: 0 } });
-                g.pan_move(pe(10, 10));
-                // Position unchanged
-                const p = g.pos(n.id);
-                $mol_assert_equal(p.x, 0);
-                $mol_assert_equal(p.y, 0);
-            },
-            'selected_node / selected_relations'($) {
-                const { g } = make_graph($);
-                const n = g.nodes()[3];
-                g.selected_id(n.id);
-                $mol_assert_equal(g.selected_node()?.id, n.id);
-                $mol_assert_equal(g.selected_relations().length > 0, true);
-            },
-            // --- Stress test: how heavy is one force-layout tick at scale?
-            // Reports avg ms/tick (10 iters). 60fps budget = 16.67ms/frame.
-            'STRESS tick_layout perf across graph sizes'($) {
-                const sizes = [80, 200, 500, 1000, 2000, 5000];
-                const results = [];
-                const params = { gravity: 0.09, force_scale: 0.06, damping: 0.82, min_move: 0.15, max_speed: 12 };
-                for (const n of sizes) {
-                    const g = $raggu_web_front_explorer_forcegraph_build_mock(42, n, Math.round(n * 1.6));
-                    const positions = {};
-                    const velocities = {};
-                    for (const node of g.nodes)
-                        positions[node.id] = { x: node.x, y: node.y };
-                    // Warm-up
-                    let state = $raggu_web_front_explorer_forcegraph_tick_layout(g.nodes, g.edges, positions, velocities, '', params);
-                    // 10-tick avg
-                    const t0 = Date.now();
-                    for (let i = 0; i < 10; i++)
-                        state = $raggu_web_front_explorer_forcegraph_tick_layout(g.nodes, g.edges, state.positions, state.velocities, '', params);
-                    const tick_ms = ((Date.now() - t0) / 10).toFixed(2);
-                    results.push({ n, edges: g.edges.length, tick_ms: `${tick_ms}ms` });
-                }
-                // console.log( '\n[forcegraph STRESS — Barnes-Hut]\n' + results.map( r =>
-                // 	`  n=${ r.n.toString().padStart( 4 ) } edges=${ r.edges.toString().padStart( 5 ) }  tick=${ r.tick_ms.padStart( 8 ) }`
-                // ).join( '\n' ) + '\n  (60fps budget = 16.67ms/tick)\n' )
-                $mol_assert_equal(results.length, sizes.length);
-            },
-            // --- DOM integration: render → inspect → real events ---
-            'DOM render: node circles carry data-node-id (Boundary is exempt)'($) {
-                const { g } = make_graph($);
-                const svg = g.dom_tree();
-                const circles = svg.querySelectorAll('circle');
-                $mol_assert_equal(circles.length > 0, true);
-                let with_attr = 0;
-                circles.forEach(c => {
-                    if (c.getAttribute('data-node-id'))
-                        with_attr++;
-                });
-                $mol_assert_equal(with_attr, g.nodes().length);
-            },
-            'DOM event flow: pointerdown on circle → drag mode'($) {
-                const { g } = make_graph($);
-                stub_svg(g);
-                const svg = g.dom_tree();
-                const circle = svg.querySelector('circle[data-node-id]');
-                const id = circle.getAttribute('data-node-id');
-                $mol_assert_equal(!!id, true);
-                // Synth pointerdown event with target=circle
-                const ev = { clientX: 10, clientY: 20, pointerId: 1, target: circle };
-                g.pan_start(ev);
-                $mol_assert_equal(g.drag_id(), id);
-            },
-            'reactive: positions write → node_x reflects new value'($) {
-                const { g } = make_graph($);
-                const n = g.nodes()[0];
-                const x_before = g.node_x(n.id);
-                g.positions({ [n.id]: { x: 42, y: 99 } });
-                const x_after = g.node_x(n.id);
-                const y_after = g.node_y(n.id);
-                $mol_assert_equal(x_after, '42');
-                $mol_assert_equal(y_after, '99');
-                $mol_assert_equal(x_after !== x_before, true);
             },
         });
     })($$ = $_1.$$ || ($_1.$$ = {}));

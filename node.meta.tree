@@ -61,6 +61,7 @@
 	pack feedback2 git \https://github.com/b-on-g/feedback2.git
 	pack forge git \https://github.com/b-on-g/forge.git
 	pack langleak git \https://github.com/b-on-g/langleak.git
+	pack keyqr git \https://github.com/b-on-g/keyqr.git
 	pack meta git \https://github.com/b-on-g/meta.git
 	pack popup git \https://github.com/b-on-g/popup.git
 	pack qr git \https://github.com/b-on-g/qr.git
@@ -74,6 +75,8 @@
 	pack version git \https://github.com/b-on-g/version.git
 	pack apps git \https://github.com/b-on-g/apps.git
 	pack gram git \https://github.com/b-on-g/gram.git
+	pack jj git \https://github.com/b-on-g/jj.git
+	pack install git \https://github.com/b-on-g/install.git
 	pack invest git \https://github.com/b-on-g/invest.git
 	pack slop git \https://github.com/b-on-g/slop.git
 	pack worm git \https://github.com/b-on-g/worm.git
@@ -113,14 +116,40 @@
 	pack doodle git \https://github.com/b-on-g/doodle.git
 	pack flow git \https://github.com/b-on-g/flow.git
 	pack selection git \https://github.com/b-on-g/selection.git
+	pack rich git \https://github.com/b-on-g/rich.git
 	pack max git \https://github.com/b-on-g/max.git
 	pack rash git \https://github.com/b-on-g/rash.git
 	pack hub git \https://github.com/b-on-g/hub.git
 	pack atelier git \https://github.com/b-on-g/atelier.git
+	pack gtk git \https://github.com/b-on-g/gtk.git
+	pack birthdaycase git \https://github.com/b-on-g/birthday-case.git
+	pack merchquarium git \https://github.com/b-on-g/merchquarium.git
+	pack fragile git \https://github.com/b-on-g/fragile.git
+	pack gipergram git \https://github.com/b-on-g/gipergram.git
+	pack pair git \https://github.com/b-on-g/pair.git
+	pack rsdemo git \https://github.com/b-on-g/rsdemo.git
+	pack build2 git \https://github.com/b-on-g/build2.git
+	pack zig git \https://github.com/b-on-g/zig.git
+	pack wire git \https://github.com/b-on-g/wire.git
+	pack brelok git \https://github.com/b-on-g/brelok.git
+	pack microtodo git \https://github.com/b-on-g/microtodo.git
+	pack ssr git \https://github.com/b-on-g/ssr.git
+	pack id git \https://github.com/Dev-cmyser/id.git
+	pack passkey git \https://github.com/b-on-g/passkey.git
+	pack collider git \https://github.com/b-on-g/collider.git
+	pack molefy git \https://github.com/b-on-g/molefy.git
+	pack basket git \https://github.com/b-on-g/basket.git
+	pack dock git \https://github.com/b-on-g/dock.git
+	pack chatmvp git \https://github.com/b-on-g/chatmvp.git
+	pack bazabench git \https://github.com/b-on-g/bazabench.git
+	pack hyperwar git \https://github.com/b-on-g/hyperwar.git
+	pack moldoist git \https://github.com/b-on-g/moldoist.git
 \/mol
 	pack icon git \https://github.com/nin-jin/mol_icon.git
 \/mol/view
 	include \/mol/view/tree/test
+\/mol/file
+	include \mol/file/test
 \/mol/app/demo/main
 	deploy \/mol/readme.md
 \/giper
@@ -204,6 +233,7 @@
 \/giper/baza/file
 	include \/mol/offline/install
 \/giper/baza/app
+	include \/mol/offline/install
 	deploy \/giper/baza/logo/logo.svg
 	deploy \/giper/baza/logo/logo-512.png
 	deploy \/giper/baza/logo/bg.webp
@@ -220,11 +250,10 @@
 	deploy \/giper/baza/diagram/pass.png
 	deploy \/giper/baza/diagram/gift.png
 	deploy \/giper/baza/diagram/sand.png
+	deploy \/giper/baza/diagram/seal.png
 	deploy \/giper/baza/diagram/files.png
 	deploy \/giper/baza/diagram/network.png
 	deploy \/giper/baza/diagram/jepsen.png
-	deploy \/giper/baza/docker/deploy.sh
-	deploy \/giper/baza/docker/autopull_and_restart.sh
 \/raggu
 	pack web git \https://github.com/RaguTeam/web.git
 \/bog/demo
@@ -237,4 +266,5 @@
 	include \/bog/wikilive/button/demo
 	include \/bog/wikilive/logo/demo
 	include \/bog/demo/select
+	include \/bog/demo/nozoom
 	include \/raggu/web/front/explorer/forcegraph/demo
