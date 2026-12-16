@@ -1,0 +1,57 @@
+$bog_demo_nozoom $mol_example_large
+	title \Поля без зума в Safari
+	sub /
+		<= Size $mol_switch
+			value? <=> size? \14
+			options *
+				12 \12px
+				14 \14px
+				16 \16px
+				20 \20px
+		<= Plain $bog_demo_nozoom_set
+			title \Как в $mol
+			size <= size
+		<= Fixed $bog_demo_nozoom_set
+			title \С фиксом
+			fixed true
+			size <= size
+	tags /
+		\input
+		\zoom
+		\safari
+		\ios
+	aspects /
+		\Widget/Control
+
+$bog_demo_nozoom_set $mol_list
+	title \
+	size \14
+	fixed false
+	attr *
+		bog_demo_nozoom_fixed <= fixed
+	style *
+		fontSize <= font_size \14px
+	rows /
+		<= Title $mol_view
+			sub / <= title
+		<= String_field $mol_form_field
+			name \$mol_string
+			Content <= String $mol_string
+				hint \Строка
+				value? <=> string? \
+		<= Number_field $mol_form_field
+			name \$mol_number
+			Content <= Number $mol_number
+				value? <=> number? +NaN
+		<= Search_field $mol_form_field
+			name \$mol_search
+			Content <= Search $mol_search
+				query? <=> search? \
+		<= Textarea_field $mol_form_field
+			name \$mol_textarea
+			Content <= Textarea $mol_textarea
+				hint \Текст в несколько строк
+				value? <=> text? \
+		<= Tap $mol_button_minor
+			title <= tap_title \Тапни дважды
+			click? <=> tap? null

@@ -8,5 +8,6 @@ include \/bog/langleak/demo
 include \/bog/wikilive/button/demo
 include \/bog/wikilive/logo/demo
 include \/bog/demo/select
+include \/bog/demo/nozoom
 
 include \/raggu/web/front/explorer/forcegraph/demo

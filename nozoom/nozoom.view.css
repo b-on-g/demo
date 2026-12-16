@@ -1,0 +1,16 @@
+[bog_demo_nozoom_set] {
+	padding: var(--mol_gap_block);
+	gap: var(--mol_gap_block);
+}
+
+[bog_demo_nozoom_set_title] {
+	font-weight: bold;
+}
+
+[bog_demo_nozoom_fixed="true"] :is( [mol_string], [mol_textarea] ) {
+	font-size: max( 16px, 1em );
+}
+
+[bog_demo_nozoom_fixed="true"] {
+	touch-action: manipulation;
+}
